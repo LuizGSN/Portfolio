@@ -36,20 +36,15 @@ function Sobre() {
               <span className="underline">JavaScript, React, Node.js e Python</span> com{" "}
               <span className="underline">6 anos de experiência corporativa</span> no Itaú Unibanco.
             </p>
-
             <p>
               <FaServer
                 style={{ marginRight: "8px", verticalAlign: "middle" }}
               />
-              Atualmente em <span className="underline">estágio na área de TI</span> na Rede Oto (Kora Saúde),
-              onde desenvolvo habilidades de infraestrutura, suporte técnico e gestão de acessos —
-              conceitos que aplico diretamente na construção de{" "}
-              <span className="underline">soluções eficientes e seguras</span>.
+              Atualmente suporte técnico na Emilio Ribas, com atuação em atendimento a usuários, Active Directory, GLPI e infraestrutura de TI em ambiente de saúde.
               <FaDatabase
                 style={{ marginLeft: "6px", verticalAlign: "middle" }}
               />{" "}
             </p>
-
             <p>
               <GiBrain
                 style={{ marginRight: "8px", verticalAlign: "middle" }}
@@ -61,7 +56,6 @@ function Sobre() {
                 style={{ marginLeft: "6px", verticalAlign: "middle" }}
               />{" "}
             </p>
-
             <p>
               <FaLaptopCode
                 style={{ marginRight: "8px", verticalAlign: "middle" }}
@@ -71,12 +65,10 @@ function Sobre() {
               <span className="underline">PostgreSQL/Neon, Tailwind CSS e Styled Components</span>,{" "}
               <span className="underline">Docker, Git, GitHub, Render e Vercel</span>.
             </p>
-
             <Highlights>
               <hr />
               <p>
-                <span className="underline">Objetivo:</span> Buscando oportunidade como
-                Desenvolvedor Full Stack Júnior ou Estágio.
+                <span className="underline">Objetivo:</span> Buscando oportunidade remota em Suporte Técnico, Suporte a Sistemas ou Desenvolvimento.
               </p>
               <p>
                 <span className="underline">Idiomas:</span> Português (nativo) |
@@ -85,7 +77,6 @@ function Sobre() {
               <hr />
             </Highlights>
           </TextoSobre>
-
           <ImagemSobre>
             <img
               src="/imagens/LuizGSN-completo.jpg"
