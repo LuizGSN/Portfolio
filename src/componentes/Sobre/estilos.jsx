@@ -1,12 +1,12 @@
 import styled from 'styled-components';
 
 export const SecaoSobre = styled.section`
-  padding: 6rem 5%;
+  padding: 4rem 5% 3rem;
   display: flex;
   align-items: center;
 
-  @media (max-width: 768px) {
-    padding: 4rem 5% 3rem;
+  @media (min-width: 769px) {
+    padding: 6rem 5%;
   }
 `;
 
@@ -18,17 +18,19 @@ export const ContainerSobre = styled.div`
 
 export const ConteudoSobre = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1fr;
+  gap: 2rem;
   align-items: center;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  @media (min-width: 769px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
   }
 `;
 
 export const TextoSobre = styled.div`
+  text-align: center;
+
   p {
     margin-bottom: 1.8rem;
     line-height: 1.8;
@@ -43,8 +45,8 @@ export const TextoSobre = styled.div`
     font-weight: 500;
   }
 
-  @media (max-width: 768px) {
-    text-align: center;
+  @media (min-width: 769px) {
+    text-align: left;
   }
 `;
 
@@ -81,10 +83,12 @@ export const ImagemSobre = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  order: -1;
+  margin-bottom: 2rem;
 
   img {
     width: 100%;
-    max-width: 440px;
+    max-width: 280px;
     border-radius: 10px;
     border: 1px solid ${({ theme }) => theme.borda};
     transition: transform 0.3s ease;
@@ -94,12 +98,12 @@ export const ImagemSobre = styled.div`
     }
   }
 
-  @media (max-width: 768px) {
-    order: -1;
-    margin-bottom: 2rem;
+  @media (min-width: 769px) {
+    order: 0;
+    margin-bottom: 0;
 
     img {
-      max-width: 280px;
+      max-width: 440px;
     }
   }
 `;
