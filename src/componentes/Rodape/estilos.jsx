@@ -2,13 +2,13 @@ import styled from 'styled-components';
 
 export const ContainerRodape = styled.footer`
   padding: 2rem 5%;
-  background: ${({ theme }) => theme.fundo === '#252A34' ? '#252A34' : theme.primaria};
-  color: ${({ theme }) => theme.secundaria};
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: ${({ theme }) => theme.textoSuave};
+  border-top: 1px solid ${({ theme }) => theme.borda};
 `;
 
 export const ConteudoRodape = styled.div`
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -18,32 +18,36 @@ export const ConteudoRodape = styled.div`
 export const LinksRedeSocial = styled.div`
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 `;
 
 export const LinkSocial = styled.a`
-  color: ${({ theme }) => theme.secundaria};
+  color: ${({ theme }) => theme.textoSuave};
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.superficie};
+  font-size: 0.9rem;
+
   &:hover {
     color: ${({ theme }) => theme.destaque};
-    background: rgba(255, 255, 255, 0.2);
+    border-color: ${({ theme }) => theme.destaque};
     transform: translateY(-3px);
   }
 `;
 
 export const Creditos = styled.p`
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: ${({ theme }) => theme.textoSuave};
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
+  text-align: center;
 `;

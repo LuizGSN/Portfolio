@@ -1,26 +1,28 @@
-import React from 'react';
 import {
   SecaoContato,
-  TituloSecao,
   ContainerContato,
   MensagemCTA,
   BotaoWhatsapp,
-  RedesSociaisInfo
+  RedesSociaisInfo,
+  LocalizacaoContato,
 } from './estilos';
-import { FaWhatsapp, FaArrowDown } from 'react-icons/fa';
+import TituloSecao from '../TituloSecao';
+import { FaWhatsapp } from 'react-icons/fa';
 
 function Contato() {
   return (
     <SecaoContato id="contato">
       <TituloSecao>Vamos Conversar?</TituloSecao>
-      
+
       <ContainerContato>
         <MensagemCTA>
-          Estou aberto a novas oportunidades e colaborações. Se você está procurando um desenvolvedor comprometido, criativo e com habilidades técnicas, adoraria bater um papo!
+          Estou buscando uma oportunidade remota em suporte técnico. Se a sua
+          equipe precisa de alguém que atenda usuários com calma, documente as
+          soluções e cuide da infraestrutura de TI, vamos conversar!
         </MensagemCTA>
-        <BotaoWhatsapp 
-          href="https://wa.me/5585996189080" 
-          target="_blank" 
+        <BotaoWhatsapp
+          href="https://wa.me/5585996189080"
+          target="_blank"
           rel="noopener noreferrer"
         >
           <FaWhatsapp />
@@ -30,10 +32,7 @@ function Contato() {
           <a href="mailto:luiz_sa7@hotmail.com">luiz_sa7@hotmail.com</a>
           <a href="https://www.linkedin.com/in/luizgsn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </RedesSociaisInfo>
-        <RedesSociaisInfo>
-          Minhas redes sociais e e-mail estão logo abaixo <br />
-          <FaArrowDown />
-        </RedesSociaisInfo>        
+        <LocalizacaoContato>Fortaleza, CE · Trabalho remoto</LocalizacaoContato>
       </ContainerContato>
     </SecaoContato>
   );

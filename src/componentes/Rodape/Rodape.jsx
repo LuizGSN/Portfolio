@@ -1,10 +1,9 @@
-import React from 'react';
 import {
   ContainerRodape,
   ConteudoRodape,
   LinksRedeSocial,
   LinkSocial,
-  Creditos
+  Creditos,
 } from './estilos';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HiMail } from 'react-icons/hi';
@@ -14,10 +13,9 @@ function Rodape() {
     <ContainerRodape>
       <ConteudoRodape>
         <LinksRedeSocial>
-
-          <LinkSocial 
-            href="https://www.linkedin.com/in/luizgsn/" 
-            target="_blank" 
+          <LinkSocial
+            href="https://www.linkedin.com/in/luizgsn/"
+            target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
           >
@@ -25,17 +23,18 @@ function Rodape() {
             <span>LinkedIn</span>
           </LinkSocial>
 
-          <LinkSocial 
-            href="https://github.com/LuizGSN" 
-            target="_blank" 
+          <LinkSocial
+            href="https://github.com/LuizGSN"
+            target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
           >
             <FaGithub size={24} />
+            <span>GitHub</span>
           </LinkSocial>
-          
-          <LinkSocial 
-            href="mailto:luiz_sa7@hotmail.com" 
+
+          <LinkSocial
+            href="mailto:luiz_sa7@hotmail.com"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Enviar e-mail"
@@ -44,7 +43,7 @@ function Rodape() {
             <span>luiz_sa7@hotmail.com</span>
           </LinkSocial>
         </LinksRedeSocial>
-        
+
         <Creditos>
           © {new Date().getFullYear()} Luiz Gonzaga - Todos os direitos reservados
         </Creditos>
