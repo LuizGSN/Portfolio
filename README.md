@@ -1,28 +1,31 @@
-# Portfólio Pessoal — LuizGSN
-Portfólio pessoal desenvolvido com React, exibindo projetos, habilidades e informações profissionais de forma moderna e responsiva.
+# Portfólio Pessoal — Luiz Gonzaga
 
-## 🛡️ Badges
-![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react) ![Vite](https://img.shields.io/badge/Vite-6.2-646CFF?style=for-the-badge&logo=vite) ![Styled Components](https://img.shields.io/badge/Styled_Components-6.1-DB7093?style=for-the-badge&logo=styled-components) ![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?style=for-the-badge&logo=framer) ![Vercel](https://img.shields.io/badge/Vercel-Analytics-000000?style=for-the-badge&logo=vercel) ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+Portfólio pessoal de Luiz Gonzaga — Suporte Técnico na Emilio Ribas e Desenvolvedor Full Stack — com projetos, experiência, habilidades e contato. Visual escuro inspirado no [codewonders.dev](https://www.codewonders.dev/): fundo quase preto com grade sutil, tipografia em caixa alta e conteúdo direto.
 
 ## ✨ Funcionalidades
-- **Tema claro/escuro:** toggle com persistência em `localStorage`
-- **Efeito de digitação:** texto animado no Hero com velocidade controlada
-- **Navegação suave:** scroll animado entre seções e highlight automático via Intersection Observer
-- **Menu responsivo:** mobile menu com animações e botão de toggle de tema
-- **Download de currículo:** botão para baixar PDF do currículo atualizado
-- **Integração com redes sociais:** links para GitHub, LinkedIn e WhatsApp
+- **Tema escuro como padrão, com toggle claro/escuro:** persistência em `localStorage`, respeita `prefers-color-scheme` e carrega o tema certo antes do primeiro render (sem flash)
+- **Hero estático:** título em caixa alta com efeito glitch sutil (desativado com `prefers-reduced-motion`)
+- **Navegação suave:** scroll animado entre seções e highlight automático via Intersection Observer, com link para Experiência
+- **Menu responsivo acessível:** `aria-label`, `aria-expanded`, fecha com `Escape` e sai da ordem de tabulação quando fechado
+- **Projetos em grade:** 2 colunas com imagem, descrição, tecnologias e links sempre visíveis para a demo e o GitHub
+- **Download de currículo:** botão para baixar o PDF do currículo atualizado
 - **Analytics e Performance:** Vercel Analytics + Speed Insights integrados
+- **SEO:** meta tags, Open Graph, JSON-LD (Person), `sitemap.xml` e `robots.txt`
 
-## ⭐ Projeto em Destaque
+## ⭐ Projetos em Destaque
 - **FinanceTrack:** app financeiro minimalista fullstack com React, Node.js, Express, PostgreSQL, JWT, Tailwind CSS, Docker, dashboard financeiro, analytics, CRUD de receitas/despesas e controle de investimentos.
+- **TaskTrack:** gerenciador de tarefas fullstack com React, Vite, Node.js, Express, PostgreSQL e Docker Compose.
+- **Keeg Store:** loja virtual front-end com React, Styled Components e React Router.
+
+Os projetos são pessoais, de desenvolvimento web, sem vínculo com o trabalho de suporte.
 
 ## 🛠️ Stack Tecnológica
 | Frontend | Estilização | Infra/Deploy |
 |---|---|---|
 | React 19 | Styled Components 6 | Vercel |
-| Vite 6 | Framer Motion 12 | Vercel Analytics |
+| Vite 6 | | Vercel Analytics |
 | React Router DOM 7 | React Icons 5 | Vite (build) |
-|  |  | ESLint 9 |
+| | | ESLint 9 |
 
 ## 📋 Pré-requisitos
 - Node.js >= 20
@@ -41,11 +44,9 @@ Portfólio pessoal desenvolvido com React, exibindo projetos, habilidades e info
 | `npm run build` | Gera o build de produção na pasta `dist/` |
 | `npm run preview` | Preview do build de produção localmente |
 | `npm run lint` | Executa ESLint para verificar erros de código |
-| `npm run deploy` | Build + deploy automático via `gh-pages` |
 
-## 🌐 Instruções de Deploy
-- **Vercel (recomendado):** Conecte o repositório no painel da Vercel e configure o build command como `npm run build` com output directory `dist`. Deploy automático a cada push.
-- **GitHub Pages:** Execute `npm run deploy` para gerar e publicar automaticamente na branch `gh-pages`.
+## 🌐 Deploy
+- **Vercel:** repositório conectado no painel da Vercel, build command `npm run build` e output directory `dist`. Deploy automático a cada push na `main`.
 
 ## 📁 Estrutura do Projeto
 ```
@@ -54,20 +55,24 @@ Portfolio/
 │   ├── docs/
 │   │   └── LuizGSN-CV.pdf          # Currículo para download
 │   ├── imagens/                     # Imagens dos projetos e foto pessoal
-│   └── favicon-32x32.png
+│   ├── favicon-32x32.png
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
 │   ├── assets/
 │   │   └── estilos/
-│   │       ├── Tema.jsx             # Definição de tema claro/escuro
-│   │       └── EstiloGlobal.jsx     # Estilos globais com CSS-in-JS
+│   │       ├── Tema.jsx             # Tokens de tema claro/escuro
+│   │       └── EstiloGlobal.jsx     # Estilos globais (grade de fundo, brilhos)
 │   ├── componentes/
 │   │   ├── Cabecalho/               # Navbar com navegação e toggle de tema
-│   │   ├── Hero/                    # Seção principal com efeito de digitação
+│   │   ├── Hero/                    # Seção principal com título e marca d'água
 │   │   ├── Sobre/                   # Informações profissionais e formação
-│   │   ├── Habilidades/             # Hard skills e soft skills
-│   │   ├── Projetos/                # Cards dos projetos com tech badges
+│   │   ├── Experiencia/             # Linha do tempo profissional
+│   │   ├── Habilidades/             # Hard skills, soft skills e suporte
+│   │   ├── Projetos/                # Grade de projetos com links
 │   │   ├── Contato/                 # CTA e botão de WhatsApp
 │   │   └── Rodape/                  # Links sociais e copyright
+│   │   └── TituloSecao.jsx          # Título de seção compartilhado
 │   ├── paginas/
 │   │   └── PaginaInicial.jsx        # Página principal que agrupa componentes
 │   ├── App.jsx                      # Componente raiz com Router e ThemeProvider
@@ -78,11 +83,11 @@ Portfolio/
 ```
 
 ## 🔒 Boas Práticas Aplicadas
-- **Acessibilidade:** `aria-label`, `aria-live`, `rel="noopener noreferrer"` em links externos
-- **Performance:** lazy loading em imagens, code splitting com Vite, tree-shaking de dependências
-- **SEO:** meta tags otimizadas, semântica HTML, estrutura de headings consistente
-- **Manutenibilidade:** componentes modulares, estilos isolados, ESLint configurado
+- **Acessibilidade:** `aria-label`, `aria-expanded`, foco visível, `prefers-reduced-motion` respeitado, links de demo e GitHub sempre visíveis (inclusive no celular)
+- **Performance:** lazy loading em imagens, fontes com `preconnect`
+- **SEO:** meta tags otimizadas, JSON-LD, sitemap e robots
+- **Manutenibilidade:** tokens de tema centralizados em `Tema.jsx`, componentes modulares, ESLint configurado
 
 ## 📁 Licença
 - **Licença:** MIT
-- **Autor:** [Luiz Gonzaga](https://github.com/LuizGSN) — Desenvolvedor Full Stack | Estudante de Análise e Desenvolvimento de Sistemas
+- **Autor:** [Luiz Gonzaga](https://github.com/LuizGSN) — Suporte Técnico | Desenvolvedor Full Stack | Estudante de Análise e Desenvolvimento de Sistemas
