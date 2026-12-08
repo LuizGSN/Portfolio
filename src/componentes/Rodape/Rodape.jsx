@@ -22,6 +22,7 @@ function Rodape() {
             aria-label="LinkedIn"
           >
             <FaLinkedin size={24} />
+            <span>LinkedIn</span>
           </LinkSocial>
 
           <LinkSocial 
@@ -40,6 +41,7 @@ function Rodape() {
             aria-label="Enviar e-mail"
           >
             <HiMail size={24} />
+            <span>luiz_sa7@hotmail.com</span>
           </LinkSocial>
         </LinksRedeSocial>
         
