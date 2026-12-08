@@ -11,54 +11,69 @@ const fadeIn = keyframes`
   }
 `;
 
-// Glitch visível no estilo Codewonders: ciclo curto (3s) com três rajadas
-// por ciclo, deslocamento RGB maior (3px, opacidade 0.8) e um leve efeito
-// de fatia (clip-path) na rajada do meio. O respeito a
-// prefers-reduced-motion continua valendo pela regra global em
-// EstiloGlobal, que desliga as animações nesse caso.
+// Glitch bem visível no estilo Codewonders: ciclo de 4s com três rajadas
+// longas por ciclo (cerca de 0,5s visível cada), deslocamento RGB de 4px
+// com opacidade 0.9 e um leve efeito de fatia (clip-path) na rajada do
+// meio. No celular o toque no título também dispara o efeito (:active),
+// já que não existe hover. O respeito a prefers-reduced-motion continua
+// valendo pela regra global em EstiloGlobal, que desliga as animações
+// nesse caso.
 const glitch = keyframes`
-  0%, 7% {
+  0%, 5% {
     text-shadow: none;
     transform: translateX(0);
     clip-path: inset(0 0 0 0);
   }
-  8% {
-    text-shadow: 3px 0 rgba(255, 0, 128, 0.8), -3px 0 rgba(0, 255, 255, 0.8);
+  6% {
+    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
     transform: translateX(2px);
   }
   10% {
-    text-shadow: -3px 0 rgba(255, 0, 128, 0.8), 3px 0 rgba(0, 255, 255, 0.8);
+    text-shadow: -4px 0 rgba(255, 0, 128, 0.9), 4px 0 rgba(0, 255, 255, 0.9);
     transform: translateX(-2px);
   }
-  12%, 44% {
+  14% {
+    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    transform: translateX(2px);
+  }
+  18%, 41% {
     text-shadow: none;
     transform: translateX(0);
     clip-path: inset(0 0 0 0);
   }
-  45% {
-    text-shadow: 3px 0 rgba(255, 0, 128, 0.8), -3px 0 rgba(0, 255, 255, 0.8);
+  42% {
+    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
     transform: translateX(2px);
     clip-path: inset(12% 0 58% 0);
   }
-  47% {
-    text-shadow: -3px 0 rgba(255, 0, 128, 0.8), 3px 0 rgba(0, 255, 255, 0.8);
+  46% {
+    text-shadow: -4px 0 rgba(255, 0, 128, 0.9), 4px 0 rgba(0, 255, 255, 0.9);
     transform: translateX(-2px);
     clip-path: inset(62% 0 8% 0);
   }
-  49%, 79% {
+  50% {
+    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    transform: translateX(2px);
+    clip-path: inset(30% 0 40% 0);
+  }
+  54%, 73% {
     text-shadow: none;
     transform: translateX(0);
     clip-path: inset(0 0 0 0);
   }
-  80% {
-    text-shadow: 3px 0 rgba(255, 0, 128, 0.8), -3px 0 rgba(0, 255, 255, 0.8);
+  74% {
+    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
     transform: translateX(2px);
   }
-  82% {
-    text-shadow: -3px 0 rgba(255, 0, 128, 0.8), 3px 0 rgba(0, 255, 255, 0.8);
+  78% {
+    text-shadow: -4px 0 rgba(255, 0, 128, 0.9), 4px 0 rgba(0, 255, 255, 0.9);
     transform: translateX(-2px);
   }
-  84%, 100% {
+  82% {
+    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    transform: translateX(2px);
+  }
+  86%, 100% {
     text-shadow: none;
     transform: translateX(0);
     clip-path: inset(0 0 0 0);
@@ -104,9 +119,10 @@ export const TituloHero = styled.h1`
   line-height: 1.05;
   color: ${({ theme }) => theme.texto};
   margin-bottom: 1.75rem;
-  animation: ${glitch} 3s infinite;
+  animation: ${glitch} 4s infinite;
 
-  &:hover {
+  &:hover,
+  &:active {
     animation: ${glitch} 0.8s infinite;
   }
 `;
@@ -198,7 +214,9 @@ export const IconeRedeSocial = styled.a`
 // Marca d'água gigante no canto inferior esquerdo, fixa na janela como o
 // "CW." do Codewonders: acompanha a rolagem em todas as seções, sempre
 // atrás do conteúdo (z-index 0, #root tem z-index 1). No celular fica
-// menor e mais sutil para não pesar.
+// menor, com opacidade 0.07 para continuar visível sem atrapalhar a
+// leitura. Nenhum ancestral tem transform, então o fixed vale também no
+// celular (o fadeIn com transform está num elemento irmão, não ancestral).
 export const MarcaDagua = styled.span`
   position: fixed;
   left: -1rem;
@@ -209,7 +227,7 @@ export const MarcaDagua = styled.span`
   font-weight: 700;
   line-height: 0.8;
   color: ${({ theme }) => theme.texto};
-  opacity: 0.04;
+  opacity: 0.07;
   pointer-events: none;
   user-select: none;
 

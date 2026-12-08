@@ -20,10 +20,10 @@ export const ContainerGrid = styled.div`
   }
 `;
 
-// Coluna em flex para que a lista de skills ocupe a altura disponível:
-// a coluna de Soft Skills (só 6 itens) centraliza o conteúdo na vertical
-// em vez de deixar um grande espaço vazio embaixo, ficando equilibrada
-// com a coluna de Hard Skills + Suporte & Infraestrutura.
+// Coluna em flex para que as listas de skills ocupem a altura disponível:
+// os itens se distribuem por toda a altura do cartão (space-evenly), então
+// a coluna de Soft Skills (só 6 itens) não deixa faixa vazia embaixo, e o
+// mesmo vale para o grupo Suporte & Infraestrutura na coluna ao lado.
 export const Coluna = styled.div`
   display: flex;
   flex-direction: column;
@@ -107,7 +107,7 @@ export const ListaSkills = styled.div`
   justify-content: center;
   text-align: center;
   flex: 1;
-  align-content: center;
+  align-content: space-evenly;
 `;
 
 export const ItemSkill = styled.div`
