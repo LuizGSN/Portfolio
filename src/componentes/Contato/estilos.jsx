@@ -44,8 +44,8 @@ export const BotaoWhatsapp = styled.a`
 
 export const RedesSociaisInfo = styled.p`
   color: ${({ theme }) => theme.texto};
-  font-size: 0.95rem;
-  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  margin-top: 1.2rem;
   text-align: center;
 
   a {
@@ -57,9 +57,9 @@ export const RedesSociaisInfo = styled.p`
     }
   }
 
-  @media (max-width: 768px) {
-    font-size: 0.85rem;
-    margin-top: 1.2rem;
+  @media (min-width: 769px) {
+    font-size: 0.95rem;
+    margin-top: 1.5rem;
   }
 `;
 
