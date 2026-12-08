@@ -15,7 +15,7 @@ const Hero = () => {
   const [textoDigitado, setTextoDigitado] = useState('');
   const [estaDigitando, setEstaDigitando] = useState(true);
   const textoCompleto = React.useMemo(() => 
-    "Full Stack Developer - Transformando problemas complexos em código simples!", 
+    "Suporte Técnico • Suporte a Sistemas • Desenvolvimento Full Stack — atendimento remoto a usuários, GLPI e infraestrutura de TI", 
   []);
 
   React.useEffect(() => {
