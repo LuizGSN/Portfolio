@@ -9,14 +9,15 @@ import PaginaInicial from './paginas/PaginaInicial';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from "@vercel/analytics/react";
 
-// Escuro é o padrão. Lê o tema salvo (ou a preferência do sistema) antes do
-// primeiro render, para não haver flash do tema errado no carregamento.
+// Escuro é o padrão de verdade: só abre claro se o visitante já tiver
+// escolhido o tema claro antes (salvo no navegador). A preferência do
+// sistema não interfere, para a primeira impressão ser sempre o visual
+// escuro aprovado. Lê antes do primeiro render, para não haver flash
+// do tema errado no carregamento.
 function lerTemaInicial() {
   if (typeof window === 'undefined') return true;
   const salvo = window.localStorage.getItem('theme');
-  if (salvo === 'dark') return true;
   if (salvo === 'light') return false;
-  if (window.matchMedia('(prefers-color-scheme: light)').matches) return false;
   return true;
 }
 
