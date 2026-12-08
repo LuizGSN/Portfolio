@@ -26,7 +26,7 @@ const EstiloGlobal = createGlobalStyle`
     overflow-x: hidden;
   }
 
-  /* Grade sutil + brilhos verde/roxo ao fundo (estilo Codewonders), fixa na tela */
+  /* Grade sutil ao fundo (estilo Codewonders), fixa na tela */
   body::before {
     content: '';
     position: fixed;
@@ -35,10 +35,39 @@ const EstiloGlobal = createGlobalStyle`
     pointer-events: none;
     background-image:
       linear-gradient(${({ theme }) => theme.grade} 1px, transparent 1px),
-      linear-gradient(90deg, ${({ theme }) => theme.grade} 1px, transparent 1px),
-      radial-gradient(600px 420px at 85% 92%, ${({ theme }) => theme.brilhoVerde}, transparent 70%),
-      radial-gradient(520px 360px at 92% 0%, ${({ theme }) => theme.brilhoRoxo}, transparent 70%);
-    background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%;
+      linear-gradient(90deg, ${({ theme }) => theme.grade} 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px;
+  }
+
+  /* Brilhos verde/roxo ao fundo (estilo Codewonders).
+     No celular os brilhos rolam junto com a página, ficam restritos ao
+     topo (só decoram o Hero), com raio menor e encostados nos cantos,
+     para nunca ficarem parados atrás de texto rolando e prejudicarem
+     a leitura. */
+  body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(280px 200px at 100% 100%, ${({ theme }) => theme.brilhoVerde}, transparent 55%),
+      radial-gradient(260px 180px at 100% 0%, ${({ theme }) => theme.brilhoRoxo}, transparent 55%);
+  }
+
+  @media (min-width: 769px) {
+    /* No desktop os brilhos voltam a ser fixos e maiores, como antes */
+    body::after {
+      position: fixed;
+      inset: 0;
+      height: auto;
+      background-image:
+        radial-gradient(600px 420px at 85% 92%, ${({ theme }) => theme.brilhoVerde}, transparent 70%),
+        radial-gradient(520px 360px at 92% 0%, ${({ theme }) => theme.brilhoRoxo}, transparent 70%);
+    }
   }
 
   #root {
