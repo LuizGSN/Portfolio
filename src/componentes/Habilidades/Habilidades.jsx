@@ -33,6 +33,15 @@ import {
   FaBrain,
   FaSyncAlt,
   FaClock,
+  FaTicketAlt,
+  FaSitemap,
+  FaFileContract,
+  FaMicrosoft,
+  FaWifi,
+  FaDatabase,
+  FaBoxes,
+  FaDesktop,
+  FaPrint,
 } from 'react-icons/fa';
 import TituloSecao from '../TituloSecao';
 
@@ -73,15 +82,15 @@ function Habilidades() {
   ];
 
   const suporteSkills = [
-    'GLPI',
-    'Active Directory',
-    'SLA',
-    'Microsoft 365',
-    'redes/Wi-Fi',
-    'backup e restauração',
-    'inventário/patrimônio',
-    'acesso remoto',
-    'impressoras',
+    { nome: 'GLPI', icone: <FaTicketAlt /> },
+    { nome: 'Active Directory', icone: <FaSitemap /> },
+    { nome: 'SLA', icone: <FaFileContract /> },
+    { nome: 'Microsoft 365', icone: <FaMicrosoft /> },
+    { nome: 'redes/Wi-Fi', icone: <FaWifi /> },
+    { nome: 'backup e restauração', icone: <FaDatabase /> },
+    { nome: 'inventário/patrimônio', icone: <FaBoxes /> },
+    { nome: 'acesso remoto', icone: <FaDesktop /> },
+    { nome: 'impressoras', icone: <FaPrint /> },
   ];
 
   const aoTeclarAba = (evento, indice) => {
@@ -158,8 +167,9 @@ function Habilidades() {
       >
         <ListaSkills>
           {suporteSkills.map((skill) => (
-            <ItemSkill key={skill}>
-              <span>{skill}</span>
+            <ItemSkill key={skill.nome}>
+              {skill.icone}
+              <span>{skill.nome}</span>
             </ItemSkill>
           ))}
         </ListaSkills>
