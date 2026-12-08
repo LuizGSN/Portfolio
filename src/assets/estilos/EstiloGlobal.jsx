@@ -1,27 +1,43 @@
 import { createGlobalStyle } from 'styled-components';
 
 const EstiloGlobal = createGlobalStyle`
-  :root {
-    --cor-primaria: ${({ theme }) => theme.primaria};
-    --cor-secundaria: ${({ theme }) => theme.secundaria};
-    --cor-destaque: ${({ theme }) => theme.destaque};
-    --cor-fundo: ${({ theme }) => theme.fundo};
-    --cor-texto: ${({ theme }) => theme.texto};
-    --cor-texto-claro: ${({ theme }) => theme.textoClaro};
-  }
-
   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--cor-fundo);
-    color: var(--cor-texto);
+    background-color: ${({ theme }) => theme.fundo};
+    color: ${({ theme }) => theme.texto};
+    font-family: ${({ theme }) => theme.fonteCorpo};
     line-height: 1.6;
     transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  /* Grade sutil + brilhos verde/roxo ao fundo (estilo Codewonders), fixa na tela */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(${({ theme }) => theme.grade} 1px, transparent 1px),
+      linear-gradient(90deg, ${({ theme }) => theme.grade} 1px, transparent 1px),
+      radial-gradient(600px 420px at 85% 92%, ${({ theme }) => theme.brilhoVerde}, transparent 70%),
+      radial-gradient(520px 360px at 92% 0%, ${({ theme }) => theme.brilhoRoxo}, transparent 70%);
+    background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
   }
 
   a {
@@ -33,13 +49,28 @@ const EstiloGlobal = createGlobalStyle`
     list-style: none;
   }
 
-  :focus {
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.destaque};
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: var(--cor-primaria);
-    color: var(--cor-secundaria);
+    background-color: ${({ theme }) => theme.destaque};
+    color: ${({ theme }) => theme.fundo};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 `;
 
