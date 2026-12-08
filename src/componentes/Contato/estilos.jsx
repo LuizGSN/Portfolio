@@ -1,7 +1,10 @@
 import styled from 'styled-components';
 
 export const SecaoContato = styled.section`
-  padding: 6rem 5% 7rem;
+  padding: 6rem 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 `;
 

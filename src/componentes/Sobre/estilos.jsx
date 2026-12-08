@@ -1,13 +1,9 @@
 import styled from 'styled-components';
 
 export const SecaoSobre = styled.section`
-  padding: 4rem 5% 3rem;
+  padding: 6rem 5%;
   display: flex;
   align-items: center;
-
-  @media (min-width: 769px) {
-    padding: 6rem 5%;
-  }
 `;
 
 export const ContainerSobre = styled.div`
