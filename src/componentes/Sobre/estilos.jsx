@@ -1,45 +1,19 @@
 import styled from 'styled-components';
 
 export const SecaoSobre = styled.section`
-  min-height: 100vh;
-  padding: 8rem 5% 5rem;
-  background-color: ${({ theme }) => theme.fundo};
+  padding: 6rem 5%;
   display: flex;
   align-items: center;
-  scroll-snap-align: start;
-  
+
   @media (max-width: 768px) {
-    padding: 6rem 5% 3rem;
+    padding: 4rem 5% 3rem;
   }
 `;
 
 export const ContainerSobre = styled.div`
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
   width: 100%;
-`;
-
-export const TituloSecao = styled.h2`
-  font-size: 2.5rem;
-  margin-bottom: 4rem;
-  text-align: center;
-  color: ${({ theme }) => theme.primaria};
-  position: relative;
-  
-  &::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 4px;
-    background: ${({ theme }) => theme.destaque};
-    margin: 1rem auto 0;
-    border-radius: 2px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 2rem;
-    margin-bottom: 3rem;
-  }
 `;
 
 export const ConteudoSobre = styled.div`
@@ -75,10 +49,11 @@ export const TextoSobre = styled.div`
 `;
 
 export const Highlights = styled.div`
-  background: ${({ theme }) => theme.destaque + '20'};
+  background: ${({ theme }) => theme.superficie};
   padding: 15px;
   border-radius: 8px;
   margin: 20px 0;
+  border: 1px solid ${({ theme }) => theme.borda};
   border-left: 3px solid ${({ theme }) => theme.destaque};
 
   p {
@@ -97,7 +72,7 @@ export const Highlights = styled.div`
   }
 
   hr {
-    border: 1px solid ${({ theme }) => theme.destaque + '30'};
+    border: 1px solid ${({ theme }) => theme.borda};
     margin: 15px 0;
   }
 `;
@@ -106,14 +81,14 @@ export const ImagemSobre = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  
+
   img {
     width: 100%;
     max-width: 440px;
     border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid ${({ theme }) => theme.borda};
     transition: transform 0.3s ease;
-    
+
     &:hover {
       transform: translateY(-5px);
     }
@@ -122,7 +97,7 @@ export const ImagemSobre = styled.div`
   @media (max-width: 768px) {
     order: -1;
     margin-bottom: 2rem;
-    
+
     img {
       max-width: 280px;
     }

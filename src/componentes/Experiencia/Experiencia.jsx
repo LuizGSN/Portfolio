@@ -1,14 +1,14 @@
-import React from "react";
 import {
   SecaoExperiencia,
-  TituloSecao,
   LinhaTempo,
   ItemExperiencia,
   CargoExperiencia,
   EmpresaExperiencia,
   PeriodoExperiencia,
   ListaExperiencia,
+  FonteExperiencia,
 } from "./estilos";
+import TituloSecao from "../TituloSecao";
 
 const experiencias = [
   {
@@ -40,6 +40,7 @@ const experiencias = [
       "−23% no tempo de atendimento",
       "+47% na satisfação dos clientes",
     ],
+    fonte: "Métricas medidas pelas métricas próprias de eficiência do banco.",
   },
   {
     cargo: "Agente de Negócios",
@@ -68,6 +69,9 @@ function Experiencia() {
                 <li key={item}>{item}</li>
               ))}
             </ListaExperiencia>
+            {experiencia.fonte && (
+              <FonteExperiencia>{experiencia.fonte}</FonteExperiencia>
+            )}
           </ItemExperiencia>
         ))}
       </LinhaTempo>

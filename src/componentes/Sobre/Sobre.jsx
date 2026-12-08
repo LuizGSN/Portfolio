@@ -1,22 +1,18 @@
-import React from "react";
 import {
   FaCode,
   FaGlobeAmericas,
-  FaGamepad,
-  FaDatabase,
-  FaServer,
   FaLaptopCode,
 } from "react-icons/fa";
 import { GiBrain } from "react-icons/gi";
 import {
   SecaoSobre,
   ContainerSobre,
-  TituloSecao,
   ConteudoSobre,
   TextoSobre,
   ImagemSobre,
   Highlights,
 } from "./estilos";
+import TituloSecao from "../TituloSecao";
 
 function Sobre() {
   return (
@@ -38,15 +34,6 @@ function Sobre() {
               Combino sólida base técnica em{" "}
               <span className="underline">JavaScript, React, Node.js e Python</span> com{" "}
               <span className="underline">6 anos de experiência corporativa</span> no Itaú Unibanco.
-            </p>
-            <p>
-              <FaServer
-                style={{ marginRight: "8px", verticalAlign: "middle" }}
-              />
-              Atualmente suporte técnico na Emilio Ribas, com atuação em atendimento a usuários, Active Directory, GLPI e infraestrutura de TI em ambiente de saúde.
-              <FaDatabase
-                style={{ marginLeft: "6px", verticalAlign: "middle" }}
-              />{" "}
             </p>
             <p>
               <GiBrain
@@ -77,6 +64,9 @@ function Sobre() {
                 <span className="underline">Idiomas:</span> Português (nativo) |
                 Inglês (fluente — técnico e conversação)
               </p>
+              <p>
+                <span className="underline">Localização:</span> Fortaleza, CE — trabalho remoto
+              </p>
               <hr />
             </Highlights>
           </TextoSobre>
@@ -84,6 +74,7 @@ function Sobre() {
             <img
               src="/imagens/LuizGSN-completo.jpg"
               alt="Luiz Gonzaga"
+              loading="lazy"
             />
           </ImagemSobre>
         </ConteudoSobre>
