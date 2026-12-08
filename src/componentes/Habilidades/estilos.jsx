@@ -7,24 +7,23 @@ export const SecaoHabilidades = styled.section`
   align-items: center;
 `;
 
+// As colunas têm só a altura do próprio conteúdo (align-items: start):
+// o cartão de Soft Skills não estica até a altura da coluna da direita
+// (Hard Skills + Suporte & Infraestrutura), então não sobra faixa vazia
+// dentro dele — o respiro fica fora do cartão, como no restante da seção.
 export const ContainerGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
   width: 100%;
   max-width: 1000px;
-  align-items: stretch;
+  align-items: start;
 
   @media (min-width: 769px) {
     grid-template-columns: 1fr 1fr;
   }
 `;
 
-// Coluna em flex para que as listas de skills ocupem a altura disponível:
-// o grupo Suporte & Infraestrutura distribui os itens por toda a altura
-// do cartão (space-evenly), e a lista de Soft Skills usa 1 coluna no
-// desktop (6 fileiras) com espaçamento normal, para preencher o cartão
-// sem deixar faixa vazia nem vazio entre as fileiras.
 export const Coluna = styled.div`
   display: flex;
   flex-direction: column;
