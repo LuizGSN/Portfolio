@@ -119,7 +119,7 @@ const ProjetoCard = ({ projeto }) => {
 const projetos = [
   {
     id: 1,
-    titulo: "FinanceTrack | App Financeiro Minimalista Fullstack",
+    titulo: "FinanceTrack | App Financeiro Minimalista Full Stack",
     descricao:
       "Aplicação fullstack para controle financeiro pessoal, com interface minimalista em tema claro/escuro, autenticação JWT, CRUD de receitas e despesas, dashboard, analytics, controle de investimentos e acesso demo disponível no login.",
     nota: "Conta demo: demo@financetrack.app / demo123456",
@@ -155,7 +155,7 @@ const projetos = [
   },
   {
     id: 3,
-    titulo: "TaskTrack | Gerenciamento de Tarefas Fullstack",
+    titulo: "TaskTrack | Gerenciamento de Tarefas Full Stack",
     descricao:
       "Aplicação fullstack de gerenciamento de tarefas com API REST, filtros de listagem, prioridade urgente, persistência em PostgreSQL via Neon e interface React com dark mode. Backend publicado no Render e frontend publicado na Vercel.",
     nota: "O servidor pode levar até ~1 minuto para acordar na primeira visita",

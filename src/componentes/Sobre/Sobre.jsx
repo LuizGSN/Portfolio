@@ -30,7 +30,7 @@ function Sobre() {
               infraestrutura de TI. Também sou Desenvolvedor{" "}
               <span className="underline">Full Stack</span> com formação prática pela{" "}
               <span className="underline">Infinity School</span> e cursando{" "}
-              <span className="underline">Análise e Desenvolvimento de Sistemas</span> na UNIFOR.
+              <span className="underline">Análise e Desenvolvimento de Sistemas</span> na Unifor.
               Combino sólida base técnica em{" "}
               <span className="underline">JavaScript, React, Node.js e Python</span> com{" "}
               <span className="underline">6 anos de experiência corporativa</span> no Itaú Unibanco.

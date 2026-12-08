@@ -86,11 +86,11 @@ function Habilidades() {
     { nome: 'Active Directory', icone: <FaSitemap /> },
     { nome: 'SLA', icone: <FaFileContract /> },
     { nome: 'Microsoft 365', icone: <FaMicrosoft /> },
-    { nome: 'redes/Wi-Fi', icone: <FaWifi /> },
-    { nome: 'backup e restauração', icone: <FaDatabase /> },
-    { nome: 'inventário/patrimônio', icone: <FaBoxes /> },
-    { nome: 'acesso remoto', icone: <FaDesktop /> },
-    { nome: 'impressoras', icone: <FaPrint /> },
+    { nome: 'Redes/Wi-Fi', icone: <FaWifi /> },
+    { nome: 'Backup e Restauração', icone: <FaDatabase /> },
+    { nome: 'Inventário/Patrimônio', icone: <FaBoxes /> },
+    { nome: 'Acesso Remoto', icone: <FaDesktop /> },
+    { nome: 'Impressoras', icone: <FaPrint /> },
   ];
 
   const aoTeclarAba = (evento, indice) => {
