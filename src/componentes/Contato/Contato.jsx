@@ -27,6 +27,10 @@ function Contato() {
           Falar pelo WhatsApp
         </BotaoWhatsapp>
         <RedesSociaisInfo>
+          <a href="mailto:luiz_sa7@hotmail.com">luiz_sa7@hotmail.com</a>
+          <a href="https://www.linkedin.com/in/luizgsn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </RedesSociaisInfo>
+        <RedesSociaisInfo>
           Minhas redes sociais e e-mail estão logo abaixo <br />
           <FaArrowDown />
         </RedesSociaisInfo>        
