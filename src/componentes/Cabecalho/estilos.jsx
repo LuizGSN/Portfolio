@@ -38,12 +38,12 @@ export const NavLogo = styled.div`
 `;
 
 export const NavMenu = styled.nav`
-  display: flex;
+  display: none;
   align-items: center;
   gap: 2rem;
 
-  @media (max-width: 768px) {
-    display: none;
+  @media (min-width: 769px) {
+    display: flex;
   }
 `;
 
@@ -81,7 +81,7 @@ export const NavItem = styled.a`
 `;
 
 export const MobileMenuButton = styled.button`
-  display: none;
+  display: block;
   cursor: pointer;
   color: ${({ theme }) => theme.texto};
   background: none;
@@ -93,8 +93,8 @@ export const MobileMenuButton = styled.button`
     transform: scale(1.1);
   }
 
-  @media (max-width: 768px) {
-    display: block;
+  @media (min-width: 769px) {
+    display: none;
   }
 `;
 
