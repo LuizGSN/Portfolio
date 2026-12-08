@@ -11,22 +11,57 @@ const fadeIn = keyframes`
   }
 `;
 
+// Glitch visível no estilo Codewonders: ciclo curto (3s) com três rajadas
+// por ciclo, deslocamento RGB maior (3px, opacidade 0.8) e um leve efeito
+// de fatia (clip-path) na rajada do meio. O respeito a
+// prefers-reduced-motion continua valendo pela regra global em
+// EstiloGlobal, que desliga as animações nesse caso.
 const glitch = keyframes`
-  0%, 91% {
+  0%, 7% {
     text-shadow: none;
     transform: translateX(0);
+    clip-path: inset(0 0 0 0);
   }
-  92% {
-    text-shadow: 2px 0 rgba(255, 0, 128, 0.55), -2px 0 rgba(0, 255, 255, 0.55);
-    transform: translateX(1px);
+  8% {
+    text-shadow: 3px 0 rgba(255, 0, 128, 0.8), -3px 0 rgba(0, 255, 255, 0.8);
+    transform: translateX(2px);
   }
-  95% {
-    text-shadow: -2px 0 rgba(255, 0, 128, 0.55), 2px 0 rgba(0, 255, 255, 0.55);
-    transform: translateX(-1px);
+  10% {
+    text-shadow: -3px 0 rgba(255, 0, 128, 0.8), 3px 0 rgba(0, 255, 255, 0.8);
+    transform: translateX(-2px);
   }
-  98%, 100% {
+  12%, 44% {
     text-shadow: none;
     transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+  45% {
+    text-shadow: 3px 0 rgba(255, 0, 128, 0.8), -3px 0 rgba(0, 255, 255, 0.8);
+    transform: translateX(2px);
+    clip-path: inset(12% 0 58% 0);
+  }
+  47% {
+    text-shadow: -3px 0 rgba(255, 0, 128, 0.8), 3px 0 rgba(0, 255, 255, 0.8);
+    transform: translateX(-2px);
+    clip-path: inset(62% 0 8% 0);
+  }
+  49%, 79% {
+    text-shadow: none;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+  80% {
+    text-shadow: 3px 0 rgba(255, 0, 128, 0.8), -3px 0 rgba(0, 255, 255, 0.8);
+    transform: translateX(2px);
+  }
+  82% {
+    text-shadow: -3px 0 rgba(255, 0, 128, 0.8), 3px 0 rgba(0, 255, 255, 0.8);
+    transform: translateX(-2px);
+  }
+  84%, 100% {
+    text-shadow: none;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
   }
 `;
 
@@ -69,7 +104,11 @@ export const TituloHero = styled.h1`
   line-height: 1.05;
   color: ${({ theme }) => theme.texto};
   margin-bottom: 1.75rem;
-  animation: ${glitch} 5s infinite;
+  animation: ${glitch} 3s infinite;
+
+  &:hover {
+    animation: ${glitch} 0.8s infinite;
+  }
 `;
 
 export const TextoHero = styled.p`
@@ -156,17 +195,26 @@ export const IconeRedeSocial = styled.a`
   }
 `;
 
+// Marca d'água gigante no canto inferior esquerdo, fixa na janela como o
+// "CW." do Codewonders: acompanha a rolagem em todas as seções, sempre
+// atrás do conteúdo (z-index 0, #root tem z-index 1). No celular fica
+// menor e mais sutil para não pesar.
 export const MarcaDagua = styled.span`
-  position: absolute;
+  position: fixed;
   left: -1rem;
   bottom: -5rem;
   z-index: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(10rem, 32vw, 22rem);
+  font-size: clamp(7rem, 24vw, 14rem);
   font-weight: 700;
   line-height: 0.8;
   color: ${({ theme }) => theme.texto};
-  opacity: 0.05;
+  opacity: 0.04;
   pointer-events: none;
   user-select: none;
+
+  @media (min-width: 769px) {
+    font-size: clamp(10rem, 32vw, 22rem);
+    opacity: 0.05;
+  }
 `;
