@@ -9,20 +9,19 @@ export const SecaoHabilidades = styled.section`
 
 export const ContainerGrid = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   width: 100%;
   max-width: 1000px;
   align-items: stretch;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  @media (min-width: 769px) {
+    grid-template-columns: 1fr 1fr;
   }
 `;
 
 export const Coluna = styled.div`
-  padding: 2rem;
+  padding: 1.5rem;
   background: ${({ theme }) => theme.superficie};
   border-radius: 16px;
   border: 1px solid ${({ theme }) => theme.borda};
@@ -51,8 +50,8 @@ export const Coluna = styled.div`
     margin-top: 2.5rem;
   }
 
-  @media (max-width: 768px) {
-    padding: 1.5rem;
+  @media (min-width: 769px) {
+    padding: 2rem;
   }
 `;
 
