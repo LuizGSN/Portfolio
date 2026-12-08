@@ -1,5 +1,4 @@
-import styled from 'styled-components';
-import { keyframes } from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 const fadeIn = keyframes`
   from {
@@ -12,126 +11,106 @@ const fadeIn = keyframes`
   }
 `;
 
-const piscaCursor = keyframes`
-  from { opacity: 0; }
-  to { opacity: 1; }
+const glitch = keyframes`
+  0%, 91% {
+    text-shadow: none;
+    transform: translateX(0);
+  }
+  92% {
+    text-shadow: 2px 0 rgba(255, 0, 128, 0.55), -2px 0 rgba(0, 255, 255, 0.55);
+    transform: translateX(1px);
+  }
+  95% {
+    text-shadow: -2px 0 rgba(255, 0, 128, 0.55), 2px 0 rgba(0, 255, 255, 0.55);
+    transform: translateX(-1px);
+  }
+  98%, 100% {
+    text-shadow: none;
+    transform: translateX(0);
+  }
 `;
 
 export const SecaoHero = styled.section`
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 0 5%;
-  background-color: ${({ theme }) => theme.fundo};
+  padding: 7rem 5% 4rem;
   position: relative;
   overflow: hidden;
-  height: 100vh;
-  width: 100%;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background: url('src/assets/imagens/hero-pattern.svg') no-repeat;
-    background-position: center;
-    background-size: contain;
-    opacity: 0.1;
-    z-index: 0;
-
-    @media (max-width: 768px) {
-      background-size: cover;
-      opacity: 0.05;
-    }
-  }
 `;
 
 export const HeroContainer = styled.div`
   width: 100%;
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
-  display: flex;
-  justify-content: center;
 `;
 
 export const ConteudoHero = styled.div`
   position: relative;
   z-index: 1;
-  height: 100%;
-  max-width: 800px;
   animation: ${fadeIn} 1s ease-out forwards;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2rem;
-
-  @media (max-width: 480px) {
-    padding: 1rem;
-  }
 `;
 
-export const SubtituloHero = styled.h2`
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 400;
-  margin-bottom: 2rem;
-  color: ${({ theme }) => theme.texto};
-  line-height: 1.6;
-  max-width: 100%;
-
-  .texto-digitando {
-    display: inline-block;
-    min-height: 1.5em;
-  }
-
-  .cursor {
-    display: inline-block;
-    animation: ${piscaCursor} 0.7s infinite;
-    color: ${({ theme }) => theme.primaria};
-  }
+export const KickerHero = styled.p`
+  font-family: ${({ theme }) => theme.fonteDisplay};
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.destaque};
+  margin-bottom: 1rem;
 `;
 
 export const TituloHero = styled.h1`
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-  font-weight: 400;
-  background: ${({ theme }) => theme.texto};
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: ${({ theme }) => theme.fonteDisplay};
+  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  color: ${({ theme }) => theme.texto};
+  margin-bottom: 1.75rem;
+  animation: ${glitch} 5s infinite;
+`;
 
-  @media (max-width: 480px) {
-    font-size: 2.2rem;
-    margin-bottom: 1rem;
+export const TextoHero = styled.p`
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.7;
+  color: ${({ theme }) => theme.textoSuave};
+  max-width: 640px;
+  margin-bottom: 2rem;
+
+  a {
+    color: ${({ theme }) => theme.texto};
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid ${({ theme }) => theme.destaque};
+
+    &:hover {
+      color: ${({ theme }) => theme.destaque};
+    }
   }
 `;
 
 export const BotaoHero = styled.button`
-  padding: 1rem 2rem;
-  background-color: ${({ theme }) => theme.primaria};
-  color: ${({ theme }) => theme.secundaria};
-  border: none;
+  padding: 0.9rem 1.8rem;
+  background-color: transparent;
+  color: ${({ theme }) => theme.texto};
+  border: 1px solid ${({ theme }) => theme.borda};
   border-radius: 50px;
-  font-weight: 500;
-  font-size: 1.1rem;
+  font-family: ${({ theme }) => theme.fonteCorpo};
+  font-weight: 600;
+  font-size: 1rem;
   transition: all 0.3s ease;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
 
   &:hover {
-    background-color: ${({ theme }) => theme.destaque};
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    border-color: ${({ theme }) => theme.destaque};
+    color: ${({ theme }) => theme.destaque};
     transform: translateY(-2px);
   }
 
@@ -147,10 +126,16 @@ export const BotaoHero = styled.button`
   &:hover svg {
     transform: scale(1.1);
   }
+`;
 
-  &:focus {
-    outline: 2px solid ${({ theme }) => theme.destaque};
-    outline-offset: 3px;
+export const LinkVerMais = styled.a`
+  display: block;
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+  color: ${({ theme }) => theme.textoSuave};
+
+  &:hover {
+    color: ${({ theme }) => theme.destaque};
   }
 `;
 
@@ -158,22 +143,30 @@ export const RedesSociais = styled.div`
   display: flex;
   gap: 1.5rem;
   margin-top: 2rem;
-  justify-content: center;
 `;
 
 export const IconeRedeSocial = styled.a`
-  color: ${({ theme }) => theme.texto};
-  font-size: 1.8rem;
+  color: ${({ theme }) => theme.textoSuave};
+  font-size: 1.6rem;
   transition: all 0.3s ease;
-  opacity: 0.8;
 
   &:hover {
     color: ${({ theme }) => theme.destaque};
-    opacity: 1;
     transform: translateY(-3px);
   }
+`;
 
-  @media (max-width: 768px) {
-    font-size: 1.5rem;
-  }
+export const MarcaDagua = styled.span`
+  position: absolute;
+  left: -1rem;
+  bottom: -5rem;
+  z-index: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(10rem, 32vw, 22rem);
+  font-weight: 700;
+  line-height: 0.8;
+  color: ${({ theme }) => theme.texto};
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
 `;
