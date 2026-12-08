@@ -1,8 +1,12 @@
-import { FiGithub, FiExternalLink, FiKey } from "react-icons/fi";
+import { useRef, useState } from "react";
+import { FiGithub, FiExternalLink, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import {
   SecaoProjetos,
   SubtituloProjetos,
-  GradeProjetos,
+  Carrossel,
+  JanelaCarrossel,
+  TrilhoCarrossel,
+  SlideProjeto,
   CartaoProjeto,
   ImagemContainer,
   ImagemProjeto,
@@ -14,45 +18,50 @@ import {
   TagTecnologia,
   BotoesAcao,
   BotaoLink,
+  ControlesCarrossel,
+  BotaoSeta,
+  Bolinhas,
+  Bolinha,
+  Contador,
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
 
 import {
-  DiReact,
-  DiNodejs,
-  DiHtml5,
-  DiCss3,
-  DiJavascript1,
-} from "react-icons/di";
-import {
+  SiHtml5,
+  SiCss3,
+  SiJavascript,
+  SiReact,
   SiStyledcomponents,
   SiTailwindcss,
   SiReactrouter,
-  SiPostgresql,
+  SiNodedotjs,
   SiExpress,
+  SiPostgresql,
   SiDocker,
   SiVite,
   SiRender,
   SiVercel,
+  SiJsonwebtokens,
 } from "react-icons/si";
 
 const Tecnologia = ({ nome }) => {
   const iconesTecnologias = {
-    HTML5: <DiHtml5 />,
-    CSS3: <DiCss3 />,
-    JavaScript: <DiJavascript1 />,
-    React: <DiReact />,
+    HTML5: <SiHtml5 />,
+    CSS3: <SiCss3 />,
+    JavaScript: <SiJavascript />,
+    React: <SiReact />,
     "Styled Components": <SiStyledcomponents />,
     "Tailwind CSS": <SiTailwindcss />,
     "React Router": <SiReactrouter />,
-    "Node.js": <DiNodejs />,
+    "Node.js": <SiNodedotjs />,
     Express: <SiExpress />,
     PostgreSQL: <SiPostgresql />,
     Docker: <SiDocker />,
     Vite: <SiVite />,
     Render: <SiRender />,
     Vercel: <SiVercel />,
-    JWT: <FiKey />,
+    JWT: <SiJsonwebtokens />,
+    // Recharts e Neon não têm ícone no Simple Icons: a tag sai só com o texto.
   };
 
   return (
@@ -167,6 +176,42 @@ const projetos = [
 ];
 
 export default function Projetos() {
+  const [indice, setIndice] = useState(0);
+  const toqueInicioX = useRef(null);
+
+  const total = projetos.length;
+
+  const irPara = (novoIndice) => {
+    setIndice(((novoIndice % total) + total) % total);
+  };
+
+  const anterior = () => irPara(indice - 1);
+  const proximo = () => irPara(indice + 1);
+
+  const aoTeclar = (evento) => {
+    if (evento.key === "ArrowLeft") {
+      evento.preventDefault();
+      anterior();
+    }
+    if (evento.key === "ArrowRight") {
+      evento.preventDefault();
+      proximo();
+    }
+  };
+
+  const aoIniciarToque = (evento) => {
+    toqueInicioX.current = evento.touches[0].clientX;
+  };
+
+  const aoTerminarToque = (evento) => {
+    if (toqueInicioX.current === null) return;
+    const distancia = evento.changedTouches[0].clientX - toqueInicioX.current;
+    toqueInicioX.current = null;
+    if (Math.abs(distancia) < 50) return;
+    if (distancia < 0) proximo();
+    else anterior();
+  };
+
   return (
     <SecaoProjetos id="projetos">
       <TituloSecao>Meus Projetos</TituloSecao>
@@ -174,11 +219,52 @@ export default function Projetos() {
         Projetos pessoais de desenvolvimento web, feitos em paralelo aos estudos
         — sem vínculo com o trabalho de suporte.
       </SubtituloProjetos>
-      <GradeProjetos>
-        {projetos.map((projeto) => (
-          <ProjetoCard key={projeto.id} projeto={projeto} />
-        ))}
-      </GradeProjetos>
+      <Carrossel
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label="Carrossel de projetos"
+        tabIndex={0}
+        onKeyDown={aoTeclar}
+      >
+        <JanelaCarrossel
+          onTouchStart={aoIniciarToque}
+          onTouchEnd={aoTerminarToque}
+        >
+          <TrilhoCarrossel $indice={indice}>
+            {projetos.map((projeto, i) => (
+              <SlideProjeto
+                key={projeto.id}
+                $ativo={i === indice}
+                aria-hidden={i !== indice}
+              >
+                <ProjetoCard projeto={projeto} />
+              </SlideProjeto>
+            ))}
+          </TrilhoCarrossel>
+        </JanelaCarrossel>
+        <ControlesCarrossel>
+          <BotaoSeta onClick={anterior} aria-label="Projeto anterior">
+            <FiChevronLeft />
+          </BotaoSeta>
+          <Bolinhas>
+            {projetos.map((projeto, i) => (
+              <Bolinha
+                key={projeto.id}
+                $ativo={i === indice}
+                onClick={() => irPara(i)}
+                aria-label={`Ir para o projeto ${i + 1}: ${projeto.titulo}`}
+                aria-current={i === indice}
+              />
+            ))}
+          </Bolinhas>
+          <Contador aria-live="polite">
+            {indice + 1} / {total}
+          </Contador>
+          <BotaoSeta onClick={proximo} aria-label="Próximo projeto">
+            <FiChevronRight />
+          </BotaoSeta>
+        </ControlesCarrossel>
+      </Carrossel>
     </SecaoProjetos>
   );
 }
