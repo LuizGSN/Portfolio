@@ -1,78 +1,50 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { 
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import {
   NavbarContainer,
   NavLogo,
   NavMenu,
   NavItem,
   MobileMenuButton,
   MobileMenu,
-  ThemeToggle
+  ThemeToggle,
 } from './estilos';
 import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
 
 const navItems = [
   { label: 'Início', path: '/', isHash: false },
   { label: 'Sobre', path: '#sobre', isHash: true },
+  { label: 'Experiência', path: '#experiencia', isHash: true },
   { label: 'Habilidades', path: '#habilidades', isHash: true },
   { label: 'Projetos', path: '#projetos', isHash: true },
-  { label: 'Contato', path: '#contato', isHash: true }
+  { label: 'Contato', path: '#contato', isHash: true },
 ];
 
 export default function Cabecalho({ alternarTema, temaDark }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
-  const timeoutRef = useRef(null);
   const [activeSection, setActiveSection] = useState(null);
-  const observerRef = useRef(null);
+  const location = useLocation();
+  const botaoMenuRef = useRef(null);
 
   useEffect(() => {
     const sections = document.querySelectorAll('section[id]');
-    
-    const observerCallback = (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          setActiveSection(`#${entry.target.id}`);
-        }
-      });
-    };
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.5
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { root: null, rootMargin: '0px', threshold: 0.5 },
+    );
 
-    observerRef.current = new IntersectionObserver(observerCallback, observerOptions);
-    
-    sections.forEach(section => {
-      observerRef.current.observe(section);
-    });
+    sections.forEach((section) => observer.observe(section));
 
-    return () => {
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
-    };
+    return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      const isDark = savedTheme === 'dark';
-      if (isDark !== temaDark) {
-        alternarTema();
-      }
-    }
-  }, [temaDark, alternarTema]);
-
-  const handleToggleTheme = useCallback(() => {
-    const newTheme = !temaDark;
-    localStorage.setItem('theme', newTheme ? 'dark' : 'light');
-    alternarTema();
-  }, [temaDark, alternarTema]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -80,31 +52,40 @@ export default function Cabecalho({ alternarTema, temaDark }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        botaoMenuRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (location.hash) {
+      setActiveSection(location.hash);
+    } else if (window.scrollY < 100) {
+      setActiveSection(null);
+    }
+  }, [location]);
+
   const handleNavigation = (path, isHash = false) => {
     setMobileOpen(false);
-    
+
     if (isHash) {
-      if (location.pathname !== '/') {
-        navigate('/', { state: { hash: path } });
-      } else {
-        clearTimeout(timeoutRef.current);
-        timeoutRef.current = setTimeout(() => {
-          const element = document.getElementById(path.replace('#', ''));
-          element?.scrollIntoView({ behavior: 'smooth' });
-        }, 50);
-      }
+      const element = document.getElementById(path.replace('#', ''));
+      element?.scrollIntoView({ behavior: 'smooth' });
     } else {
-      if (path === '/') window.scrollTo({ top: 0, behavior: 'smooth' });
-      navigate(path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   const isActive = (path, isHash) => {
     if (path === '/' && !isHash) {
-      const isTopo = window.scrollY < 100;
-      const isHomePage = location.pathname === '/';
-      const noHash = !location.hash;
-      return (isTopo && !activeSection) || (isHomePage && noHash && isTopo);
+      return window.scrollY < 100 && !activeSection;
     }
     if (isHash) {
       return activeSection === path || location.hash === path;
@@ -112,52 +93,17 @@ export default function Cabecalho({ alternarTema, temaDark }) {
     return location.pathname === path;
   };
 
-  useEffect(() => {
-    if (location.hash) {
-      setActiveSection(location.hash);
-    } else if (location.pathname === '/' && window.scrollY < 100) {
-      setActiveSection(null);
-    }
-  }, [location]);
-
-  useEffect(() => {
-    const checkInitialSection = () => {
-      if (location.hash) {
-        const element = document.getElementById(location.hash.substring(1));
-        if (element) {
-          setTimeout(() => {
-            element.scrollIntoView();
-            setActiveSection(location.hash);
-          }, 100);
-        }
-      } else if (window.scrollY < 100) {
-        setActiveSection(null);
-      }
-    };
-
-    checkInitialSection();
-  }, [location.hash]);
-
-  useEffect(() => {
-    if (location.state?.hash) {
-      setTimeout(() => {
-        const element = document.getElementById(location.state.hash.replace('#', ''));
-        element?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    }
-  }, [location]);
-
   return (
     <>
       <NavbarContainer $scrolled={scrolled}>
-        <NavLogo 
-          as={Link} 
-          to="/" 
+        <NavLogo
+          as={Link}
+          to="/"
           onClick={(e) => { e.preventDefault(); handleNavigation('/'); }}
         >
           <span>Luiz</span>Gonzaga
         </NavLogo>
-        
+
         <NavMenu>
           {navItems.map((item) => (
             <NavItem
@@ -169,19 +115,28 @@ export default function Cabecalho({ alternarTema, temaDark }) {
               {item.label}
             </NavItem>
           ))}
-          
-          <ThemeToggle onClick={handleToggleTheme} $temaDark={temaDark}>
+
+          <ThemeToggle
+            onClick={alternarTema}
+            $temaDark={temaDark}
+            aria-label={temaDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+          >
             <FiSun className="sun" />
             <FiMoon className="moon" />
           </ThemeToggle>
         </NavMenu>
 
-        <MobileMenuButton onClick={() => setMobileOpen(!mobileOpen)}>
+        <MobileMenuButton
+          ref={botaoMenuRef}
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+        >
           {mobileOpen ? <FiX size={24} /> : <FiMenu size={24} />}
         </MobileMenuButton>
       </NavbarContainer>
 
-      <MobileMenu $open={mobileOpen}>
+      <MobileMenu $open={mobileOpen} aria-hidden={!mobileOpen}>
         {navItems.map((item) => (
           <NavItem
             key={item.path}
@@ -192,7 +147,11 @@ export default function Cabecalho({ alternarTema, temaDark }) {
             {item.label}
           </NavItem>
         ))}
-        <ThemeToggle onClick={handleToggleTheme} $temaDark={temaDark}>
+        <ThemeToggle
+          onClick={alternarTema}
+          $temaDark={temaDark}
+          aria-label={temaDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+        >
           <FiSun className="sun" />
           <FiMoon className="moon" />
         </ThemeToggle>

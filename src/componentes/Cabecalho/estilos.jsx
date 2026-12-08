@@ -4,22 +4,23 @@ export const NavbarContainer = styled.header`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: ${({ $scrolled }) => $scrolled ? '1.5rem 5%' : '1.5rem 5%'};
-  background: ${({ theme }) => theme.fundo + 'cc'};
+  padding: 1.25rem 5%;
+  background: ${({ theme }) => theme.fundo + 'e6'};
   backdrop-filter: blur(12px);
   position: fixed;
   width: 100%;
   top: 0;
   z-index: 1000;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  border-bottom: 1px solid ${({ theme }) => theme.primaria + '20'};
+  border-bottom: 1px solid ${({ theme }) => theme.borda};
 `;
 
 export const NavLogo = styled.div`
-  font-size: 1.8rem;
+  font-family: ${({ theme }) => theme.fonteDisplay};
+  font-size: 1.5rem;
   font-weight: 700;
-  color: ${({ theme }) => theme.primaria};
+  letter-spacing: 0.08em;
+  color: ${({ theme }) => theme.texto};
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -32,7 +33,7 @@ export const NavLogo = styled.div`
   }
 
   span {
-    color: ${({ theme }) => theme.primaria};
+    color: ${({ theme }) => theme.destaque};
   }
 `;
 
@@ -48,10 +49,10 @@ export const NavMenu = styled.nav`
 
 export const NavItem = styled.a`
   position: relative;
-  font-weight: ${({ $active }) => $active ? '600' : '500'};
-  color: ${({ theme, $active }) => $active ? theme.destaque : theme.primaria};
+  font-weight: ${({ $active }) => ($active ? '600' : '500')};
+  color: ${({ theme, $active }) => ($active ? theme.texto : theme.textoSuave)};
   text-decoration: none;
-  font-size: 1.1rem;
+  font-size: 1rem;
   padding: 0.5rem 0;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -64,7 +65,7 @@ export const NavItem = styled.a`
     position: absolute;
     bottom: 0;
     left: 0;
-    width: ${({ $active }) => $active ? '100%' : '0'};
+    width: ${({ $active }) => ($active ? '100%' : '0')};
     height: 2px;
     background: ${({ theme }) => theme.destaque};
     transition: width 0.3s ease;
@@ -72,17 +73,20 @@ export const NavItem = styled.a`
 
   &:hover {
     color: ${({ theme }) => theme.destaque};
-    
+
     &::after {
       width: 100%;
     }
   }
 `;
 
-export const MobileMenuButton = styled.div`
+export const MobileMenuButton = styled.button`
   display: none;
   cursor: pointer;
-  color: ${({ theme }) => theme.primaria};
+  color: ${({ theme }) => theme.texto};
+  background: none;
+  border: none;
+  padding: 0.5rem;
   transition: transform 0.3s;
 
   &:hover {
@@ -99,22 +103,23 @@ export const MobileMenu = styled.div`
   top: 0;
   right: 0;
   width: 70%;
-  height: 100vh;
-  background: ${({ theme }) => theme.fundo + 'ee'};
-  backdrop-filter: blur(15px);
-  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+  height: 100dvh;
+  background: ${({ theme }) => theme.superficie};
+  border-left: 1px solid ${({ theme }) => theme.borda};
   z-index: 999;
   padding: 6rem 2rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  transform: ${({ $open }) => $open ? 'translateX(0)' : 'translateX(100%)'};
-  transition: transform 0.3s ease;
+  transform: ${({ $open }) => ($open ? 'translateX(0)' : 'translateX(100%)')};
+  visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
+  transition: transform 0.3s ease, visibility 0.3s ease;
 
   ${NavItem} {
     font-size: 1.2rem;
     padding: 0.75rem 0;
-    border-bottom: 1px solid ${({ theme }) => theme.primaria + '20'};
+    border-bottom: 1px solid ${({ theme }) => theme.borda};
+    text-align: left;
   }
 `;
 
@@ -125,8 +130,9 @@ export const ThemeToggle = styled.button`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: ${({ theme }) => theme.fundo};
-  border: 2px solid ${({ theme }) => theme.primaria};
+  background: ${({ theme }) => theme.superficie};
+  border: 1px solid ${({ theme }) => theme.borda};
+  color: ${({ theme }) => theme.texto};
   cursor: pointer;
   transition: all 0.3s ease;
   position: relative;
@@ -138,14 +144,13 @@ export const ThemeToggle = styled.button`
   }
 
   .sun {
-    opacity: ${({ $temaDark }) => $temaDark ? 0 : 1};
-    transform: ${({ $temaDark }) => $temaDark ? 'translateY(50px)' : 'translateY(0)'};
+    opacity: ${({ $temaDark }) => ($temaDark ? 0 : 1)};
+    transform: ${({ $temaDark }) => ($temaDark ? 'translateY(50px)' : 'translateY(0)')};
   }
 
   .moon {
-    color: var(--cor-primaria);
-    opacity: ${({ $temaDark }) => $temaDark ? 1 : 0};
-    transform: ${({ $temaDark }) => $temaDark ? 'translateY(0)' : 'translateY(-50px)'};
+    opacity: ${({ $temaDark }) => ($temaDark ? 1 : 0)};
+    transform: ${({ $temaDark }) => ($temaDark ? 'translateY(0)' : 'translateY(-50px)')};
   }
 
   &:hover {
