@@ -17,13 +17,13 @@ export const SubtituloProjetos = styled.p`
 
 export const GradeProjetos = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 2rem;
   width: 100%;
   max-width: 1000px;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
+  @media (min-width: 769px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 `;
 
@@ -41,11 +41,11 @@ export const CartaoProjeto = styled.article`
 `;
 
 export const ImagemContainer = styled.div`
-  height: 200px;
+  height: 180px;
   overflow: hidden;
 
-  @media (max-width: 480px) {
-    height: 180px;
+  @media (min-width: 481px) {
+    height: 200px;
   }
 `;
 
