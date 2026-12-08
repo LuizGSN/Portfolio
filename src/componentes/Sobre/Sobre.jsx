@@ -29,9 +29,12 @@ function Sobre() {
               <FaCode
                 style={{ marginRight: "8px", verticalAlign: "middle" }}
               />
-              Desenvolvedor <span className="underline">Full Stack</span>{" "}
-              com formação prática pela <span className="underline">Infinity School</span> e
-              cursando <span className="underline">Análise e Desenvolvimento de Sistemas</span> na UNIFOR.
+              Sou <span className="underline">Suporte Técnico na Emilio Ribas</span>, com
+              atuação em atendimento a usuários, Active Directory, GLPI e
+              infraestrutura de TI. Também sou Desenvolvedor{" "}
+              <span className="underline">Full Stack</span> com formação prática pela{" "}
+              <span className="underline">Infinity School</span> e cursando{" "}
+              <span className="underline">Análise e Desenvolvimento de Sistemas</span> na UNIFOR.
               Combino sólida base técnica em{" "}
               <span className="underline">JavaScript, React, Node.js e Python</span> com{" "}
               <span className="underline">6 anos de experiência corporativa</span> no Itaú Unibanco.
