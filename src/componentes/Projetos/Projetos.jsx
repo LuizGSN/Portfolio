@@ -1,51 +1,33 @@
-import React, { useState } from "react";
-import { FiChevronLeft, FiChevronRight, FiGithub, FiExternalLink, FiKey } from "react-icons/fi";
+import { FiGithub, FiExternalLink, FiKey } from "react-icons/fi";
 import {
   SecaoProjetos,
-  TituloSecao,
-  CarrosselContainer,
-  CarrosselViewport,
-  CarrosselTrilha,
-  SlideProjeto,
-  ControleCarrossel,
-  IndicadoresCarrossel,
-  IndicadorCarrossel,
-  ContadorCarrossel,
+  SubtituloProjetos,
+  GradeProjetos,
   CartaoProjeto,
   ImagemContainer,
   ImagemProjeto,
   InfoProjeto,
   TituloProjeto,
   DescricaoProjeto,
-  IconesTecnologia,
-  IconeTecnologia,
-  OverlayImagem,
+  NotaProjeto,
+  TagsTecnologia,
+  TagTecnologia,
   BotoesAcao,
-  BotaoRepositorio,
+  BotaoLink,
 } from "./estilos";
+import TituloSecao from "../TituloSecao";
 
 import {
   DiReact,
   DiNodejs,
-  DiMongodb,
   DiHtml5,
   DiCss3,
   DiJavascript1,
-  DiGit,
-  DiGithubBadge,
-  DiFirebase,
-  DiSass,
 } from "react-icons/di";
 import {
-  SiTypescript,
-  SiNextdotjs,
   SiStyledcomponents,
-  SiRedux,
-  SiFramer,
-  SiSqlite,
-  SiAxios,
-  SiReactrouter,
   SiTailwindcss,
+  SiReactrouter,
   SiPostgresql,
   SiExpress,
   SiDocker,
@@ -59,39 +41,25 @@ const Tecnologia = ({ nome }) => {
     HTML5: <DiHtml5 />,
     CSS3: <DiCss3 />,
     JavaScript: <DiJavascript1 />,
-    TypeScript: <SiTypescript />,
     React: <DiReact />,
-    "React Native": <DiReact />,
-    "Next.js": <SiNextdotjs />,
     "Styled Components": <SiStyledcomponents />,
-    Sass: <DiSass />,
     "Tailwind CSS": <SiTailwindcss />,
     "React Router": <SiReactrouter />,
-    Redux: <SiRedux />,
-    "Framer Motion": <SiFramer />,
     "Node.js": <DiNodejs />,
     Express: <SiExpress />,
-    MongoDB: <DiMongodb />,
     PostgreSQL: <SiPostgresql />,
-    SQLite: <SiSqlite />,
-    Axios: <SiAxios />,
     Docker: <SiDocker />,
-    Git: <DiGit />,
-    GitHub: <DiGithubBadge />,
-    Firebase: <DiFirebase />,
     Vite: <SiVite />,
     Render: <SiRender />,
     Vercel: <SiVercel />,
     JWT: <FiKey />,
   };
 
-  const icone = iconesTecnologias[nome];
-
   return (
-    <IconeTecnologia>
-      {icone || <span>{nome}</span>}
-      {icone && <span className="tooltip">{nome}</span>}
-    </IconeTecnologia>
+    <TagTecnologia>
+      {iconesTecnologias[nome]}
+      <span>{nome}</span>
+    </TagTecnologia>
   );
 };
 
@@ -104,35 +72,34 @@ const ProjetoCard = ({ projeto }) => {
           alt={projeto.titulo}
           loading="lazy"
         />
-        <OverlayImagem />
-        {projeto.linkRepositorio && (
-          <BotaoRepositorio
-            href={projeto.linkRepositorio}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FiGithub /> GitHub
-          </BotaoRepositorio>
-        )}
       </ImagemContainer>
       <InfoProjeto>
         <TituloProjeto>{projeto.titulo}</TituloProjeto>
         <DescricaoProjeto>{projeto.descricao}</DescricaoProjeto>
-        {projeto.nota && <DescricaoProjeto>{projeto.nota}</DescricaoProjeto>}
-        <IconesTecnologia>
+        {projeto.nota && <NotaProjeto>{projeto.nota}</NotaProjeto>}
+        <TagsTecnologia>
           {projeto.tecnologias.map((tech) => (
             <Tecnologia key={tech} nome={tech} />
           ))}
-        </IconesTecnologia>
+        </TagsTecnologia>
         <BotoesAcao>
           {projeto.linkDemo && (
-            <a
+            <BotaoLink
               href={projeto.linkDemo}
               target="_blank"
               rel="noopener noreferrer"
             >
               <FiExternalLink /> Projeto
-            </a>
+            </BotaoLink>
+          )}
+          {projeto.linkRepositorio && (
+            <BotaoLink
+              href={projeto.linkRepositorio}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FiGithub /> GitHub
+            </BotaoLink>
           )}
         </BotoesAcao>
       </InfoProjeto>
@@ -166,7 +133,7 @@ const projetos = [
     titulo: "Keeg Store | Loja Virtual com React e Styled Components",
     descricao:
       "Keeg Store é uma aplicação e-commerce construída com React e estilizada com Styled Components. Conta com carrossel de produtos, sistema de favoritos (wishlist), carrinho de compras e navegação entre páginas com React Router, oferecendo uma experiência fluida e interativa.",
-    imagem: "/imagens/Keeg-Store.png",
+    imagem: "/imagens/Keeg-store.png",
     tecnologias: [
       "HTML5",
       "CSS3",
@@ -200,61 +167,18 @@ const projetos = [
 ];
 
 export default function Projetos() {
-  const [indiceAtual, setIndiceAtual] = useState(0);
-
-  const proximoProjeto = () => {
-    setIndiceAtual((indiceAtual + 1) % projetos.length);
-  };
-
-  const projetoAnterior = () => {
-    setIndiceAtual((indiceAtual - 1 + projetos.length) % projetos.length);
-  };
-
-  const projetosVisiveis = Array.from(
-    { length: Math.min(3, projetos.length) },
-    (_, offset) => projetos[(indiceAtual + offset) % projetos.length]
-  );
-
   return (
     <SecaoProjetos id="projetos">
       <TituloSecao>Meus Projetos</TituloSecao>
-      <CarrosselContainer>
-        <ControleCarrossel
-          onClick={projetoAnterior}
-          aria-label="Projeto anterior"
-        >
-          <FiChevronLeft />
-        </ControleCarrossel>
-        <CarrosselViewport>
-          <CarrosselTrilha>
-            {projetosVisiveis.map((projeto) => (
-              <SlideProjeto key={projeto.id}>
-                <ProjetoCard projeto={projeto} />
-              </SlideProjeto>
-            ))}
-          </CarrosselTrilha>
-        </CarrosselViewport>
-        <ControleCarrossel
-          onClick={proximoProjeto}
-          aria-label="Próximo projeto"
-        >
-          <FiChevronRight />
-        </ControleCarrossel>
-      </CarrosselContainer>
-      <IndicadoresCarrossel>
-        {projetos.map((_, indice) => (
-          <IndicadorCarrossel
-            key={indice}
-            ativo={indice === indiceAtual}
-            onClick={() => setIndiceAtual(indice)}
-            aria-label={`Ir para o projeto ${indice + 1}`}
-          />
+      <SubtituloProjetos>
+        Projetos pessoais de desenvolvimento web, feitos em paralelo aos estudos
+        — sem vínculo com o trabalho de suporte.
+      </SubtituloProjetos>
+      <GradeProjetos>
+        {projetos.map((projeto) => (
+          <ProjetoCard key={projeto.id} projeto={projeto} />
         ))}
-      </IndicadoresCarrossel>
-      <ContadorCarrossel>
-        {String(indiceAtual + 1).padStart(2, "0")} /{" "}
-        {String(projetos.length).padStart(2, "0")}
-      </ContadorCarrossel>
+      </GradeProjetos>
     </SecaoProjetos>
   );
 }
