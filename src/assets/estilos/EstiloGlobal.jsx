@@ -11,6 +11,12 @@ const EstiloGlobal = createGlobalStyle`
     scroll-behavior: smooth;
   }
 
+  /* Espaço para o cabeçalho fixo não cobrir o início da seção ao
+     navegar por âncora (ex.: clicar em Projetos no menu) */
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
   body {
     background-color: ${({ theme }) => theme.fundo};
     color: ${({ theme }) => theme.texto};
