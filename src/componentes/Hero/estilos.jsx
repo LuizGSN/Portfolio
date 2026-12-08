@@ -220,7 +220,7 @@ export const IconeRedeSocial = styled.a`
 export const MarcaDagua = styled.span`
   position: fixed;
   left: -1rem;
-  bottom: -5rem;
+  bottom: -1.5rem;
   z-index: 0;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(7rem, 24vw, 14rem);
@@ -234,5 +234,6 @@ export const MarcaDagua = styled.span`
   @media (min-width: 769px) {
     font-size: clamp(10rem, 32vw, 22rem);
     opacity: 0.05;
+    bottom: -5rem;
   }
 `;

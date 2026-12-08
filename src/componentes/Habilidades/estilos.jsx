@@ -21,9 +21,10 @@ export const ContainerGrid = styled.div`
 `;
 
 // Coluna em flex para que as listas de skills ocupem a altura disponível:
-// os itens se distribuem por toda a altura do cartão (space-evenly), então
-// a coluna de Soft Skills (só 6 itens) não deixa faixa vazia embaixo, e o
-// mesmo vale para o grupo Suporte & Infraestrutura na coluna ao lado.
+// o grupo Suporte & Infraestrutura distribui os itens por toda a altura
+// do cartão (space-evenly), e a lista de Soft Skills usa 1 coluna no
+// desktop (6 fileiras) com espaçamento normal, para preencher o cartão
+// sem deixar faixa vazia nem vazio entre as fileiras.
 export const Coluna = styled.div`
   display: flex;
   flex-direction: column;
@@ -108,6 +109,17 @@ export const ListaSkills = styled.div`
   text-align: center;
   flex: 1;
   align-content: space-evenly;
+`;
+
+// Lista de Soft Skills: no desktop usa 1 coluna (6 fileiras), com
+// espaçamento normal entre as fileiras, para preencher a altura do cartão
+// sem o vazio que o space-evenly criava entre elas. No celular continua
+// igual à ListaSkills (1 coluna por largura, sem mudança visual).
+export const ListaSoftSkills = styled(ListaSkills)`
+  @media (min-width: 769px) {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
 `;
 
 export const ItemSkill = styled.div`

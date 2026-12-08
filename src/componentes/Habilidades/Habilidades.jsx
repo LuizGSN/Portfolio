@@ -1,4 +1,4 @@
-import { SecaoHabilidades, ContainerGrid, Coluna, ListaSkills, ItemSkill, GridHardSkills, IconeHardSkill } from './estilos';
+import { SecaoHabilidades, ContainerGrid, Coluna, ListaSkills, ListaSoftSkills, ItemSkill, GridHardSkills, IconeHardSkill } from './estilos';
 import { DiJavascript1, DiReact, DiNodejs, DiHtml5, DiCss3, DiGit, DiGithubBadge } from 'react-icons/di';
 import { FaUsers, FaComments, FaLightbulb, FaBrain, FaClock } from 'react-icons/fa';
 import { MdOutlineChangeCircle } from 'react-icons/md';
@@ -50,14 +50,14 @@ function Habilidades() {
       <ContainerGrid>
         <Coluna>
           <h3>Soft Skills</h3>
-          <ListaSkills>
+          <ListaSoftSkills>
             {softSkills.map((skill, index) => (
               <ItemSkill key={index}>
                 {skill.icone}
                 <span>{skill.nome}</span>
               </ItemSkill>
             ))}
-          </ListaSkills>
+          </ListaSoftSkills>
         </Coluna>
         <Coluna>
           <h3>Hard Skills</h3>
