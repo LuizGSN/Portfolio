@@ -20,7 +20,13 @@ export const ContainerGrid = styled.div`
   }
 `;
 
+// Coluna em flex para que a lista de skills ocupe a altura disponível:
+// a coluna de Soft Skills (só 6 itens) centraliza o conteúdo na vertical
+// em vez de deixar um grande espaço vazio embaixo, ficando equilibrada
+// com a coluna de Hard Skills + Suporte & Infraestrutura.
 export const Coluna = styled.div`
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem;
   background: ${({ theme }) => theme.superficie};
   border-radius: 16px;
@@ -100,6 +106,8 @@ export const ListaSkills = styled.div`
   width: 100%;
   justify-content: center;
   text-align: center;
+  flex: 1;
+  align-content: center;
 `;
 
 export const ItemSkill = styled.div`
