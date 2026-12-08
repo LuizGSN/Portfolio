@@ -7,58 +7,52 @@ export const SecaoHabilidades = styled.section`
   align-items: center;
 `;
 
-// As colunas têm só a altura do próprio conteúdo (align-items: start):
-// o cartão de Soft Skills não estica até a altura da coluna da direita
-// (Hard Skills + Suporte & Infraestrutura), então não sobra faixa vazia
-// dentro dele — o respiro fica fora do cartão, como no restante da seção.
-export const ContainerGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+// Habilidades em abas: um grupo por vez, sem colunas lado a lado com
+// alturas diferentes — não sobra faixa vazia nem cartão mais curto.
+export const Abas = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
   width: 100%;
   max-width: 1000px;
-  align-items: start;
-
-  @media (min-width: 769px) {
-    grid-template-columns: 1fr 1fr;
-  }
+  margin-bottom: 2rem;
 `;
 
-export const Coluna = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
-  background: ${({ theme }) => theme.superficie};
-  border-radius: 16px;
+export const BotaoAba = styled.button`
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
   border: 1px solid ${({ theme }) => theme.borda};
+  background: transparent;
+  color: ${({ theme }) => theme.textoSuave};
+  font-family: ${({ theme }) => theme.fonteCorpo};
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
 
-  h3 {
-    font-family: ${({ theme }) => theme.fonteDisplay};
-    font-size: 1.25rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  &:hover {
     color: ${({ theme }) => theme.texto};
-    margin-bottom: 2rem;
-    text-align: center;
-    position: relative;
-
-    &::after {
-      content: '';
-      display: block;
-      width: 48px;
-      height: 3px;
-      background: ${({ theme }) => theme.destaque};
-      margin: 1rem auto 0;
-    }
+    border-color: ${({ theme }) => theme.destaque};
   }
 
-  h3:not(:first-child) {
-    margin-top: 2.5rem;
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.destaque};
+    outline-offset: 2px;
   }
 
-  @media (min-width: 769px) {
-    padding: 2rem;
-  }
+  ${({ $ativo, theme }) =>
+    $ativo &&
+    `
+    color: ${theme.fundo};
+    background: ${theme.destaque};
+    border-color: ${theme.destaque};
+  `}
+`;
+
+export const PainelAba = styled.div`
+  width: 100%;
+  max-width: 1000px;
 `;
 
 export const GridHardSkills = styled.div`
@@ -83,7 +77,7 @@ export const IconeHardSkill = styled.div`
   transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 
   svg {
-    font-size: 2.5rem;
+    font-size: 2rem;
     color: ${({ theme }) => theme.texto};
     transition: color 0.3s ease;
   }
@@ -106,18 +100,14 @@ export const ListaSkills = styled.div`
   width: 100%;
   justify-content: center;
   text-align: center;
-  flex: 1;
-  align-content: space-evenly;
 `;
 
-// Lista de Soft Skills: no desktop usa 1 coluna (6 fileiras), com
-// espaçamento normal entre as fileiras, para preencher a altura do cartão
-// sem o vazio que o space-evenly criava entre elas. No celular continua
-// igual à ListaSkills (1 coluna por largura, sem mudança visual).
+// Lista de Soft Skills: no desktop usa 2 colunas (3 fileiras), para os
+// 6 itens preencherem o painel sem fileira solitária. No celular é
+// 1 coluna, como a lista base.
 export const ListaSoftSkills = styled(ListaSkills)`
   @media (min-width: 769px) {
-    grid-template-columns: 1fr;
-    align-content: start;
+    grid-template-columns: repeat(2, 1fr);
   }
 `;
 
