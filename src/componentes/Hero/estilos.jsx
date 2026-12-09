@@ -147,11 +147,18 @@ export const TextoHero = styled.p`
   }
 `;
 
+export const AcoesHero = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+`;
+
 export const BotaoHero = styled.button`
   padding: 0.9rem 1.8rem;
-  background-color: transparent;
-  color: ${({ theme }) => theme.texto};
-  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.destaque};
+  color: ${({ theme }) => theme.fundo};
+  border: 1px solid ${({ theme }) => theme.destaque};
   border-radius: 50px;
   font-family: ${({ theme }) => theme.fonteCorpo};
   font-weight: 600;
@@ -164,8 +171,7 @@ export const BotaoHero = styled.button`
   text-decoration: none;
 
   &:hover {
-    border-color: ${({ theme }) => theme.destaque};
-    color: ${({ theme }) => theme.destaque};
+    filter: brightness(1.06);
     transform: translateY(-2px);
   }
 
@@ -184,12 +190,23 @@ export const BotaoHero = styled.button`
 `;
 
 export const LinkVerMais = styled.a`
-  display: block;
-  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid ${({ theme }) => theme.borda};
+  border-radius: 50px;
+  background: transparent;
+  color: ${({ theme }) => theme.texto};
   font-size: 0.95rem;
-  color: ${({ theme }) => theme.textoSuave};
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
 
   &:hover {
+    border-color: ${({ theme }) => theme.destaque};
     color: ${({ theme }) => theme.destaque};
   }
 `;

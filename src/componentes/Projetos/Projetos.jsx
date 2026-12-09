@@ -12,6 +12,8 @@ import {
   ImagemContainer,
   ImagemProjeto,
   InfoProjeto,
+  CabecalhoProjeto,
+  TipoProjeto,
   TituloProjeto,
   BlocosEstudo,
   BlocoEstudo,
@@ -90,7 +92,10 @@ const ProjetoCard = ({ projeto }) => {
         />
       </ImagemContainer>
       <InfoProjeto>
-        <TituloProjeto>{projeto.titulo}</TituloProjeto>
+        <CabecalhoProjeto>
+          <TipoProjeto>{projeto.tipo}</TipoProjeto>
+          <TituloProjeto>{projeto.titulo}</TituloProjeto>
+        </CabecalhoProjeto>
         <BlocosEstudo>
           <BlocoEstudo>
             <TituloBloco>O problema</TituloBloco>
@@ -139,6 +144,7 @@ const ProjetoCard = ({ projeto }) => {
 const projetos = [
   {
     id: 1,
+    tipo: "Full Stack",
     titulo: "FinanceTrack | App Financeiro Full Stack",
     problema:
       "Controlar receitas, despesas e investimentos em planilhas soltas não dá uma visão rápida de para onde o dinheiro está indo — e qualquer erro passa despercebido.",
@@ -163,6 +169,7 @@ const projetos = [
   },
   {
     id: 2,
+    tipo: "Full Stack",
     titulo: "TaskTrack | Gerenciador de Tarefas Full Stack",
     problema:
       "Eu queria um gerenciador de tarefas direto ao ponto, com os dados persistidos de verdade em banco — não só salvos no navegador, como a maioria dos projetos de estudo.",
@@ -185,6 +192,7 @@ const projetos = [
   },
   {
     id: 3,
+    tipo: "Frontend",
     titulo: "Keeg Store | E-commerce Front-end",
     problema:
       "A loja consumia a Fake Store API, que saiu do ar (erro 523). Como o código não tratava a falha, o catálogo renderizava vazio, em silêncio — a loja parecia quebrada sem dizer o porquê.",

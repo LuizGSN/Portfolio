@@ -7,6 +7,7 @@ import {
   TextoHero,
   LinkVerMais,
   BotaoHero,
+  AcoesHero,
   RedesSociais,
   IconeRedeSocial,
   MarcaDagua,
@@ -31,21 +32,25 @@ function Hero() {
           <KickerHero>Oi, eu sou</KickerHero>
           <TituloHero>LUIZ GONZAGA</TituloHero>
           <TextoHero>
-            Suporte Técnico na Emilio Ribas, Desenvolvedor Full Stack e
-            estudante de Análise e Desenvolvimento de Sistemas na Unifor. No
-            dia a dia, atendo usuários remotamente com GLPI, Active Directory
-            e Microsoft 365 — e fora dele construo meus{' '}
-            <a href="#projetos">projetos</a> pessoais de desenvolvimento web.
-            Veja minha <a href="#experiencia">experiência</a> ou{' '}
-            <a href="#contato">fale comigo</a>.
+            Atuo com suporte técnico remoto, infraestrutura de TI e
+            desenvolvimento web. Transformo problemas em soluções claras,
+            documentadas e confiáveis.
           </TextoHero>
 
-          <BotaoHero onClick={handleDownloadCV} aria-label="Baixar currículo">
-            <FaFileDownload style={{ marginRight: '8px' }} />
-            Baixar Currículo
-          </BotaoHero>
-
-          <LinkVerMais href="#sobre">Ver mais sobre mim →</LinkVerMais>
+          <AcoesHero>
+            <BotaoHero as="a" href="#projetos" aria-label="Ver projetos">
+              Ver projetos
+            </BotaoHero>
+            <LinkVerMais
+              as="button"
+              type="button"
+              onClick={handleDownloadCV}
+              aria-label="Baixar currículo"
+            >
+              <FaFileDownload />
+              Baixar currículo
+            </LinkVerMais>
+          </AcoesHero>
 
           <RedesSociais>
             <IconeRedeSocial

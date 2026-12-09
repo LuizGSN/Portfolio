@@ -58,14 +58,24 @@ export const CartaoProjeto = styled.article`
     transform: translateY(-4px);
     border-color: ${({ theme }) => theme.destaque};
   }
+
+  @media (min-width: 820px) {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.05fr);
+  }
 `;
 
 export const ImagemContainer = styled.div`
-  height: 140px;
+  height: 190px;
   overflow: hidden;
 
   @media (min-width: 481px) {
-    height: 170px;
+    height: 220px;
+  }
+
+  @media (min-width: 820px) {
+    height: 100%;
+    min-height: 420px;
   }
 `;
 
@@ -82,6 +92,13 @@ export const ImagemProjeto = styled.img`
 
 export const InfoProjeto = styled.div`
   padding: 1.25rem;
+
+  @media (min-width: 820px) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+  }
 `;
 
 export const TituloProjeto = styled.h3`
@@ -91,6 +108,29 @@ export const TituloProjeto = styled.h3`
   margin-bottom: 0.75rem;
   color: ${({ theme }) => theme.texto};
   line-height: 1.4;
+`;
+
+export const CabecalhoProjeto = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+`;
+
+export const TipoProjeto = styled.span`
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.brilhoVerde};
+  border: 1px solid ${({ theme }) => theme.destaque};
+  color: ${({ theme }) => theme.destaque};
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 `;
 
 export const BlocosEstudo = styled.div`

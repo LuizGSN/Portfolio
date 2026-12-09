@@ -24,6 +24,7 @@ const estatisticas = [
     icone: <FaTicketAlt />,
     numero: "1.016",
     rotulo: "chamados resolvidos desde jul/2026",
+    destaque: true,
   },
   {
     icone: <FaCheckCircle />,
@@ -60,7 +61,7 @@ function Resultados() {
       </SubtituloResultados>
       <GradeEstatisticas>
         {estatisticas.map((item) => (
-          <CartaoEstatistica key={item.numero}>
+          <CartaoEstatistica key={item.numero} $destaque={item.destaque}>
             <IconeEstatistica>{item.icone}</IconeEstatistica>
             <NumeroEstatistica>{item.numero}</NumeroEstatistica>
             <RotuloEstatistica>{item.rotulo}</RotuloEstatistica>

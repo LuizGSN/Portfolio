@@ -34,13 +34,24 @@ export const CartaoEstatistica = styled.article`
   padding: 1.5rem 1rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   gap: 0.5rem;
+  min-height: 150px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+
+  ${({ $destaque, theme }) => $destaque && `
+    border-color: ${theme.destaque};
+  `}
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: ${({ theme }) => theme.destaque};
+  }
 `;
 
 export const IconeEstatistica = styled.span`
-  color: ${({ theme }) => theme.texto};
+  color: ${({ theme }) => theme.destaque};
   font-size: 1.5rem;
   display: inline-flex;
 `;
