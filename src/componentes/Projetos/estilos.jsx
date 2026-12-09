@@ -15,35 +15,15 @@ export const SubtituloProjetos = styled.p`
   margin-bottom: 2.5rem;
 `;
 
-// Carrossel de projetos: um projeto em destaque por vez, sem a grade de
-// 2 colunas que deixava o terceiro projeto sozinho com um buraco do lado.
-export const Carrossel = styled.div`
+// Projetos como mini case studies: um card empilhado por projeto, com os
+// três blocos (problema / o que foi feito / resultado), no lugar do
+// carrossel que mostrava só um projeto por vez.
+export const ListaProjetos = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   width: 100%;
   max-width: 1000px;
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.destaque};
-    outline-offset: 2px;
-    border-radius: 14px;
-  }
-`;
-
-export const JanelaCarrossel = styled.div`
-  overflow: hidden;
-  border-radius: 14px;
-`;
-
-export const TrilhoCarrossel = styled.div`
-  display: flex;
-  transform: translateX(${({ $indice }) => -$indice * 100}%);
-  transition: transform 0.5s ease;
-`;
-
-export const SlideProjeto = styled.div`
-  flex: 0 0 100%;
-  min-width: 0;
-  visibility: ${({ $ativo }) => ($ativo ? "visible" : "hidden")};
-  transition: visibility 0s ${({ $ativo }) => ($ativo ? "0s" : "0.5s")};
 `;
 
 export const CartaoProjeto = styled.article`
@@ -87,14 +67,25 @@ export const TituloProjeto = styled.h3`
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: 1.2rem;
   font-weight: 600;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1.25rem;
   color: ${({ theme }) => theme.texto};
   line-height: 1.4;
 `;
 
-export const DescricaoProjeto = styled.p`
-  color: ${({ theme }) => theme.textoSuave};
+export const BlocoEstudo = styled.div`
   margin-bottom: 1rem;
+`;
+
+export const TituloBloco = styled.h4`
+  font-family: ${({ theme }) => theme.fonteDisplay};
+  font-size: 1rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.destaque};
+  margin-bottom: 0.3rem;
+`;
+
+export const TextoBloco = styled.p`
+  color: ${({ theme }) => theme.textoSuave};
   font-size: 0.95rem;
   line-height: 1.6;
 `;
@@ -157,73 +148,4 @@ export const BotaoLink = styled.a`
   svg {
     font-size: 1.1rem;
   }
-`;
-
-export const ControlesCarrossel = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-`;
-
-export const BotaoSeta = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  border: 1px solid ${({ theme }) => theme.borda};
-  background: transparent;
-  color: ${({ theme }) => theme.texto};
-  font-size: 1.25rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-
-  &:hover {
-    border-color: ${({ theme }) => theme.destaque};
-    color: ${({ theme }) => theme.destaque};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.destaque};
-    outline-offset: 2px;
-  }
-`;
-
-export const Bolinhas = styled.div`
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-`;
-
-export const Bolinha = styled.button`
-  width: 0.65rem;
-  height: 0.65rem;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid
-    ${({ $ativo, theme }) => ($ativo ? theme.destaque : theme.borda)};
-  background: ${({ $ativo, theme }) =>
-    $ativo ? theme.destaque : "transparent"};
-  cursor: pointer;
-  transition: all 0.3s ease;
-
-  &:hover {
-    border-color: ${({ theme }) => theme.destaque};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.destaque};
-    outline-offset: 2px;
-  }
-`;
-
-export const Contador = styled.span`
-  color: ${({ theme }) => theme.textoSuave};
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-width: 3rem;
-  text-align: center;
 `;

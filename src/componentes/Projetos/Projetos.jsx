@@ -1,28 +1,21 @@
-import { useRef, useState } from "react";
-import { FiGithub, FiExternalLink, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiGithub, FiExternalLink } from "react-icons/fi";
 import {
   SecaoProjetos,
   SubtituloProjetos,
-  Carrossel,
-  JanelaCarrossel,
-  TrilhoCarrossel,
-  SlideProjeto,
+  ListaProjetos,
   CartaoProjeto,
   ImagemContainer,
   ImagemProjeto,
   InfoProjeto,
   TituloProjeto,
-  DescricaoProjeto,
+  BlocoEstudo,
+  TituloBloco,
+  TextoBloco,
   NotaProjeto,
   TagsTecnologia,
   TagTecnologia,
   BotoesAcao,
   BotaoLink,
-  ControlesCarrossel,
-  BotaoSeta,
-  Bolinhas,
-  Bolinha,
-  Contador,
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
 
@@ -50,18 +43,22 @@ const Tecnologia = ({ nome }) => {
     CSS3: <SiCss3 />,
     JavaScript: <SiJavascript />,
     React: <SiReact />,
+    "React 19": <SiReact />,
     "Styled Components": <SiStyledcomponents />,
     "Tailwind CSS": <SiTailwindcss />,
     "React Router": <SiReactrouter />,
     "Node.js": <SiNodedotjs />,
     Express: <SiExpress />,
+    "Express 5": <SiExpress />,
     PostgreSQL: <SiPostgresql />,
+    "PostgreSQL 18": <SiPostgresql />,
     Docker: <SiDocker />,
     Vite: <SiVite />,
     Render: <SiRender />,
     Vercel: <SiVercel />,
     JWT: <SiJsonwebtokens />,
-    // Recharts e Neon não têm ícone no Simple Icons: a tag sai só com o texto.
+    // Recharts, Neon, Docker Compose e API DummyJSON não têm ícone no
+    // Simple Icons: a tag sai só com o texto.
   };
 
   return (
@@ -84,7 +81,18 @@ const ProjetoCard = ({ projeto }) => {
       </ImagemContainer>
       <InfoProjeto>
         <TituloProjeto>{projeto.titulo}</TituloProjeto>
-        <DescricaoProjeto>{projeto.descricao}</DescricaoProjeto>
+        <BlocoEstudo>
+          <TituloBloco>O problema</TituloBloco>
+          <TextoBloco>{projeto.problema}</TextoBloco>
+        </BlocoEstudo>
+        <BlocoEstudo>
+          <TituloBloco>O que eu fiz</TituloBloco>
+          <TextoBloco>{projeto.feito}</TextoBloco>
+        </BlocoEstudo>
+        <BlocoEstudo>
+          <TituloBloco>Resultado</TituloBloco>
+          <TextoBloco>{projeto.resultado}</TextoBloco>
+        </BlocoEstudo>
         {projeto.nota && <NotaProjeto>{projeto.nota}</NotaProjeto>}
         <TagsTecnologia>
           {projeto.tecnologias.map((tech) => (
@@ -119,18 +127,22 @@ const ProjetoCard = ({ projeto }) => {
 const projetos = [
   {
     id: 1,
-    titulo: "FinanceTrack | App Financeiro Minimalista Full Stack",
-    descricao:
-      "Aplicação fullstack para controle financeiro pessoal, com interface minimalista em tema claro/escuro, autenticação JWT, CRUD de receitas e despesas, dashboard, analytics, controle de investimentos e acesso demo disponível no login.",
+    titulo: "FinanceTrack | App Financeiro Full Stack",
+    problema:
+      "Controlar receitas, despesas e investimentos em planilhas soltas não dá uma visão rápida de para onde o dinheiro está indo — e qualquer erro passa despercebido.",
+    feito:
+      "Construí a aplicação completa, do banco à interface: API em Node.js/Express com PostgreSQL, autenticação JWT, CRUD de receitas e despesas, controle de investimentos e dashboard com gráficos no front-end em React.",
+    resultado:
+      "Um app financeiro full stack publicado e funcional, com tema claro/escuro e conta demo aberta — qualquer pessoa testa em segundos, sem precisar se cadastrar.",
     nota: "Conta demo: demo@financetrack.app / demo123456",
     imagem: "/imagens/FinanceTrack.png",
     tecnologias: [
-      "React",
+      "React 19",
       "Node.js",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "JWT",
       "Express",
+      "PostgreSQL",
+      "JWT",
+      "Tailwind CSS",
       "Recharts",
       "Docker",
     ],
@@ -139,132 +151,61 @@ const projetos = [
   },
   {
     id: 2,
-    titulo: "Keeg Store | Loja Virtual com React e Styled Components",
-    descricao:
-      "Keeg Store é uma aplicação e-commerce construída com React e estilizada com Styled Components. Conta com carrossel de produtos, sistema de favoritos (wishlist), carrinho de compras e navegação entre páginas com React Router, oferecendo uma experiência fluida e interativa.",
-    imagem: "/imagens/Keeg-store.png",
-    tecnologias: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Styled Components",
-      "React Router",
-    ],
-    linkRepositorio: "https://github.com/LuizGSN/Keeg-store",
-    linkDemo: "https://keeg-store.vercel.app",
-  },
-  {
-    id: 3,
-    titulo: "TaskTrack | Gerenciamento de Tarefas Full Stack",
-    descricao:
-      "Aplicação fullstack de gerenciamento de tarefas com API REST, filtros de listagem, prioridade urgente, persistência em PostgreSQL via Neon e interface React com dark mode. Backend publicado no Render e frontend publicado na Vercel.",
+    titulo: "TaskTrack | Gerenciador de Tarefas Full Stack",
+    problema:
+      "Eu queria um gerenciador de tarefas direto ao ponto, com os dados persistidos de verdade em banco — não só salvos no navegador, como a maioria dos projetos de estudo.",
+    feito:
+      "Front-end em React 19 com Vite consumindo uma API própria em Node.js/Express 5, com PostgreSQL 18. Todo o ambiente sobe com um único comando via Docker Compose.",
+    resultado:
+      "Gerenciador funcional de ponta a ponta, com ambiente reproduzível: quem clona o projeto roda front, API e banco juntos, sem configurar nada na mão.",
     nota: "O servidor pode levar até ~1 minuto para acordar na primeira visita",
     imagem: "/imagens/TaskTrack.png",
     tecnologias: [
+      "React 19",
       "Vite",
-      "React",
       "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Neon",
-      "Render",
-      "Vercel",
+      "Express 5",
+      "PostgreSQL 18",
+      "Docker Compose",
     ],
     linkRepositorio: "https://github.com/LuizGSN/TaskTrack",
     linkDemo: "https://task-track-client.vercel.app",
   },
+  {
+    id: 3,
+    titulo: "Keeg Store | E-commerce Front-end",
+    problema:
+      "A loja consumia a Fake Store API, que saiu do ar (erro 523). Como o código não tratava a falha, o catálogo renderizava vazio, em silêncio — a loja parecia quebrada sem dizer o porquê.",
+    feito:
+      "Migrei todas as telas — Home, produtos, detalhes, carrinho e wishlist — para a API DummyJSON, adicionei mensagem de erro quando a requisição falha e corrigi o base path do Vite, que deixava o acesso direto a uma página de produto em branco.",
+    resultado:
+      "Loja de volta no ar, com catálogo, detalhes, carrinho e wishlist funcionando. E se a API cair de novo, o visitante vê um aviso claro em vez de uma página vazia.",
+    imagem: "/imagens/Keeg-store.png",
+    tecnologias: [
+      "React",
+      "Styled Components",
+      "React Router",
+      "API DummyJSON",
+    ],
+    linkRepositorio: "https://github.com/LuizGSN/Keeg-store",
+    linkDemo: "https://keeg-store.vercel.app",
+  },
 ];
 
 export default function Projetos() {
-  const [indice, setIndice] = useState(0);
-  const toqueInicioX = useRef(null);
-
-  const total = projetos.length;
-
-  const irPara = (novoIndice) => {
-    setIndice(((novoIndice % total) + total) % total);
-  };
-
-  const anterior = () => irPara(indice - 1);
-  const proximo = () => irPara(indice + 1);
-
-  const aoTeclar = (evento) => {
-    if (evento.key === "ArrowLeft") {
-      evento.preventDefault();
-      anterior();
-    }
-    if (evento.key === "ArrowRight") {
-      evento.preventDefault();
-      proximo();
-    }
-  };
-
-  const aoIniciarToque = (evento) => {
-    toqueInicioX.current = evento.touches[0].clientX;
-  };
-
-  const aoTerminarToque = (evento) => {
-    if (toqueInicioX.current === null) return;
-    const distancia = evento.changedTouches[0].clientX - toqueInicioX.current;
-    toqueInicioX.current = null;
-    if (Math.abs(distancia) < 50) return;
-    if (distancia < 0) proximo();
-    else anterior();
-  };
-
   return (
     <SecaoProjetos id="projetos">
       <TituloSecao>Meus Projetos</TituloSecao>
       <SubtituloProjetos>
         Projetos pessoais de desenvolvimento web, feitos em paralelo aos estudos
-        — sem vínculo com o trabalho de suporte.
+        — sem vínculo com o trabalho de suporte. Agora cada um conta a história
+        completa: o problema, o que foi feito e o resultado.
       </SubtituloProjetos>
-      <Carrossel
-        role="region"
-        aria-roledescription="carrossel"
-        aria-label="Carrossel de projetos"
-        tabIndex={0}
-        onKeyDown={aoTeclar}
-      >
-        <JanelaCarrossel
-          onTouchStart={aoIniciarToque}
-          onTouchEnd={aoTerminarToque}
-        >
-          <TrilhoCarrossel $indice={indice}>
-            {projetos.map((projeto, i) => (
-              <SlideProjeto
-                key={projeto.id}
-                $ativo={i === indice}
-                aria-hidden={i !== indice}
-              >
-                <ProjetoCard projeto={projeto} />
-              </SlideProjeto>
-            ))}
-          </TrilhoCarrossel>
-        </JanelaCarrossel>
-        <ControlesCarrossel>
-          <BotaoSeta onClick={anterior} aria-label="Projeto anterior">
-            <FiChevronLeft />
-          </BotaoSeta>
-          <Bolinhas>
-            {projetos.map((projeto, i) => (
-              <Bolinha
-                key={projeto.id}
-                $ativo={i === indice}
-                onClick={() => irPara(i)}
-                aria-label={`Ir para o projeto ${i + 1}: ${projeto.titulo}`}
-                aria-current={i === indice}
-              />
-            ))}
-          </Bolinhas>
-          <Contador aria-live="polite">
-            {indice + 1} / {total}
-          </Contador>
-          <BotaoSeta onClick={proximo} aria-label="Próximo projeto">
-            <FiChevronRight />
-          </BotaoSeta>
-        </ControlesCarrossel>
-      </Carrossel>
+      <ListaProjetos>
+        {projetos.map((projeto) => (
+          <ProjetoCard key={projeto.id} projeto={projeto} />
+        ))}
+      </ListaProjetos>
     </SecaoProjetos>
   );
 }
