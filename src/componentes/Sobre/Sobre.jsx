@@ -2,8 +2,8 @@ import {
   FaCode,
   FaGlobeAmericas,
   FaLaptopCode,
+  FaBrain,
 } from "react-icons/fa";
-import { GiBrain } from "react-icons/gi";
 import {
   SecaoSobre,
   ContainerSobre,
@@ -36,7 +36,7 @@ function Sobre() {
               <span className="underline">6 anos de experiência corporativa</span> no Itaú Unibanco.
             </p>
             <p>
-              <GiBrain
+              <FaBrain
                 style={{ marginRight: "8px", verticalAlign: "middle" }}
               />
               Meu diferencial é unir <span className="underline">visão de negócios</span> com habilidades

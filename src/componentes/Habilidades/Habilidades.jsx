@@ -22,7 +22,6 @@ import {
   SiDocker,
   SiVercel,
   SiHtml5,
-  SiCss3,
   SiGit,
   SiGithub,
 } from 'react-icons/si';
@@ -42,6 +41,7 @@ import {
   FaBoxes,
   FaDesktop,
   FaPrint,
+  FaCss3,
 } from 'react-icons/fa';
 import TituloSecao from '../TituloSecao';
 
@@ -67,7 +67,7 @@ function Habilidades() {
     { nome: 'Docker', icone: <SiDocker /> },
     { nome: 'Vercel', icone: <SiVercel /> },
     { nome: 'HTML5', icone: <SiHtml5 /> },
-    { nome: 'CSS3', icone: <SiCss3 /> },
+    { nome: 'CSS3', icone: <FaCss3 /> },
     { nome: 'Git', icone: <SiGit /> },
     { nome: 'GitHub', icone: <SiGithub /> },
   ];

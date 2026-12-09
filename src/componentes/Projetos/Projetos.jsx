@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { FiGithub, FiExternalLink, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FaCss3 } from "react-icons/fa";
 import {
   SecaoProjetos,
   SubtituloProjetos,
@@ -31,7 +32,6 @@ import TituloSecao from "../TituloSecao";
 
 import {
   SiHtml5,
-  SiCss3,
   SiJavascript,
   SiReact,
   SiStyledcomponents,
@@ -50,7 +50,7 @@ import {
 const Tecnologia = ({ nome }) => {
   const iconesTecnologias = {
     HTML5: <SiHtml5 />,
-    CSS3: <SiCss3 />,
+    CSS3: <FaCss3 />,
     JavaScript: <SiJavascript />,
     React: <SiReact />,
     "React 19": <SiReact />,

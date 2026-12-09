@@ -1,5 +1,7 @@
 # Portfólio Pessoal — Luiz Gonzaga
 
+**Portfólio publicado:** https://portfolio-luizgsn.vercel.app/
+
 Portfólio pessoal de Luiz Gonzaga — Suporte Técnico na Emilio Ribas e Desenvolvedor Full Stack — com projetos, experiência, habilidades e contato. Visual escuro inspirado no [codewonders.dev](https://www.codewonders.dev/): fundo quase preto com grade sutil, tipografia em caixa alta e conteúdo direto.
 
 ## ✨ Funcionalidades
@@ -33,7 +35,7 @@ Os projetos são pessoais, de desenvolvimento web, sem vínculo com o trabalho d
 
 ## 🚀 Instruções de Instalação
 1. **Clone o repositório:** `git clone https://github.com/LuizGSN/Portfolio.git && cd Portfolio`
-2. **Instale as dependências:** `npm install`
+2. **Instale as dependências:** `npm ci`
 3. **Inicie o servidor de desenvolvimento:** `npm run dev`
 4. **Acesse no navegador:** `http://localhost:5173`
 
@@ -44,6 +46,7 @@ Os projetos são pessoais, de desenvolvimento web, sem vínculo com o trabalho d
 | `npm run build` | Gera o build de produção na pasta `dist/` |
 | `npm run preview` | Preview do build de produção localmente |
 | `npm run lint` | Executa ESLint para verificar erros de código |
+| `npm run test` | Executa os testes automatizados |
 
 ## 🌐 Deploy
 - **Vercel:** repositório conectado no painel da Vercel, build command `npm run build` e output directory `dist`. Deploy automático a cada push na `main`.
