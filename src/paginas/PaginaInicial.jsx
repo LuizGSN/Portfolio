@@ -1,4 +1,5 @@
 import Hero from '../componentes/Hero/Hero';
+import Resultados from '../componentes/Resultados/Resultados';
 import Sobre from '../componentes/Sobre/Sobre';
 import Experiencia from '../componentes/Experiencia/Experiencia';
 import Habilidades from '../componentes/Habilidades/Habilidades';
@@ -9,6 +10,7 @@ function PaginaInicial() {
   return (
     <>
       <Hero />
+      <Resultados />
       <Sobre />
       <Experiencia />
       <Habilidades />

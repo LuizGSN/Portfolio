@@ -19,6 +19,10 @@ const experiencias = [
       "Atendimento remoto a usuários em ambiente de saúde",
       "Gestão de chamados e ativos de TI com GLPI",
       "Suporte a Active Directory, Microsoft 365 e infraestrutura de TI",
+      {
+        texto: "1.016 chamados resolvidos, 100% dentro do SLA (jul–dez/2026)",
+        destaque: true,
+      },
     ],
   },
   {
@@ -65,9 +69,15 @@ function Experiencia() {
             <EmpresaExperiencia>{experiencia.empresa}</EmpresaExperiencia>
             <PeriodoExperiencia>{experiencia.periodo}</PeriodoExperiencia>
             <ListaExperiencia>
-              {experiencia.bullets.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
+              {experiencia.bullets.map((item) =>
+                typeof item === "string" ? (
+                  <li key={item}>{item}</li>
+                ) : (
+                  <li key={item.texto}>
+                    <strong>{item.texto}</strong>
+                  </li>
+                ),
+              )}
             </ListaExperiencia>
             {experiencia.fonte && (
               <FonteExperiencia>{experiencia.fonte}</FonteExperiencia>
