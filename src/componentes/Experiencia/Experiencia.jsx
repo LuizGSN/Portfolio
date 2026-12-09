@@ -40,7 +40,10 @@ const experiencias = [
     empresa: "Itaú Unibanco",
     periodo: "out/2021 – jun/2023",
     bullets: [
-      "Gestão de carteira de clientes pessoa jurídica",
+      "Gestão de carteira de clientes pessoa jurídica (PJ)",
+      "Estratégias personalizadas para clientes",
+      "Mentoria de novos agentes",
+      "Automação de processos para aumentar a eficiência",
     ],
   },
   {
@@ -50,9 +53,8 @@ const experiencias = [
     bullets: [
       "−23% no tempo de atendimento",
       "+47% na satisfação dos clientes",
-      "Atendimento a clientes e prospecção de novos negócios",
-      "Oferta de produtos e serviços financeiros",
-      "Apoio à gestão de carteira e às metas comerciais",
+      "Análise de risco de crédito de pessoas físicas",
+      "Atendimento a mais de 33 clientes pessoa física por mês",
     ],
     fonte: "Medidos conforme as métricas de eficiência do banco.",
   },

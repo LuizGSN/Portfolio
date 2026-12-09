@@ -242,8 +242,7 @@ export default function Projetos() {
     <SecaoProjetos id="projetos">
       <TituloSecao>Meus Projetos</TituloSecao>
       <SubtituloProjetos>
-        Projetos pessoais de desenvolvimento web, feitos em paralelo aos estudos
-        — sem vínculo com o trabalho de suporte.
+        Projetos pessoais de desenvolvimento web.
       </SubtituloProjetos>
       <Carrossel
         role="region"
