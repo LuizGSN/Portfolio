@@ -13,10 +13,12 @@ import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
 
 const navItems = [
   { label: 'Início', path: '/', isHash: false },
+  { label: 'Resultados', path: '#resultados', isHash: true },
   { label: 'Sobre', path: '#sobre', isHash: true },
   { label: 'Experiência', path: '#experiencia', isHash: true },
   { label: 'Habilidades', path: '#habilidades', isHash: true },
   { label: 'Projetos', path: '#projetos', isHash: true },
+  { label: 'Formação', path: '#formacao', isHash: true },
   { label: 'Contato', path: '#contato', isHash: true },
 ];
 
