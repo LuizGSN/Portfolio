@@ -14,6 +14,10 @@ export const temaEscuro = {
   whatsapp: '#25D366',
   fonteDisplay: "'Space Grotesk', 'Inter', sans-serif",
   fonteCorpo: "'Inter', sans-serif",
+  raioMedio: '12px',
+  raioGrande: '18px',
+  sombra: '0 18px 48px rgba(0, 0, 0, 0.16)',
+  sombraElevada: '0 24px 64px rgba(0, 0, 0, 0.24)',
 };
 
 export const temaClaro = {
@@ -29,4 +33,8 @@ export const temaClaro = {
   whatsapp: '#128C7E',
   fonteDisplay: "'Space Grotesk', 'Inter', sans-serif",
   fonteCorpo: "'Inter', sans-serif",
+  raioMedio: '12px',
+  raioGrande: '18px',
+  sombra: '0 16px 42px rgba(15, 23, 42, 0.08)',
+  sombraElevada: '0 22px 52px rgba(15, 23, 42, 0.13)',
 };

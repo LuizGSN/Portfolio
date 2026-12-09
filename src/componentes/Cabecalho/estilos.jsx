@@ -4,7 +4,7 @@ export const NavbarContainer = styled.header`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem 5%;
+  padding: 1rem 5%;
   background: ${({ theme }) => theme.fundo + 'e6'};
   backdrop-filter: blur(12px);
   position: fixed;

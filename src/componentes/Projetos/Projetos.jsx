@@ -1,15 +1,12 @@
-import { useRef, useState } from "react";
-import { FiGithub, FiExternalLink, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiGithub, FiExternalLink } from "react-icons/fi";
 import { FaCss3 } from "react-icons/fa";
 import {
   SecaoProjetos,
   SubtituloProjetos,
-  Carrossel,
-  JanelaCarrossel,
-  TrilhoCarrossel,
-  SlideProjeto,
+  GradeProjetos,
   CartaoProjeto,
   ImagemContainer,
+  NumeroProjeto,
   ImagemProjeto,
   InfoProjeto,
   CabecalhoProjeto,
@@ -24,11 +21,6 @@ import {
   TagTecnologia,
   BotoesAcao,
   BotaoLink,
-  ControlesCarrossel,
-  BotaoSeta,
-  Bolinhas,
-  Bolinha,
-  Contador,
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
 
@@ -85,6 +77,7 @@ const ProjetoCard = ({ projeto }) => {
   return (
     <CartaoProjeto>
       <ImagemContainer>
+        <NumeroProjeto>{projeto.numero}</NumeroProjeto>
         <ImagemProjeto
           src={projeto.imagem}
           alt={projeto.titulo}
@@ -144,6 +137,7 @@ const ProjetoCard = ({ projeto }) => {
 const projetos = [
   {
     id: 1,
+    numero: "01",
     tipo: "Full Stack",
     titulo: "FinanceTrack | App Financeiro Full Stack",
     problema:
@@ -169,6 +163,7 @@ const projetos = [
   },
   {
     id: 2,
+    numero: "02",
     tipo: "Full Stack",
     titulo: "TaskTrack | Gerenciador de Tarefas Full Stack",
     problema:
@@ -192,6 +187,7 @@ const projetos = [
   },
   {
     id: 3,
+    numero: "03",
     tipo: "Frontend",
     titulo: "Keeg Store | E-commerce Front-end",
     problema:
@@ -213,94 +209,17 @@ const projetos = [
 ];
 
 export default function Projetos() {
-  const [indice, setIndice] = useState(0);
-  const toqueInicioX = useRef(null);
-
-  const total = projetos.length;
-
-  const irPara = (novoIndice) => {
-    setIndice(((novoIndice % total) + total) % total);
-  };
-
-  const anterior = () => irPara(indice - 1);
-  const proximo = () => irPara(indice + 1);
-
-  const aoTeclar = (evento) => {
-    if (evento.key === "ArrowLeft") {
-      evento.preventDefault();
-      anterior();
-    }
-    if (evento.key === "ArrowRight") {
-      evento.preventDefault();
-      proximo();
-    }
-  };
-
-  const aoIniciarToque = (evento) => {
-    toqueInicioX.current = evento.touches[0].clientX;
-  };
-
-  const aoTerminarToque = (evento) => {
-    if (toqueInicioX.current === null) return;
-    const distancia = evento.changedTouches[0].clientX - toqueInicioX.current;
-    toqueInicioX.current = null;
-    if (Math.abs(distancia) < 50) return;
-    if (distancia < 0) proximo();
-    else anterior();
-  };
-
   return (
     <SecaoProjetos id="projetos">
       <TituloSecao>Meus Projetos</TituloSecao>
       <SubtituloProjetos>
         Projetos pessoais de desenvolvimento web.
       </SubtituloProjetos>
-      <Carrossel
-        role="region"
-        aria-roledescription="carrossel"
-        aria-label="Carrossel de projetos"
-        tabIndex={0}
-        onKeyDown={aoTeclar}
-      >
-        <JanelaCarrossel
-          onTouchStart={aoIniciarToque}
-          onTouchEnd={aoTerminarToque}
-        >
-          <TrilhoCarrossel $indice={indice}>
-            {projetos.map((projeto, i) => (
-              <SlideProjeto
-                key={projeto.id}
-                $ativo={i === indice}
-                aria-hidden={i !== indice}
-              >
-                <ProjetoCard projeto={projeto} />
-              </SlideProjeto>
-            ))}
-          </TrilhoCarrossel>
-        </JanelaCarrossel>
-        <ControlesCarrossel>
-          <BotaoSeta onClick={anterior} aria-label="Projeto anterior">
-            <FiChevronLeft />
-          </BotaoSeta>
-          <Bolinhas>
-            {projetos.map((projeto, i) => (
-              <Bolinha
-                key={projeto.id}
-                $ativo={i === indice}
-                onClick={() => irPara(i)}
-                aria-label={`Ir para o projeto ${i + 1}: ${projeto.titulo}`}
-                aria-current={i === indice}
-              />
-            ))}
-          </Bolinhas>
-          <Contador aria-live="polite">
-            {indice + 1} / {total}
-          </Contador>
-          <BotaoSeta onClick={proximo} aria-label="Próximo projeto">
-            <FiChevronRight />
-          </BotaoSeta>
-        </ControlesCarrossel>
-      </Carrossel>
+      <GradeProjetos>
+        {projetos.map((projeto) => (
+          <ProjetoCard key={projeto.id} projeto={projeto} />
+        ))}
+      </GradeProjetos>
     </SecaoProjetos>
   );
 }

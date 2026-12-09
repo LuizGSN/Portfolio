@@ -8,11 +8,11 @@ const TituloSecao = styled.h2`
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-align: center;
   color: ${({ theme }) => theme.texto};
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 
   &::after {
     content: '';

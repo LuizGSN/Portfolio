@@ -13,70 +13,73 @@ export const SubtituloProjetos = styled.p`
   color: ${({ theme }) => theme.textoSuave};
   font-size: 1.05rem;
   margin-bottom: 2.5rem;
+  text-align: center;
 `;
 
-// Carrossel de projetos: um case study em destaque por vez, com setas,
-// bolinhas e contador 1 / 3 — sem a grade que deixava o terceiro projeto
-// sozinho com um buraco do lado, e sem empilhar os 3 cards de uma vez.
-export const Carrossel = styled.div`
+export const GradeProjetos = styled.div`
   width: 100%;
   max-width: 1000px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
 
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.destaque};
-    outline-offset: 2px;
-    border-radius: 14px;
+  @media (min-width: 820px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
   }
 `;
 
-export const JanelaCarrossel = styled.div`
-  overflow: hidden;
-  border-radius: 14px;
-`;
-
-export const TrilhoCarrossel = styled.div`
-  display: flex;
-  transform: translateX(${({ $indice }) => -$indice * 100}%);
-  transition: transform 0.5s ease;
-`;
-
-export const SlideProjeto = styled.div`
-  flex: 0 0 100%;
-  min-width: 0;
-  visibility: ${({ $ativo }) => ($ativo ? "visible" : "hidden")};
-  transition: visibility 0s ${({ $ativo }) => ($ativo ? "0s" : "0.5s")};
-`;
-
 export const CartaoProjeto = styled.article`
-  border-radius: 14px;
+  height: 100%;
+  border-radius: ${({ theme }) => theme.raioGrande};
   overflow: hidden;
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme }) => theme.borda};
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  box-shadow: ${({ theme }) => theme.sombra};
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {
     transform: translateY(-4px);
     border-color: ${({ theme }) => theme.destaque};
-  }
-
-  @media (min-width: 820px) {
-    display: grid;
-    grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.05fr);
+    box-shadow: ${({ theme }) => theme.sombraElevada};
   }
 `;
 
 export const ImagemContainer = styled.div`
   height: 190px;
   overflow: hidden;
+  position: relative;
 
   @media (min-width: 481px) {
     height: 220px;
   }
 
   @media (min-width: 820px) {
-    height: 100%;
-    min-height: 420px;
+    height: 190px;
+    min-height: 0;
   }
+`;
+
+export const NumeroProjeto = styled.span`
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
+  min-width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: ${({ theme }) => theme.raioMedio};
+  background: ${({ theme }) => theme.fundo + 'cc'};
+  backdrop-filter: blur(10px);
+  border: 1px solid ${({ theme }) => theme.borda};
+  color: ${({ theme }) => theme.texto};
+  font-family: ${({ theme }) => theme.fonteDisplay};
+  font-size: 0.78rem;
+  font-weight: 700;
 `;
 
 export const ImagemProjeto = styled.img`
@@ -92,12 +95,12 @@ export const ImagemProjeto = styled.img`
 
 export const InfoProjeto = styled.div`
   padding: 1.25rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 
   @media (min-width: 820px) {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2rem;
+    padding: 1.35rem;
   }
 `;
 
@@ -105,7 +108,7 @@ export const TituloProjeto = styled.h3`
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: 1.15rem;
   font-weight: 600;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0;
   color: ${({ theme }) => theme.texto};
   line-height: 1.4;
 `;
@@ -139,8 +142,7 @@ export const BlocosEstudo = styled.div`
   gap: 0;
 
   @media (min-width: 820px) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    gap: 0.15rem;
   }
 `;
 
@@ -158,15 +160,15 @@ export const TituloBloco = styled.h4`
 
 export const TextoBloco = styled.p`
   color: ${({ theme }) => theme.textoSuave};
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.88rem;
+  line-height: 1.55;
 `;
 
 export const NotaProjeto = styled.p`
   color: ${({ theme }) => theme.textoSuave};
   font-size: 0.85rem;
   font-style: italic;
-  margin-bottom: 0.75rem;
+  margin: 0.15rem 0 0.75rem;
 `;
 
 export const TagsTecnologia = styled.div`
@@ -194,7 +196,8 @@ export const TagTecnologia = styled.span`
 export const BotoesAcao = styled.div`
   display: flex;
   gap: 0.75rem;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
   flex-wrap: wrap;
 `;
 
