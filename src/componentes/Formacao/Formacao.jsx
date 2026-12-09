@@ -51,10 +51,7 @@ function Formacao() {
   return (
     <SecaoFormacao id="formacao">
       <TituloSecao>Formação</TituloSecao>
-      <SubtituloFormacao>
-        O que hoje só aparece no currículo e no LinkedIn, agora também no
-        portfólio.
-      </SubtituloFormacao>
+      <SubtituloFormacao>Formação acadêmica e técnica.</SubtituloFormacao>
       <GradeFormacao>
         {formacoes.map((item) => (
           <CartaoFormacao key={item.titulo}>

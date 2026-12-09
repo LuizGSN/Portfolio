@@ -56,8 +56,7 @@ function Resultados() {
     <SecaoResultados id="resultados">
       <TituloSecao>Resultados</TituloSecao>
       <SubtituloResultados>
-        Números reais do suporte técnico na Emilio Ribas, extraídos do GLPI —
-        o tipo de resultado que recrutador lembra.
+        Números reais do suporte técnico na Emilio Ribas, extraídos do GLPI.
       </SubtituloResultados>
       <GradeEstatisticas>
         {estatisticas.map((item) => (
@@ -88,10 +87,7 @@ function Resultados() {
             </ColunaBarra>
           ))}
         </GraficoBarras>
-        <NotaGrafico>
-          * Dezembro parcial, até 09/12/2026. O valor de outubro (264) é o
-          pico do período e aparece destacado no gráfico.
-        </NotaGrafico>
+        <NotaGrafico>* Dezembro parcial, até 09/12/2026.</NotaGrafico>
       </CartaoGrafico>
     </SecaoResultados>
   );
