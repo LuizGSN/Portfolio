@@ -40,7 +40,7 @@ const formacoes = [
   {
     icone: <FaCode />,
     titulo: "Desenvolvimento Full Stack",
-    instituicao: "Infinity School",
+    instituicao: "Infinity School · 2023–2025",
     descricao:
       "Formação prática em desenvolvimento web — a base dos projetos FinanceTrack, TaskTrack e Keeg Store.",
     selo: "Concluído",

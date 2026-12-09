@@ -31,7 +31,7 @@ function Hero() {
           <KickerHero>Oi, eu sou</KickerHero>
           <TituloHero>LUIZ GONZAGA</TituloHero>
           <TextoHero>
-            Suporte técnico na Emilio Ribas, desenvolvedor full stack e
+            Suporte Técnico na Emilio Ribas, Desenvolvedor Full Stack e
             estudante de Análise e Desenvolvimento de Sistemas na Unifor. No
             dia a dia, atendo usuários remotamente com GLPI, Active Directory
             e Microsoft 365 — e fora dele construo meus{' '}

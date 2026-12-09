@@ -41,20 +41,20 @@ const experiencias = [
     periodo: "out/2021 – jun/2023",
     bullets: [
       "Gestão de carteira de clientes pessoa jurídica",
-      "−23% no tempo de atendimento",
-      "+47% na satisfação dos clientes",
     ],
-    fonte: "Métricas medidas pelas métricas próprias de eficiência do banco.",
   },
   {
     cargo: "Agente de Negócios",
     empresa: "Itaú Unibanco",
     periodo: "jun/2017 – out/2021",
     bullets: [
+      "−23% no tempo de atendimento",
+      "+47% na satisfação dos clientes",
       "Atendimento a clientes e prospecção de novos negócios",
       "Oferta de produtos e serviços financeiros",
       "Apoio à gestão de carteira e às metas comerciais",
     ],
+    fonte: "Medidos conforme as métricas de eficiência do banco.",
   },
 ];
 
