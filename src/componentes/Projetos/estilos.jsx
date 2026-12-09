@@ -15,15 +15,36 @@ export const SubtituloProjetos = styled.p`
   margin-bottom: 2.5rem;
 `;
 
-// Projetos como mini case studies: um card empilhado por projeto, com os
-// três blocos (problema / o que foi feito / resultado), no lugar do
-// carrossel que mostrava só um projeto por vez.
-export const ListaProjetos = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+// Carrossel de projetos: um case study em destaque por vez, com setas,
+// bolinhas e contador 1 / 3 — sem a grade que deixava o terceiro projeto
+// sozinho com um buraco do lado, e sem empilhar os 3 cards de uma vez.
+export const Carrossel = styled.div`
   width: 100%;
   max-width: 1000px;
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.destaque};
+    outline-offset: 2px;
+    border-radius: 14px;
+  }
+`;
+
+export const JanelaCarrossel = styled.div`
+  overflow: hidden;
+  border-radius: 14px;
+`;
+
+export const TrilhoCarrossel = styled.div`
+  display: flex;
+  transform: translateX(${({ $indice }) => -$indice * 100}%);
+  transition: transform 0.5s ease;
+`;
+
+export const SlideProjeto = styled.div`
+  flex: 0 0 100%;
+  min-width: 0;
+  visibility: ${({ $ativo }) => ($ativo ? "visible" : "hidden")};
+  transition: visibility 0s ${({ $ativo }) => ($ativo ? "0s" : "0.5s")};
 `;
 
 export const CartaoProjeto = styled.article`
@@ -148,4 +169,73 @@ export const BotaoLink = styled.a`
   svg {
     font-size: 1.1rem;
   }
+`;
+
+export const ControlesCarrossel = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+`;
+
+export const BotaoSeta = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid ${({ theme }) => theme.borda};
+  background: transparent;
+  color: ${({ theme }) => theme.texto};
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: ${({ theme }) => theme.destaque};
+    color: ${({ theme }) => theme.destaque};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.destaque};
+    outline-offset: 2px;
+  }
+`;
+
+export const Bolinhas = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+`;
+
+export const Bolinha = styled.button`
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid
+    ${({ $ativo, theme }) => ($ativo ? theme.destaque : theme.borda)};
+  background: ${({ $ativo, theme }) =>
+    $ativo ? theme.destaque : "transparent"};
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: ${({ theme }) => theme.destaque};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.destaque};
+    outline-offset: 2px;
+  }
+`;
+
+export const Contador = styled.span`
+  color: ${({ theme }) => theme.textoSuave};
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 3rem;
+  text-align: center;
 `;
