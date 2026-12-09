@@ -12,6 +12,7 @@ import {
   ImagemProjeto,
   InfoProjeto,
   TituloProjeto,
+  BlocosEstudo,
   BlocoEstudo,
   TituloBloco,
   TextoBloco,
@@ -90,18 +91,20 @@ const ProjetoCard = ({ projeto }) => {
       </ImagemContainer>
       <InfoProjeto>
         <TituloProjeto>{projeto.titulo}</TituloProjeto>
-        <BlocoEstudo>
-          <TituloBloco>O problema</TituloBloco>
-          <TextoBloco>{projeto.problema}</TextoBloco>
-        </BlocoEstudo>
-        <BlocoEstudo>
-          <TituloBloco>O que eu fiz</TituloBloco>
-          <TextoBloco>{projeto.feito}</TextoBloco>
-        </BlocoEstudo>
-        <BlocoEstudo>
-          <TituloBloco>Resultado</TituloBloco>
-          <TextoBloco>{projeto.resultado}</TextoBloco>
-        </BlocoEstudo>
+        <BlocosEstudo>
+          <BlocoEstudo>
+            <TituloBloco>O problema</TituloBloco>
+            <TextoBloco>{projeto.problema}</TextoBloco>
+          </BlocoEstudo>
+          <BlocoEstudo>
+            <TituloBloco>O que eu fiz</TituloBloco>
+            <TextoBloco>{projeto.feito}</TextoBloco>
+          </BlocoEstudo>
+          <BlocoEstudo>
+            <TituloBloco>Resultado</TituloBloco>
+            <TextoBloco>{projeto.resultado}</TextoBloco>
+          </BlocoEstudo>
+        </BlocosEstudo>
         {projeto.nota && <NotaProjeto>{projeto.nota}</NotaProjeto>}
         <TagsTecnologia>
           {projeto.tecnologias.map((tech) => (

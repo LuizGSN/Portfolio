@@ -61,11 +61,11 @@ export const CartaoProjeto = styled.article`
 `;
 
 export const ImagemContainer = styled.div`
-  height: 180px;
+  height: 140px;
   overflow: hidden;
 
   @media (min-width: 481px) {
-    height: 200px;
+    height: 170px;
   }
 `;
 
@@ -81,20 +81,31 @@ export const ImagemProjeto = styled.img`
 `;
 
 export const InfoProjeto = styled.div`
-  padding: 1.5rem;
+  padding: 1.25rem;
 `;
 
 export const TituloProjeto = styled.h3`
   font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 600;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
   color: ${({ theme }) => theme.texto};
   line-height: 1.4;
 `;
 
+export const BlocosEstudo = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+
+  @media (min-width: 820px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+`;
+
 export const BlocoEstudo = styled.div`
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 `;
 
 export const TituloBloco = styled.h4`
@@ -107,20 +118,20 @@ export const TituloBloco = styled.h4`
 
 export const TextoBloco = styled.p`
   color: ${({ theme }) => theme.textoSuave};
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.5;
 `;
 
 export const NotaProjeto = styled.p`
   color: ${({ theme }) => theme.textoSuave};
   font-size: 0.85rem;
   font-style: italic;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 `;
 
 export const TagsTecnologia = styled.div`
   display: flex;
-  gap: 0.5rem;
+  gap: 0.4rem;
   flex-wrap: wrap;
 `;
 
@@ -128,11 +139,11 @@ export const TagTecnologia = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.8rem;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
   border: 1px solid ${({ theme }) => theme.borda};
   color: ${({ theme }) => theme.textoSuave};
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 
   svg {
     font-size: 1rem;
@@ -143,7 +154,7 @@ export const TagTecnologia = styled.span`
 export const BotoesAcao = styled.div`
   display: flex;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   flex-wrap: wrap;
 `;
 
@@ -151,12 +162,12 @@ export const BotaoLink = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.2rem;
+  padding: 0.5rem 1rem;
   border-radius: 999px;
   border: 1px solid ${({ theme }) => theme.borda};
   color: ${({ theme }) => theme.texto};
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-decoration: none;
   transition: all 0.3s ease;
 
@@ -176,15 +187,15 @@ export const ControlesCarrossel = styled.div`
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 `;
 
 export const BotaoSeta = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   border: 1px solid ${({ theme }) => theme.borda};
   background: transparent;
