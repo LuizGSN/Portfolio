@@ -29,12 +29,12 @@ function Hero() {
     <SecaoHero id="inicio">
       <HeroContainer>
         <ConteudoHero>
-          <KickerHero>Oi, eu sou</KickerHero>
+          <KickerHero>Suporte Técnico &amp; Desenvolvedor Full Stack</KickerHero>
           <TituloHero>LUIZ GONZAGA</TituloHero>
           <TextoHero>
-            Atuo com suporte técnico remoto, infraestrutura de TI e
-            desenvolvimento web. Transformo problemas em soluções claras,
-            documentadas e confiáveis.
+            Suporte técnico remoto com GLPI, Active Directory e Microsoft
+            365, inglês fluente e base sólida em desenvolvimento Full
+            Stack. Pronto para atuar de onde sua equipe estiver.
           </TextoHero>
 
           <AcoesHero>

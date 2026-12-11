@@ -103,9 +103,10 @@ export const ConteudoHero = styled.div`
 
 export const KickerHero = styled.p`
   font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 0.95rem;
+  font-size: clamp(0.78rem, 2.6vw, 0.95rem);
   font-weight: 600;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
   text-transform: uppercase;
   color: ${({ theme }) => theme.destaque};
   margin-bottom: 1rem;
