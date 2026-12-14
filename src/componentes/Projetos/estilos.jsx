@@ -138,7 +138,7 @@ export const CapaProjeto = styled.div`
     position: absolute;
     inset: auto 0 0;
     height: 64px;
-    background: linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.55));
+    background: linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.45));
     pointer-events: none;
   }
 `;
@@ -215,19 +215,20 @@ export const BotaoLink = styled.a`
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  /* Vidro escuro translúcido com borda luminosa em gradiente.
-     Blur leve (6px): translucidez sem custo pesado no WebKit. */
+  /* Vidro bem translúcido com borda em gradiente discreta
+     (suavizado a pedido do Luiz). Blur leve (8px): translucidez
+     sem custo pesado no WebKit; sombra mantém o texto legível. */
   background:
-    linear-gradient(135deg, rgba(61, 169, 252, 0.28), rgba(5, 9, 20, 0.55) 55%, rgba(139, 92, 246, 0.30)) padding-box,
+    linear-gradient(135deg, rgba(61, 169, 252, 0.12), rgba(5, 9, 20, 0.28) 55%, rgba(139, 92, 246, 0.14)) padding-box,
     ${({ theme }) => theme.cartaoBorda} border-box;
   border: 1px solid transparent;
-  backdrop-filter: blur(6px) saturate(1.3);
-  -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.2);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
   color: #ffffff;
   font-weight: 600;
   font-size: 0.85rem;
   text-decoration: none;
-  text-shadow: 0 1px 6px rgba(5, 9, 20, 0.8);
+  text-shadow: 0 1px 8px rgba(5, 9, 20, 0.9);
   pointer-events: ${({ $central }) => ($central ? "auto" : "none")};
   transition: box-shadow 0.3s ease;
 

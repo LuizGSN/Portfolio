@@ -109,12 +109,12 @@ const EstiloGlobal = createGlobalStyle`
     color: ${({ theme }) => theme.destaque};
     border: 1px solid transparent;
     background:
-      linear-gradient(165deg, rgba(61, 169, 252, 0.22), rgba(5, 18, 43, 0.55) 55%, rgba(139, 92, 246, 0.24)) padding-box,
+      linear-gradient(165deg, rgba(61, 169, 252, 0.09), rgba(5, 18, 43, 0.45) 55%, rgba(139, 92, 246, 0.10)) padding-box,
       ${({ theme }) => theme.cartaoBorda} border-box;
     box-shadow:
-      inset 0 0 26px rgba(61, 169, 252, 0.35),
-      inset 0 0 26px rgba(139, 92, 246, 0.30),
-      inset 0 1px 0 rgba(190, 227, 255, 0.45);
+      inset 0 0 26px rgba(61, 169, 252, 0.18),
+      inset 0 0 26px rgba(139, 92, 246, 0.16),
+      inset 0 1px 0 rgba(190, 227, 255, 0.25);
     clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
     opacity: 0.2;
     filter: blur(2px);
