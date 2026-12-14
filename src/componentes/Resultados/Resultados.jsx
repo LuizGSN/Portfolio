@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import { FaTicketAlt, FaCheckCircle, FaChartLine, FaCalendarAlt } from "react-icons/fa";
+import NumeroAnimado from "../NumeroAnimado";
 import {
   SecaoResultados,
   SubtituloResultados,
@@ -16,6 +18,7 @@ import {
   Barra,
   RotuloBarra,
   NotaGrafico,
+  BarraSLA,
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
 
@@ -23,6 +26,7 @@ const estatisticas = [
   {
     icone: <FaTicketAlt />,
     numero: "1.016",
+    valorAnimado: 1016,
     rotulo: "chamados resolvidos desde jul/2026",
     destaque: true,
   },
@@ -34,6 +38,7 @@ const estatisticas = [
   {
     icone: <FaChartLine />,
     numero: "264",
+    valorAnimado: 264,
     rotulo: "chamados no mês de pico (out/2026)",
   },
   {
@@ -53,8 +58,35 @@ const meses = [
 ];
 
 function Resultados() {
+  // Gráfico e barra de SLA só animam quando a seção entra na tela
+  // (na prévia era IntersectionObserver; antes animavam no carregamento
+  // e já tinham acabado quando o visitante chegava aqui).
+  const secaoRef = useRef(null);
+  const [visivel, setVisivel] = useState(false);
+  useEffect(() => {
+    const el = secaoRef.current;
+    if (!el) return undefined;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setVisivel(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            setVisivel(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <SecaoResultados id="resultados">
+    <SecaoResultados id="resultados" ref={secaoRef}>
       <TituloSecao>Resultados</TituloSecao>
       <SubtituloResultados>
         Números reais do suporte técnico na Emilio Ribas, extraídos do GLPI.
@@ -63,7 +95,18 @@ function Resultados() {
         {estatisticas.map((item) => (
           <CartaoEstatistica key={item.numero} $destaque={item.destaque}>
             <IconeEstatistica>{item.icone}</IconeEstatistica>
-            <NumeroEstatistica>{item.numero}</NumeroEstatistica>
+            <NumeroEstatistica>
+              {item.valorAnimado ? (
+                <NumeroAnimado valor={item.valorAnimado} />
+              ) : (
+                item.numero
+              )}
+            </NumeroEstatistica>
+            {item.numero === "100%" && (
+              <BarraSLA $visivel={visivel} aria-hidden="true">
+                <i />
+              </BarraSLA>
+            )}
             <RotuloEstatistica>{item.rotulo}</RotuloEstatistica>
           </CartaoEstatistica>
         ))}
@@ -83,6 +126,7 @@ function Resultados() {
               <Barra
                 $altura={Math.round((mes.valor / 264) * 160)}
                 $pico={mes.pico}
+                $visivel={visivel}
               />
               <RotuloBarra>{mes.mes}</RotuloBarra>
             </ColunaBarra>

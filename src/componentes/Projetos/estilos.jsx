@@ -116,10 +116,13 @@ export const TipoProjeto = styled.span`
   align-items: center;
   min-height: 28px;
   padding: 0.25rem 0.65rem;
-  border-radius: 999px;
+  /* Carimbo inclinado da prévia (texto atual mantido) */
+  border-radius: 2px;
+  transform: rotate(-2deg);
   background: ${({ theme }) => theme.brilhoRoxo};
-  border: 1px solid ${({ theme }) => theme.destaque};
-  color: ${({ theme }) => theme.destaque};
+  border: 1.5px solid ${({ theme }) => theme.destaque2};
+  color: ${({ theme }) => theme.destaque2};
+  font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;

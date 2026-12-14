@@ -34,6 +34,49 @@ function App() {
     return () => window.removeEventListener('scroll', aoRolar);
   }, []);
 
+  // Entrada das seções em cascata ao rolar, como na prévia aprovada:
+  // IntersectionObserver adiciona .secao-visivel uma vez e os filhos
+  // diretos entram escalonados (ver EstiloGlobal). Sem JS ou com
+  // prefers-reduced-motion, nada fica escondido.
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    document.documentElement.classList.add('com-reveal');
+    const secoes = document.querySelectorAll('section[id]:not(#inicio)');
+    secoes.forEach((secao) => {
+      [...secao.children].forEach((filho, indice) => {
+        filho.style.setProperty('--i', indice);
+      });
+    });
+    const observer = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('secao-visivel');
+            observer.unobserve(entrada.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: '0px 0px 10% 0px' },
+    );
+    secoes.forEach((secao) => observer.observe(secao));
+    // Ao terminar a entrada, .revelado encerra a animação de reveal
+    // para o hover dos cards voltar a funcionar (fill both travaria
+    // o transform).
+    const aoTerminar = (evento) => {
+      if (evento.animationName === 'revelar-secao' || evento.animationName === 'entrar-missao') {
+        evento.target.classList.add('revelado');
+      }
+    };
+    document.addEventListener('animationend', aoTerminar);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('animationend', aoTerminar);
+      document.documentElement.classList.remove('com-reveal');
+    };
+  }, []);
+
   const alternarTema = useCallback(() => {
     setTemaDark((atual) => {
       const proximo = !atual;

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   SecaoHero,
   JanelaHero,
+  BrilhoJanela,
   AvisoHero,
   TrocaArea,
   BotaoArea,
@@ -21,17 +22,27 @@ import {
   MarcaDagua,
 } from './estilos';
 import { FaGithub, FaLinkedin, FaFileDownload } from 'react-icons/fa';
+import NumeroAnimado from '../NumeroAnimado';
 
 const atributos = [
-  { rotulo: 'Suporte técnico', valor: 94 },
-  { rotulo: 'Infraestrutura de TI', valor: 88 },
-  { rotulo: 'Desenvolvimento Full Stack', valor: 72 },
-  { rotulo: 'Inglês fluente', valor: 66 },
+  { rotulo: 'Suporte técnico', valor: 94, grupo: 'suporte' },
+  { rotulo: 'Infraestrutura de TI', valor: 88, grupo: 'suporte' },
+  { rotulo: 'Desenvolvimento Full Stack', valor: 72, grupo: 'dev' },
+  { rotulo: 'Inglês fluente', valor: 66, grupo: 'ambos' },
 ];
 const ferramentas = ['GLPI','Active Directory','Microsoft 365','React','Node.js','PostgreSQL','Docker','Python'];
 
 function Hero() {
   const [areaDev, setAreaDev] = useState(false);
+  const [repetirLinha, setRepetirLinha] = useState(false);
+  // Brilho que segue o toque/cursor dentro da janela do hero, como na
+  // prévia: só atualiza as variáveis --mx/--my do gradiente.
+  const seguirBrilho = (evento) => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const caixa = evento.currentTarget.getBoundingClientRect();
+    evento.currentTarget.style.setProperty('--mx', `${evento.clientX - caixa.left}px`);
+    evento.currentTarget.style.setProperty('--my', `${evento.clientY - caixa.top}px`);
+  };
   const handleDownloadCV = () => {
     const cvUrl = '/docs/LuizGSN-CV.pdf';
     const link = document.createElement('a');
@@ -45,11 +56,12 @@ function Hero() {
   return (
     <SecaoHero id="inicio">
       <HeroContainer>
-        <JanelaHero $dev={areaDev}>
+        <JanelaHero $dev={areaDev} onPointerMove={seguirBrilho}>
+        <BrilhoJanela aria-hidden="true" />
         <ConteudoHero>
           <AvisoHero $dev={areaDev} aria-hidden="true">[!]</AvisoHero>
           <KickerHero>Suporte Técnico &amp; Desenvolvedor Full Stack</KickerHero>
-          <TituloHero>LUIZ GONZAGA</TituloHero>
+          <TituloHero $repetir={repetirLinha} onClick={() => setRepetirLinha((v) => !v)}>LUIZ GONZAGA</TituloHero>
           <TextoHero>
             Suporte técnico remoto com GLPI, Active Directory e Microsoft
             365, inglês fluente e base sólida em desenvolvimento Full
@@ -95,8 +107,8 @@ function Hero() {
           </TrocaArea>
           <Atributos>
             {atributos.map((a) => (
-              <Atributo key={a.rotulo} $dev={areaDev} $valor={a.valor}>
-                <span>{a.rotulo}</span><span>{a.valor}</span>
+              <Atributo key={a.rotulo} $dev={areaDev} $valor={a.valor} $apagado={a.grupo !== 'ambos' && (areaDev ? a.grupo === 'suporte' : a.grupo === 'dev')}>
+                <span>{a.rotulo}</span><span><NumeroAnimado valor={a.valor} /></span>
                 <i aria-hidden="true"><b /></i>
               </Atributo>
             ))}

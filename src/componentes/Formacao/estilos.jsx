@@ -71,8 +71,14 @@ export const SeloFormacao = styled.span`
   display: inline-flex;
   align-items: center;
   padding: 0.35rem 0.8rem;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  border: 1px solid ${({ theme }) => theme.borda};
-  color: ${({ theme }) => theme.textoSuave};
+  /* Carimbo inclinado da prévia (texto atual mantido) */
+  transform: rotate(-2deg);
+  border-radius: 2px;
+  border: 1.5px solid ${({ theme }) => theme.destaque2};
+  color: ${({ theme }) => theme.destaque2};
+  font-family: ${({ theme }) => theme.fonteDisplay};
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   font-size: 0.85rem;
 `;

@@ -1,5 +1,10 @@
-import styled, { keyframes } from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 const crescerBarra = keyframes`from { transform: scaleY(0); } to { transform: scaleY(1); }`;
+const encherSLA = keyframes`from { width: 0; } to { width: 100%; }`;
+const brilhoBarra = keyframes`
+  0% { transform: translateX(-130%); }
+  55%, 100% { transform: translateX(230%); }
+`;
 
 export const SecaoResultados = styled.section`
   padding: 6rem 5%;
@@ -126,10 +131,58 @@ export const Barra = styled.div`
   max-width: 56px;
   height: ${({ $altura }) => $altura}px;
   clip-path: polygon(0 8px, 8px 0, 100% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, ${({ $pico, theme }) => ($pico ? theme.destaque2 : theme.destaque)}, ${({ theme }) => theme.destaque});
-  box-shadow: 0 0 16px ${({ theme }) => theme.brilhoVerde};
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.14) 0 5px, transparent 5px 10px),
+    linear-gradient(180deg, ${({ $pico, theme }) => ($pico ? theme.destaque2 : theme.destaque)}, ${({ $pico, theme }) => ($pico ? theme.destaque2 : theme.destaque)});
+  box-shadow: 0 0 16px ${({ $pico, theme }) => ($pico ? theme.brilhoRoxo : theme.brilhoVerde)};
   transform-origin: bottom;
-  animation: ${crescerBarra} 0.9s ease-out both;
+  /* Cresce em 1,2s só quando a seção entra na tela ($visivel) */
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scaleY(0);
+    ${({ $visivel }) =>
+      $visivel &&
+      css`
+        animation: ${crescerBarra} 1.2s ease-out both;
+      `}
+  }
+`;
+
+/* Barra de SLA da prévia: enche até 100% em 1,5s com listras e brilho
+   varrendo, embaixo do número 100% (sem texto novo). */
+export const BarraSLA = styled.span`
+  display: block;
+  width: 100%;
+  height: 8px;
+  background: ${({ theme }) => theme.borda};
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  overflow: hidden;
+
+  i {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 6px, transparent 6px 12px),
+      linear-gradient(90deg, ${({ theme }) => theme.destaque}, ${({ theme }) => theme.destaque2});
+    box-shadow: 0 0 12px ${({ theme }) => theme.destaque};
+  }
+  i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.35) 50%, transparent 80%);
+    animation: ${brilhoBarra} 2.9s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    i { width: 0; }
+    ${({ $visivel }) =>
+      $visivel &&
+      css`
+        i { animation: ${encherSLA} 1.5s ease-out both; }
+      `}
+  }
 `;
 
 export const RotuloBarra = styled.span`

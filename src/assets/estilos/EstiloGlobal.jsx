@@ -43,6 +43,14 @@ const EstiloGlobal = createGlobalStyle`
       radial-gradient(circle, ${({ theme }) => theme.destaque} 1px, transparent 1.6px),
       radial-gradient(circle, ${({ theme }) => theme.destaque2} 1px, transparent 1.6px);
     opacity: 0.35;
+    /* Partículas cintilando (twinkle da prévia): só a opacidade respira,
+       sem canvas e sem movimento individual dos pontos. */
+    animation: cintilar-particulas 4.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes cintilar-particulas {
+    from { opacity: 0.26; }
+    to { opacity: 0.5; }
   }
 
   /* Brilhos verde/roxo ao fundo (estilo Codewonders).
@@ -83,10 +91,63 @@ const EstiloGlobal = createGlobalStyle`
     box-shadow: 0 0 12px ${({ theme }) => theme.destaque};
     transition: width 0.1s linear;
   }
-  /* Entrada suave das seções ao rolar (navegadores com scroll-timeline) */
-  @supports (animation-timeline: view()) {
-    section[id] { animation: surgir-secao 0.7s ease both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
-    @keyframes surgir-secao { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  /* Entrada das seções em cascata ao rolar, igual à prévia aprovada:
+     revealIn 0,7s escalonado por filho (--i vem do App.jsx) e cards
+     com atraso próprio; itens da Experiência entram de lado
+     (questIn). Só esconde com JS ativo (html.com-reveal) e sem
+     prefers-reduced-motion — nos outros casos tudo já nasce visível.
+     Substitui o animation-timeline anterior, que não rodava no
+     Safari do iPhone e não tinha cascata. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.com-reveal section[id]:not(#inicio) > *,
+    html.com-reveal #projetos article,
+    html.com-reveal #resultados article,
+    html.com-reveal #formacao article,
+    html.com-reveal #experiencia article {
+      opacity: 0;
+    }
+    html.com-reveal section[id]:not(#inicio).secao-visivel > * {
+      animation: revelar-secao 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+      animation-delay: calc(var(--i, 0) * 0.12s);
+    }
+    html.com-reveal #projetos.secao-visivel article,
+    html.com-reveal #resultados.secao-visivel article,
+    html.com-reveal #formacao.secao-visivel article {
+      animation: revelar-secao 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    }
+    html.com-reveal #projetos.secao-visivel article:nth-child(1),
+    html.com-reveal #resultados.secao-visivel article:nth-child(1),
+    html.com-reveal #formacao.secao-visivel article:nth-child(1) { animation-delay: 0.05s; }
+    html.com-reveal #projetos.secao-visivel article:nth-child(2),
+    html.com-reveal #resultados.secao-visivel article:nth-child(2),
+    html.com-reveal #formacao.secao-visivel article:nth-child(2) { animation-delay: 0.18s; }
+    html.com-reveal #projetos.secao-visivel article:nth-child(3),
+    html.com-reveal #resultados.secao-visivel article:nth-child(3),
+    html.com-reveal #formacao.secao-visivel article:nth-child(3) { animation-delay: 0.31s; }
+    html.com-reveal #resultados.secao-visivel article:nth-child(4),
+    html.com-reveal #formacao.secao-visivel article:nth-child(4) { animation-delay: 0.44s; }
+    html.com-reveal #experiencia.secao-visivel article {
+      animation: entrar-missao 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    }
+    html.com-reveal #experiencia.secao-visivel article:nth-child(2) { animation-delay: 0.1s; }
+    html.com-reveal #experiencia.secao-visivel article:nth-child(3) { animation-delay: 0.2s; }
+    html.com-reveal #experiencia.secao-visivel article:nth-child(4) { animation-delay: 0.3s; }
+    html.com-reveal section[id].secao-visivel > *.revelado,
+    html.com-reveal #projetos.secao-visivel article.revelado,
+    html.com-reveal #resultados.secao-visivel article.revelado,
+    html.com-reveal #formacao.secao-visivel article.revelado,
+    html.com-reveal #experiencia.secao-visivel article.revelado {
+      opacity: 1;
+      animation: none;
+    }
+    @keyframes revelar-secao {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes entrar-missao {
+      from { opacity: 0; transform: translateX(-16px); }
+      to { opacity: 1; transform: none; }
+    }
   }
   body { counter-reset: secao; }
   #root {

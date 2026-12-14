@@ -1,4 +1,10 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
+
+const pulsarMarco = keyframes`
+  0% { box-shadow: 0 0 14px currentColor, 0 0 0 0 rgba(61, 169, 252, 0.55); }
+  70% { box-shadow: 0 0 14px currentColor, 0 0 0 11px rgba(61, 169, 252, 0); }
+  100% { box-shadow: 0 0 14px currentColor, 0 0 0 0 rgba(61, 169, 252, 0); }
+`;
 
 export const SecaoExperiencia = styled.section`
   padding: 6rem 5%;
@@ -34,6 +40,11 @@ export const ItemExperiencia = styled.article`
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   border: 1px solid ${({ theme }) => theme.borda};
   border-left: 3px solid ${({ theme }) => theme.destaque};
+  /* Losango do cargo atual pulsante (dotPulse da prévia) */
+  &:first-child::before {
+    color: ${({ theme }) => theme.destaque};
+    animation: ${pulsarMarco} 1.8s ease-out infinite;
+  }
 `;
 
 export const CargoExperiencia = styled.h3`
