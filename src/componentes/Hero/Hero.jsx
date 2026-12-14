@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   SecaoHero,
   JanelaHero,
@@ -19,22 +19,29 @@ import {
   AcoesHero,
   RedesSociais,
   IconeRedeSocial,
-  MarcaDagua,
 } from './estilos';
 import { FaGithub, FaLinkedin, FaFileDownload } from 'react-icons/fa';
 import NumeroAnimado from '../NumeroAnimado';
 
+// Status por perfil: trocar Suporte Técnico <-> Desenvolvedor Full Stack
+// muda os valores das barras e dos contadores (animados), não só a cor.
+// Inglês fluente fica 100 nos dois perfis, como o Luiz pediu.
 const atributos = [
-  { rotulo: 'Suporte técnico', valor: 94, grupo: 'suporte' },
-  { rotulo: 'Infraestrutura de TI', valor: 88, grupo: 'suporte' },
-  { rotulo: 'Desenvolvimento Full Stack', valor: 72, grupo: 'dev' },
-  { rotulo: 'Inglês fluente', valor: 66, grupo: 'ambos' },
+  { rotulo: 'Suporte técnico', suporte: 94, dev: 85, grupo: 'suporte' },
+  { rotulo: 'Infraestrutura de TI', suporte: 88, dev: 80, grupo: 'suporte' },
+  { rotulo: 'Desenvolvimento Full Stack', suporte: 72, dev: 90, grupo: 'dev' },
+  { rotulo: 'Inglês fluente', suporte: 100, dev: 100, grupo: 'ambos' },
 ];
 const ferramentas = ['GLPI','Active Directory','Microsoft 365','React','Node.js','PostgreSQL','Docker','Python'];
 
 function Hero() {
   const [areaDev, setAreaDev] = useState(false);
   const [repetirLinha, setRepetirLinha] = useState(false);
+  // Expõe a área escolhida para o fundo global: a luz que segue o mouse
+  // (desktop) fica azul no perfil de suporte e roxa no de desenvolvedor.
+  useEffect(() => {
+    document.documentElement.dataset.area = areaDev ? 'dev' : 'suporte';
+  }, [areaDev]);
   // Brilho que segue o toque/cursor dentro da janela do hero, como na
   // prévia: só atualiza as variáveis --mx/--my do gradiente.
   const seguirBrilho = (evento) => {
@@ -106,12 +113,15 @@ function Hero() {
             <BotaoArea type="button" $ativo={areaDev} $dev aria-pressed={areaDev} onClick={() => setAreaDev(true)}>Desenvolvedor Full Stack</BotaoArea>
           </TrocaArea>
           <Atributos>
-            {atributos.map((a) => (
-              <Atributo key={a.rotulo} $dev={areaDev} $valor={a.valor} $apagado={a.grupo !== 'ambos' && (areaDev ? a.grupo === 'suporte' : a.grupo === 'dev')}>
-                <span>{a.rotulo}</span><span><NumeroAnimado valor={a.valor} /></span>
+            {atributos.map((a) => {
+              const valor = areaDev ? a.dev : a.suporte;
+              return (
+              <Atributo key={a.rotulo} $dev={areaDev} $valor={valor} $apagado={a.grupo !== 'ambos' && (areaDev ? a.grupo === 'suporte' : a.grupo === 'dev')}>
+                <span>{a.rotulo}</span><span><NumeroAnimado valor={valor} /></span>
                 <i aria-hidden="true"><b /></i>
               </Atributo>
-            ))}
+              );
+            })}
           </Atributos>
         </ConteudoHero>
         </JanelaHero>
@@ -119,7 +129,6 @@ function Hero() {
           <div>{[...ferramentas, ...ferramentas].map((f, i) => <span key={i}>{f}</span>)}</div>
         </FaixaFerramentas>
       </HeroContainer>
-      <MarcaDagua aria-hidden="true">LG.</MarcaDagua>
     </SecaoHero>
   );
 }

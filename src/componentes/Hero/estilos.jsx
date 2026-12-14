@@ -275,33 +275,6 @@ export const IconeRedeSocial = styled.a`
   }
 `;
 
-// Marca d'água gigante no canto inferior esquerdo, fixa na janela como o
-// "CW." do Codewonders: acompanha a rolagem em todas as seções, sempre
-// atrás do conteúdo (z-index 0, #root tem z-index 1). No celular fica
-// menor, com opacidade 0.07 para continuar visível sem atrapalhar a
-// leitura. Nenhum ancestral tem transform, então o fixed vale também no
-// celular (o fadeIn com transform está num elemento irmão, não ancestral).
-export const MarcaDagua = styled.span`
-  position: fixed;
-  left: -1rem;
-  bottom: -1.5rem;
-  z-index: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(7rem, 24vw, 14rem);
-  font-weight: 700;
-  line-height: 0.8;
-  color: ${({ theme }) => theme.texto};
-  opacity: 0.07;
-  pointer-events: none;
-  user-select: none;
-
-  @media (min-width: 769px) {
-    font-size: clamp(10rem, 32vw, 22rem);
-    opacity: 0.05;
-    bottom: -5rem;
-  }
-`;
-
 const encherBarra = keyframes`from { width: 0; }`;
 const rolarFaixa = keyframes`from { transform: translateX(0); } to { transform: translateX(-50%); }`;
 const pulsarAviso = keyframes`0%,100% { opacity: 1; } 50% { opacity: 0.45; }`;
@@ -383,7 +356,7 @@ export const Atributo = styled.div`
         repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 6px, transparent 6px 12px),
         linear-gradient(90deg, ${({ theme }) => theme.destaque}, ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)});
       box-shadow: 0 0 12px ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)};
-      animation: ${encherBarra} 1.4s ease-out both; transition: background 0.4s ease; }
+      animation: ${encherBarra} 1.4s ease-out backwards; transition: width 1.1s cubic-bezier(0.22, 0.8, 0.3, 1), background 0.4s ease; }
   b::after { content: ''; position: absolute; inset: 0;
       background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.35) 50%, transparent 80%);
       animation: ${brilhoBarra} 2.9s ease-in-out infinite; }

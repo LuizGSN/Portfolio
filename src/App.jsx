@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { ThemeProvider } from 'styled-components';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { temaClaro, temaEscuro } from './assets/estilos/Tema';
@@ -21,8 +21,57 @@ function lerTemaInicial() {
   return true;
 }
 
+// Caixas de quest decorativas do fundo (janelas do Sistema de cantos
+// cortados, desfocadas, abrindo e fechando devagar atrás do conteúdo).
+// Sem texto: só contorno e linhas decorativas (ver EstiloGlobal).
+const caixasQuest = [
+  { top: '8%', left: '4%', largura: 230, altura: 150, duracao: '11s', atraso: '0s', roxo: false },
+  { top: '18%', right: '5%', largura: 190, altura: 260, duracao: '14s', atraso: '-4s', roxo: true },
+  { top: '42%', left: '2%', largura: 170, altura: 120, duracao: '12s', atraso: '-7s', roxo: true },
+  { top: '55%', right: '3%', largura: 250, altura: 160, duracao: '15s', atraso: '-2s', roxo: false },
+  { top: '74%', left: '6%', largura: 200, altura: 280, duracao: '13s', atraso: '-9s', roxo: false },
+  { top: '86%', right: '7%', largura: 180, altura: 130, duracao: '10s', atraso: '-5s', roxo: true },
+  { top: '32%', left: '44%', largura: 150, altura: 100, duracao: '16s', atraso: '-11s', roxo: false },
+  { top: '66%', left: '40%', largura: 210, altura: 140, duracao: '12.5s', atraso: '-3s', roxo: true },
+];
+
 function App() {
   const [temaDark, setTemaDark] = useState(lerTemaInicial);
+  const luzRef = useRef(null);
+
+  // Luz que segue o mouse pelo portfólio todo, só no computador
+  // (ponteiro fino com hover): camada fixa com transform via rAF,
+  // pointer-events none. No celular nada muda — o brilho do toque
+  // continua só dentro da janela do hero. A cor acompanha o perfil
+  // escolhido (azul suporte / roxo dev) via html[data-area].
+  useEffect(() => {
+    const luz = luzRef.current;
+    if (!luz) return undefined;
+    const fino = window.matchMedia?.('(hover: hover) and (pointer: fine)');
+    const reduzido = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!fino?.matches || reduzido?.matches) return undefined;
+    let raf = null;
+    let x = -600;
+    let y = -600;
+    const desenhar = () => {
+      raf = null;
+      luz.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      luz.style.opacity = '1';
+    };
+    const aoMover = (evento) => {
+      x = evento.clientX;
+      y = evento.clientY;
+      if (!raf) raf = requestAnimationFrame(desenhar);
+    };
+    const aoSair = () => { luz.style.opacity = '0'; };
+    window.addEventListener('pointermove', aoMover, { passive: true });
+    document.documentElement.addEventListener('mouseleave', aoSair);
+    return () => {
+      window.removeEventListener('pointermove', aoMover);
+      document.documentElement.removeEventListener('mouseleave', aoSair);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
   const [progresso, setProgresso] = useState(0);
   useEffect(() => {
     const aoRolar = () => {
@@ -89,6 +138,24 @@ function App() {
     <ThemeProvider theme={temaDark ? temaEscuro : temaClaro}>
       <EstiloGlobal />
       <div className="barra-progresso" style={{ width: `${progresso}%` }} aria-hidden="true" />
+      <div className="fundo-quest" aria-hidden="true">
+        {caixasQuest.map((caixa, indice) => (
+          <span
+            key={indice}
+            className={caixa.roxo ? 'caixa-quest caixa-quest--roxa' : 'caixa-quest'}
+            style={{
+              top: caixa.top,
+              left: caixa.left,
+              right: caixa.right,
+              width: caixa.largura,
+              height: caixa.altura,
+              animationDuration: caixa.duracao,
+              animationDelay: caixa.atraso,
+            }}
+          />
+        ))}
+      </div>
+      <div className="luz-cursor" ref={luzRef} aria-hidden="true" />
       <Router>
         <Cabecalho alternarTema={alternarTema} temaDark={temaDark} />
         <Routes>

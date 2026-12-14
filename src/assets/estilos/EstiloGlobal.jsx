@@ -84,6 +84,82 @@ const EstiloGlobal = createGlobalStyle`
     }
   }
 
+
+  /* Caixas de quest no fundo (pedido do Luiz, substituindo a marca
+     d'água LG.): janelas do Sistema de cantos cortados, contorno
+     azul/roxo translúcido e blur, abrindo e fechando devagar atrás
+     do conteúdo. Decorativas, sem texto, pointer-events none. */
+  .fundo-quest {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .caixa-quest {
+    position: absolute;
+    border: 1px solid ${({ theme }) => theme.destaque};
+    background: linear-gradient(160deg, ${({ theme }) => theme.brilhoVerde}, transparent 70%);
+    clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+    opacity: 0.16;
+    filter: blur(3px);
+    transform-origin: top center;
+    animation: abrir-fechar-quest 12s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+  .caixa-quest--roxa {
+    border-color: ${({ theme }) => theme.destaque2};
+    background: linear-gradient(160deg, ${({ theme }) => theme.brilhoRoxo}, transparent 70%);
+  }
+  /* Linhas decorativas dentro da caixa, como linhas de texto da quest */
+  .caixa-quest::before,
+  .caixa-quest::after {
+    content: '';
+    position: absolute;
+    left: 14%;
+    height: 6px;
+    background: currentColor;
+    color: ${({ theme }) => theme.destaque};
+    opacity: 0.5;
+  }
+  .caixa-quest--roxa::before,
+  .caixa-quest--roxa::after { color: ${({ theme }) => theme.destaque2}; }
+  .caixa-quest::before { top: 22%; width: 58%; }
+  .caixa-quest::after { top: 42%; width: 38%; }
+  @keyframes abrir-fechar-quest {
+    0% { transform: scaleY(0.08) translateY(-6px); opacity: 0.05; }
+    18% { transform: scaleY(1) translateY(0); opacity: 0.18; }
+    72% { transform: scaleY(1) translateY(0); opacity: 0.14; }
+    100% { transform: scaleY(0.08) translateY(-6px); opacity: 0.04; }
+  }
+  /* Celular: menos caixas e blur menor, para ficar leve e não poluir */
+  @media (max-width: 768px) {
+    .caixa-quest { filter: blur(2px); opacity: 0.12; }
+    .caixa-quest:nth-child(n + 5) { display: none; }
+  }
+
+  /* Luz que segue o mouse pelo portfólio todo (só desktop, ver
+     App.jsx): azul no perfil de suporte, roxa no de desenvolvedor. */
+  .luz-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 560px;
+    height: 560px;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    background: radial-gradient(circle, ${({ theme }) => theme.brilhoVerde} 0%, transparent 62%);
+    will-change: transform;
+  }
+  html[data-area='dev'] .luz-cursor {
+    background: radial-gradient(circle, ${({ theme }) => theme.brilhoRoxo} 0%, transparent 62%);
+  }
+  @media (hover: none), (pointer: coarse) {
+    .luz-cursor { display: none; }
+  }
+
   /* Barra de progresso de leitura */
   .barra-progresso {
     position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
@@ -177,6 +253,15 @@ const EstiloGlobal = createGlobalStyle`
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    .caixa-quest {
+      animation: none;
+      opacity: 0.1;
+    }
+
+    .luz-cursor {
+      display: none;
     }
 
     *,

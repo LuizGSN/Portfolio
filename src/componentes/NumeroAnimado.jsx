@@ -4,32 +4,47 @@ import { useEffect, useRef, useState } from 'react';
 // ease-out cúbico quando entra na tela (IntersectionObserver, uma vez).
 // Começa mostrando o valor final (sem JS/reduced-motion nada fica errado)
 // e quem pediu menos movimento vê o número direto, sem contagem.
+// Se o valor mudar depois de visível (troca de perfil Suporte/Dev no
+// hero), anima do valor atual até o novo em 0,9s.
 function NumeroAnimado({ valor }) {
   const ref = useRef(null);
   const [atual, setAtual] = useState(valor);
+  const atualRef = useRef(valor);
+  const visivelRef = useRef(false);
+  const rafRef = useRef(null);
+
+  const animarPara = (destino, duracao) => {
+    cancelAnimationFrame(rafRef.current);
+    const origem = atualRef.current;
+    const inicio = performance.now();
+    const passo = (agora) => {
+      const progresso = Math.min(1, (agora - inicio) / duracao);
+      const ease = 1 - Math.pow(1 - progresso, 3);
+      const numero = Math.round(origem + (destino - origem) * ease);
+      atualRef.current = numero;
+      setAtual(numero);
+      if (progresso < 1) rafRef.current = requestAnimationFrame(passo);
+    };
+    rafRef.current = requestAnimationFrame(passo);
+  };
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      visivelRef.current = true;
+      atualRef.current = valor;
       setAtual(valor);
       return undefined;
     }
-    let raf;
-    let iniciado = false;
     const observer = new IntersectionObserver(
       (entradas) => {
         entradas.forEach((entrada) => {
-          if (entrada.isIntersecting && !iniciado) {
-            iniciado = true;
-            const inicio = performance.now();
-            const passo = (agora) => {
-              const progresso = Math.min(1, (agora - inicio) / 1400);
-              const ease = 1 - Math.pow(1 - progresso, 3);
-              setAtual(Math.round(valor * ease));
-              if (progresso < 1) raf = requestAnimationFrame(passo);
-            };
-            raf = requestAnimationFrame(passo);
+          if (entrada.isIntersecting && !visivelRef.current) {
+            visivelRef.current = true;
+            atualRef.current = 0;
+            setAtual(0);
+            animarPara(valor, 1400);
             observer.disconnect();
           }
         });
@@ -37,11 +52,27 @@ function NumeroAnimado({ valor }) {
       { threshold: 0.3 },
     );
     observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-    };
+    return () => observer.disconnect();
+    // Só na montagem: a contagem inicial é de 0 até o valor.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!visivelRef.current) {
+      atualRef.current = valor;
+      setAtual(valor);
+      return;
+    }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      atualRef.current = valor;
+      setAtual(valor);
+      return;
+    }
+    if (atualRef.current !== valor) animarPara(valor, 900);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [valor]);
+
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
   return <span ref={ref}>{atual.toLocaleString('pt-BR')}</span>;
 }
