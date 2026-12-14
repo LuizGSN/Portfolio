@@ -36,7 +36,13 @@ const EstiloGlobal = createGlobalStyle`
     background-image:
       linear-gradient(${({ theme }) => theme.grade} 1px, transparent 1px),
       linear-gradient(90deg, ${({ theme }) => theme.grade} 1px, transparent 1px);
-    background-size: 64px 64px, 64px 64px;
+    background-size: 64px 64px, 64px 64px, 180px 180px, 260px 260px;
+    background-image:
+      linear-gradient(${({ theme }) => theme.grade} 1px, transparent 1px),
+      linear-gradient(90deg, ${({ theme }) => theme.grade} 1px, transparent 1px),
+      radial-gradient(circle, ${({ theme }) => theme.destaque} 1px, transparent 1.6px),
+      radial-gradient(circle, ${({ theme }) => theme.destaque2} 1px, transparent 1.6px);
+    opacity: 0.35;
   }
 
   /* Brilhos verde/roxo ao fundo (estilo Codewonders).
@@ -70,6 +76,19 @@ const EstiloGlobal = createGlobalStyle`
     }
   }
 
+  /* Barra de progresso de leitura */
+  .barra-progresso {
+    position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
+    background: linear-gradient(90deg, ${({ theme }) => theme.destaque}, ${({ theme }) => theme.destaque2});
+    box-shadow: 0 0 12px ${({ theme }) => theme.destaque};
+    transition: width 0.1s linear;
+  }
+  /* Entrada suave das seções ao rolar (navegadores com scroll-timeline) */
+  @supports (animation-timeline: view()) {
+    section[id] { animation: surgir-secao 0.7s ease both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
+    @keyframes surgir-secao { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  }
+  body { counter-reset: secao; }
   #root {
     position: relative;
     z-index: 1;

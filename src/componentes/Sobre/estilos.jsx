@@ -49,7 +49,7 @@ export const TextoSobre = styled.div`
 export const Highlights = styled.div`
   background: ${({ theme }) => theme.superficie};
   padding: 15px;
-  border-radius: 8px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   margin: 20px 0;
   border: 1px solid ${({ theme }) => theme.borda};
   border-left: 3px solid ${({ theme }) => theme.destaque};
@@ -85,7 +85,7 @@ export const ImagemSobre = styled.div`
   img {
     width: 100%;
     max-width: 280px;
-    border-radius: 10px;
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
     border: 1px solid ${({ theme }) => theme.borda};
     transition: transform 0.3s ease;
 

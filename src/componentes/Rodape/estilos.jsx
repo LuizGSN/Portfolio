@@ -30,7 +30,7 @@ export const LinkSocial = styled.a`
   justify-content: center;
   gap: 0.5rem;
   padding: 0.6rem 1.1rem;
-  border-radius: 999px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   border: 1px solid ${({ theme }) => theme.borda};
   background: ${({ theme }) => theme.superficie};
   font-size: 0.9rem;

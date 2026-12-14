@@ -21,7 +21,7 @@ export const Abas = styled.div`
 
 export const BotaoAba = styled.button`
   padding: 0.7rem 1.4rem;
-  border-radius: 999px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   border: 1px solid ${({ theme }) => theme.borda};
   background: transparent;
   color: ${({ theme }) => theme.textoSuave};
@@ -71,7 +71,7 @@ export const IconeHardSkill = styled.div`
   font-weight: 500;
   color: ${({ theme }) => theme.texto};
   padding: 1rem;
-  border-radius: 12px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   background: ${({ theme }) => theme.fundo};
   border: 1px solid ${({ theme }) => theme.borda};
   transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease;
@@ -120,7 +120,7 @@ export const ItemSkill = styled.div`
   font-weight: 500;
   color: ${({ theme }) => theme.texto};
   padding: 1rem;
-  border-radius: 12px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   background: ${({ theme }) => theme.fundo};
   border: 1px solid ${({ theme }) => theme.borda};
   transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease;

@@ -30,7 +30,7 @@ export const GradeFormacao = styled.div`
 export const CartaoFormacao = styled.article`
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme }) => theme.borda};
-  border-radius: 12px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   padding: 2rem;
   display: flex;
   flex-direction: column;
@@ -71,7 +71,7 @@ export const SeloFormacao = styled.span`
   display: inline-flex;
   align-items: center;
   padding: 0.35rem 0.8rem;
-  border-radius: 999px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   border: 1px solid ${({ theme }) => theme.borda};
   color: ${({ theme }) => theme.textoSuave};
   font-size: 0.85rem;

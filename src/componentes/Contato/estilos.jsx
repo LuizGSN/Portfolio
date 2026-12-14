@@ -29,7 +29,7 @@ export const BotaoWhatsapp = styled.a`
   padding: 1rem 2.5rem;
   background: ${({ theme }) => theme.whatsapp};
   color: white;
-  border-radius: 50px;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
   text-decoration: none;
   font-weight: 600;
   margin: 2rem auto;

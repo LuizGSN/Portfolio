@@ -13,13 +13,24 @@ const TituloSecao = styled.h2`
   text-align: center;
   color: ${({ theme }) => theme.texto};
   margin-bottom: 2.5rem;
+  counter-increment: secao;
+  &::before {
+    content: counter(secao, decimal-leading-zero) ' //';
+    display: block;
+    font-size: 0.95rem;
+    letter-spacing: 0.35em;
+    color: ${({ theme }) => theme.destaque};
+    margin-bottom: 0.6rem;
+    text-shadow: 0 0 14px ${({ theme }) => theme.destaque};
+  }
 
   &::after {
     content: '';
     display: block;
     width: 56px;
     height: 3px;
-    background: ${({ theme }) => theme.destaque};
+    background: linear-gradient(90deg, ${({ theme }) => theme.destaque}, ${({ theme }) => theme.destaque2});
+    box-shadow: 0 0 14px ${({ theme }) => theme.destaque};
     margin: 1rem auto 0;
     border-radius: 2px;
   }

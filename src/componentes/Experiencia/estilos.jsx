@@ -13,12 +13,25 @@ export const LinhaTempo = styled.div`
   gap: 1.5rem;
   width: 100%;
   max-width: 1000px;
+  position: relative;
+  padding-left: 1.4rem;
+  &::before {
+    content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(180deg, ${({ theme }) => theme.destaque}, ${({ theme }) => theme.destaque2});
+    box-shadow: 0 0 14px ${({ theme }) => theme.destaque};
+  }
 `;
 
 export const ItemExperiencia = styled.article`
+  position: relative;
+  &::before {
+    content: ''; position: absolute; left: calc(-1.4rem + 1px); top: 2.1rem; width: 10px; height: 10px;
+    background: ${({ theme }) => theme.destaque}; transform: rotate(45deg);
+    box-shadow: 0 0 14px ${({ theme }) => theme.destaque};
+  }
   background: ${({ theme }) => theme.superficie};
   padding: 2rem;
-  border-radius: 12px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   border: 1px solid ${({ theme }) => theme.borda};
   border-left: 3px solid ${({ theme }) => theme.destaque};
 `;

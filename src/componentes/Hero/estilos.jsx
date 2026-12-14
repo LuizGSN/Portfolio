@@ -25,15 +25,15 @@ const glitch = keyframes`
     clip-path: inset(0 0 0 0);
   }
   6% {
-    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(2px);
   }
   10% {
-    text-shadow: -4px 0 rgba(255, 0, 128, 0.9), 4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: -4px 0 rgba(139, 92, 246, 0.9), 4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(-2px);
   }
   14% {
-    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(2px);
   }
   18%, 41% {
@@ -42,17 +42,17 @@ const glitch = keyframes`
     clip-path: inset(0 0 0 0);
   }
   42% {
-    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(2px);
     clip-path: inset(12% 0 58% 0);
   }
   46% {
-    text-shadow: -4px 0 rgba(255, 0, 128, 0.9), 4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: -4px 0 rgba(139, 92, 246, 0.9), 4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(-2px);
     clip-path: inset(62% 0 8% 0);
   }
   50% {
-    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(2px);
     clip-path: inset(30% 0 40% 0);
   }
@@ -62,15 +62,15 @@ const glitch = keyframes`
     clip-path: inset(0 0 0 0);
   }
   74% {
-    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(2px);
   }
   78% {
-    text-shadow: -4px 0 rgba(255, 0, 128, 0.9), 4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: -4px 0 rgba(139, 92, 246, 0.9), 4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(-2px);
   }
   82% {
-    text-shadow: 4px 0 rgba(255, 0, 128, 0.9), -4px 0 rgba(0, 255, 255, 0.9);
+    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
     transform: translateX(2px);
   }
   86%, 100% {
@@ -114,7 +114,8 @@ export const KickerHero = styled.p`
 
 export const TituloHero = styled.h1`
   font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  font-size: clamp(2.35rem, 10.5vw, 4.8rem);
+  overflow-wrap: break-word;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.05;
@@ -160,7 +161,7 @@ export const BotaoHero = styled.button`
   background: ${({ theme }) => theme.destaque};
   color: ${({ theme }) => theme.fundo};
   border: 1px solid ${({ theme }) => theme.destaque};
-  border-radius: 50px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   font-family: ${({ theme }) => theme.fonteCorpo};
   font-weight: 600;
   font-size: 1rem;
@@ -198,7 +199,7 @@ export const LinkVerMais = styled.a`
   min-height: 44px;
   padding: 0.9rem 1.5rem;
   border: 1px solid ${({ theme }) => theme.borda};
-  border-radius: 50px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   background: transparent;
   color: ${({ theme }) => theme.texto};
   font-size: 0.95rem;
@@ -254,4 +255,63 @@ export const MarcaDagua = styled.span`
     opacity: 0.05;
     bottom: -5rem;
   }
+`;
+
+const encherBarra = keyframes`from { width: 0; }`;
+const rolarFaixa = keyframes`from { transform: translateX(0); } to { transform: translateX(-50%); }`;
+const pulsarAviso = keyframes`0%,100% { opacity: 1; } 50% { opacity: 0.45; }`;
+
+export const JanelaHero = styled.div`
+  position: relative;
+  padding: clamp(1.4rem, 5vw, 3rem);
+  background: linear-gradient(160deg, ${({ theme }) => theme.superficie}f2, ${({ theme }) => theme.fundo}cc);
+  border: 1px solid ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)};
+  box-shadow: 0 0 0 1px ${({ theme }) => theme.borda}, 0 0 42px ${({ $dev, theme }) => ($dev ? theme.brilhoRoxo : theme.brilhoVerde)}, inset 0 0 60px ${({ theme }) => theme.brilhoVerde};
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  &::before, &::after {
+    content: ''; position: absolute; width: 26px; height: 26px; pointer-events: none;
+    border-color: ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)}; border-style: solid;
+  }
+  &::before { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+  &::after { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+`;
+export const AvisoHero = styled.span`
+  display: inline-block; font-family: ${({ theme }) => theme.fonteDisplay}; font-weight: 700;
+  letter-spacing: 0.2em; margin-bottom: 0.9rem;
+  color: ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)};
+  text-shadow: 0 0 16px currentColor; animation: ${pulsarAviso} 2.4s ease-in-out infinite;
+`;
+export const TrocaArea = styled.div`display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:2.2rem;`;
+export const BotaoArea = styled.button`
+  min-height: 44px; padding: 0.65rem 1.1rem; cursor: pointer;
+  font-family: ${({ theme }) => theme.fonteDisplay}; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem;
+  color: ${({ $ativo, theme }) => ($ativo ? theme.fundo : theme.texto)};
+  background: ${({ $ativo, $dev, theme }) => ($ativo ? ($dev ? theme.destaque2 : theme.destaque) : 'transparent')};
+  border: 1px solid ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)};
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.25s ease;
+`;
+export const Atributos = styled.div`
+  display: grid; grid-template-columns: 1fr; gap: 0.9rem 2rem; margin-top: 1.6rem; max-width: 640px;
+  @media (min-width: 640px) { grid-template-columns: 1fr 1fr; }
+`;
+export const Atributo = styled.div`
+  display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 0.8rem; align-items: baseline;
+  font-family: ${({ theme }) => theme.fonteDisplay}; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.82rem;
+  color: ${({ theme }) => theme.texto};
+  span:last-of-type { color: ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)}; font-size: 1rem; }
+  i { grid-column: 1 / -1; height: 6px; background: ${({ theme }) => theme.borda}; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); overflow: hidden; }
+  b { display: block; height: 100%; width: ${({ $valor }) => $valor}%;
+      background: linear-gradient(90deg, ${({ theme }) => theme.destaque}, ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)});
+      box-shadow: 0 0 12px ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)};
+      animation: ${encherBarra} 1.2s ease-out both; transition: background 0.35s ease; }
+`;
+export const FaixaFerramentas = styled.div`
+  margin-top: 2rem; overflow: hidden; white-space: nowrap;
+  border-top: 1px solid ${({ theme }) => theme.borda}; border-bottom: 1px solid ${({ theme }) => theme.borda};
+  padding: 0.7rem 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  div { display: inline-flex; gap: 2.5rem; padding-right: 2.5rem; animation: ${rolarFaixa} 26s linear infinite; }
+  span { font-family: ${({ theme }) => theme.fonteDisplay}; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.85rem; color: ${({ theme }) => theme.textoSuave}; }
+  span::after { content: '◆'; margin-left: 2.5rem; color: ${({ theme }) => theme.destaque}; font-size: 0.6rem; vertical-align: middle; }
 `;

@@ -31,7 +31,7 @@ export const GradeProjetos = styled.div`
 
 export const CartaoProjeto = styled.article`
   height: 100%;
-  border-radius: ${({ theme }) => theme.raioGrande};
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   overflow: hidden;
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme }) => theme.borda};
@@ -63,23 +63,13 @@ export const ImagemContainer = styled.div`
 `;
 
 export const NumeroProjeto = styled.span`
-  position: absolute;
-  top: 0.85rem;
-  left: 0.85rem;
-  z-index: 2;
-  min-width: 38px;
-  height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: ${({ theme }) => theme.raioMedio};
-  background: ${({ theme }) => theme.fundo + 'cc'};
-  backdrop-filter: blur(10px);
-  border: 1px solid ${({ theme }) => theme.borda};
-  color: ${({ theme }) => theme.texto};
+  position: absolute; top: 0.4rem; right: 0.9rem; z-index: 2;
   font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 3.4rem; font-weight: 700; line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px ${({ theme }) => theme.destaque};
+  text-shadow: 0 0 22px ${({ theme }) => theme.brilhoVerde};
+  pointer-events: none;
 `;
 
 export const ImagemProjeto = styled.img`
@@ -127,7 +117,7 @@ export const TipoProjeto = styled.span`
   min-height: 28px;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background: ${({ theme }) => theme.brilhoVerde};
+  background: ${({ theme }) => theme.brilhoRoxo};
   border: 1px solid ${({ theme }) => theme.destaque};
   color: ${({ theme }) => theme.destaque};
   font-size: 0.72rem;

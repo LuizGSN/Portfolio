@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { ThemeProvider } from 'styled-components';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { temaClaro, temaEscuro } from './assets/estilos/Tema';
@@ -23,6 +23,16 @@ function lerTemaInicial() {
 
 function App() {
   const [temaDark, setTemaDark] = useState(lerTemaInicial);
+  const [progresso, setProgresso] = useState(0);
+  useEffect(() => {
+    const aoRolar = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      setProgresso(total > 0 ? Math.min(100, (window.scrollY / total) * 100) : 0);
+    };
+    aoRolar();
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => window.removeEventListener('scroll', aoRolar);
+  }, []);
 
   const alternarTema = useCallback(() => {
     setTemaDark((atual) => {
@@ -35,6 +45,7 @@ function App() {
   return (
     <ThemeProvider theme={temaDark ? temaEscuro : temaClaro}>
       <EstiloGlobal />
+      <div className="barra-progresso" style={{ width: `${progresso}%` }} aria-hidden="true" />
       <Router>
         <Cabecalho alternarTema={alternarTema} temaDark={temaDark} />
         <Routes>

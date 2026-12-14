@@ -1,4 +1,5 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+const crescerBarra = keyframes`from { transform: scaleY(0); } to { transform: scaleY(1); }`;
 
 export const SecaoResultados = styled.section`
   padding: 6rem 5%;
@@ -30,7 +31,7 @@ export const GradeEstatisticas = styled.div`
 export const CartaoEstatistica = styled.article`
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme }) => theme.borda};
-  border-radius: 12px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   padding: 1.5rem 1rem;
   display: flex;
   flex-direction: column;
@@ -76,7 +77,7 @@ export const CartaoGrafico = styled.article`
   margin-top: 2rem;
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme }) => theme.borda};
-  border-radius: 14px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   padding: 1.5rem;
 `;
 
@@ -124,9 +125,11 @@ export const Barra = styled.div`
   width: 100%;
   max-width: 56px;
   height: ${({ $altura }) => $altura}px;
-  border-radius: 6px 6px 0 0;
-  background: ${({ $pico, theme }) =>
-    $pico ? theme.destaque : theme.textoSuave};
+  clip-path: polygon(0 8px, 8px 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, ${({ $pico, theme }) => ($pico ? theme.destaque2 : theme.destaque)}, ${({ theme }) => theme.destaque});
+  box-shadow: 0 0 16px ${({ theme }) => theme.brilhoVerde};
+  transform-origin: bottom;
+  animation: ${crescerBarra} 0.9s ease-out both;
 `;
 
 export const RotuloBarra = styled.span`
