@@ -9,12 +9,14 @@ import {
   FonteExperiencia,
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
+import PontoAtividade from "../PontoAtividade";
 
 const experiencias = [
   {
     cargo: "Suporte Técnico",
     empresa: "Emilio Ribas",
     periodo: "jul/2026 – presente",
+    atual: true,
     bullets: [
       "Atendimento remoto a usuários em ambiente de saúde",
       "Gestão de chamados e ativos de TI com GLPI",
@@ -69,7 +71,10 @@ function Experiencia() {
           <ItemExperiencia key={`${experiencia.cargo} - ${experiencia.empresa}`}>
             <CargoExperiencia>{experiencia.cargo}</CargoExperiencia>
             <EmpresaExperiencia>{experiencia.empresa}</EmpresaExperiencia>
-            <PeriodoExperiencia>{experiencia.periodo}</PeriodoExperiencia>
+            <PeriodoExperiencia>
+              {experiencia.atual && <PontoAtividade />}
+              {experiencia.periodo}
+            </PeriodoExperiencia>
             <ListaExperiencia>
               {experiencia.bullets.map((item) =>
                 typeof item === "string" ? (

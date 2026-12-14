@@ -85,10 +85,14 @@ const EstiloGlobal = createGlobalStyle`
   }
 
 
-  /* Caixas de quest no fundo (pedido do Luiz, substituindo a marca
-     d'água LG.): janelas do Sistema de cantos cortados, contorno
-     azul/roxo translúcido e blur, abrindo e fechando devagar atrás
-     do conteúdo. Decorativas, sem texto, pointer-events none. */
+  /* Janelas do Sistema no fundo (pedido do Luiz: "mais parecidas
+     com a do anime, como uma janela mesmo", não anotações): painel
+     translúcido azul-escuro com brilho interno, borda luminosa,
+     cantos cortados, barra de título com [!] e losango, linhas de
+     itens de quest/status, barrinha de progresso e botãozinho no
+     rodapé — sem palavras e sem copiar arte do anime. Atrás do
+     conteúdo, blur leve e baixa opacidade, abrindo e fechando
+     devagar. Decorativas, pointer-events none. */
   .fundo-quest {
     position: fixed;
     inset: 0;
@@ -98,43 +102,111 @@ const EstiloGlobal = createGlobalStyle`
   }
   .caixa-quest {
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 0 16px 14px;
+    color: ${({ theme }) => theme.destaque};
     border: 1px solid ${({ theme }) => theme.destaque};
-    background: linear-gradient(160deg, ${({ theme }) => theme.brilhoVerde}, transparent 70%);
+    background:
+      linear-gradient(165deg, rgba(61, 169, 252, 0.22), rgba(5, 18, 43, 0.55) 55%, rgba(5, 9, 20, 0.35)),
+      ${({ theme }) => theme.brilhoVerde};
+    box-shadow:
+      inset 0 0 26px rgba(61, 169, 252, 0.35),
+      inset 0 1px 0 rgba(190, 227, 255, 0.45);
     clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
-    opacity: 0.16;
-    filter: blur(3px);
+    opacity: 0.2;
+    filter: blur(2px);
     transform-origin: top center;
     animation: abrir-fechar-quest 12s ease-in-out infinite alternate;
     will-change: transform, opacity;
   }
   .caixa-quest--roxa {
+    color: ${({ theme }) => theme.destaque2};
     border-color: ${({ theme }) => theme.destaque2};
-    background: linear-gradient(160deg, ${({ theme }) => theme.brilhoRoxo}, transparent 70%);
+    background:
+      linear-gradient(165deg, rgba(139, 92, 246, 0.24), rgba(24, 10, 51, 0.55) 55%, rgba(5, 9, 20, 0.35)),
+      ${({ theme }) => theme.brilhoRoxo};
+    box-shadow:
+      inset 0 0 26px rgba(139, 92, 246, 0.38),
+      inset 0 1px 0 rgba(221, 205, 255, 0.45);
   }
-  /* Linhas decorativas dentro da caixa, como linhas de texto da quest */
-  .caixa-quest::before,
-  .caixa-quest::after {
-    content: '';
-    position: absolute;
-    left: 14%;
+  /* Barra de título da janela: faixa mais clara, [!] e losango */
+  .janela-topo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -16px 4px;
+    padding: 7px 14px;
+    background: linear-gradient(90deg, currentColor, transparent 130%);
+    border-bottom: 1px solid currentColor;
+  }
+  .janela-alerta {
+    font-family: ${({ theme }) => theme.fonteDisplay};
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: #eaf6ff;
+    text-shadow: 0 0 8px currentColor;
+  }
+  .janela-titulo {
+    height: 7px;
+    width: 42%;
+    background: rgba(234, 246, 255, 0.85);
+    box-shadow: 0 0 8px currentColor;
+  }
+  .janela-losango {
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    background: currentColor;
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px currentColor;
+  }
+  /* Linhas de itens da quest/status (sem palavras) */
+  .janela-linha {
     height: 6px;
     background: currentColor;
-    color: ${({ theme }) => theme.destaque};
-    opacity: 0.5;
+    opacity: 0.55;
+    box-shadow: 0 0 6px currentColor;
   }
-  .caixa-quest--roxa::before,
-  .caixa-quest--roxa::after { color: ${({ theme }) => theme.destaque2}; }
-  .caixa-quest::before { top: 22%; width: 58%; }
-  .caixa-quest::after { top: 42%; width: 38%; }
+  .janela-linha--longa { width: 78%; }
+  .janela-linha--media { width: 58%; opacity: 0.42; }
+  .janela-linha--curta { width: 38%; opacity: 0.32; }
+  /* Barrinha de progresso da janela */
+  .janela-barra {
+    margin-top: auto;
+    height: 8px;
+    border: 1px solid currentColor;
+    padding: 1px;
+  }
+  .janela-barra > span {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(115deg, currentColor 0 6px, transparent 6px 9px), currentColor;
+    opacity: 0.75;
+    box-shadow: 0 0 8px currentColor;
+  }
+  /* Botãozinho decorativo no rodapé da janela */
+  .janela-botao {
+    align-self: center;
+    width: 44%;
+    height: 15px;
+    border: 1px solid currentColor;
+    background: linear-gradient(180deg, currentColor, transparent 160%);
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+    opacity: 0.8;
+  }
   @keyframes abrir-fechar-quest {
-    0% { transform: scaleY(0.08) translateY(-6px); opacity: 0.05; }
-    18% { transform: scaleY(1) translateY(0); opacity: 0.18; }
-    72% { transform: scaleY(1) translateY(0); opacity: 0.14; }
-    100% { transform: scaleY(0.08) translateY(-6px); opacity: 0.04; }
+    0% { transform: scaleY(0.06) translateY(-6px); opacity: 0.05; }
+    18% { transform: scaleY(1) translateY(0); opacity: 0.22; }
+    72% { transform: scaleY(1) translateY(0); opacity: 0.17; }
+    100% { transform: scaleY(0.06) translateY(-6px); opacity: 0.04; }
   }
-  /* Celular: menos caixas e blur menor, para ficar leve e não poluir */
+  /* Celular: menos janelas e blur menor, para ficar leve e não poluir */
   @media (max-width: 768px) {
-    .caixa-quest { filter: blur(2px); opacity: 0.12; }
+    .caixa-quest { filter: blur(1.5px); opacity: 0.14; }
     .caixa-quest:nth-child(n + 5) { display: none; }
   }
 

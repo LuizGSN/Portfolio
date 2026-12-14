@@ -61,6 +61,9 @@ export const EmpresaExperiencia = styled.p`
 `;
 
 export const PeriodoExperiencia = styled.p`
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   font-size: 0.95rem;
   color: ${({ theme }) => theme.textoSuave};
   margin-bottom: 1rem;

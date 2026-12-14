@@ -21,18 +21,20 @@ function lerTemaInicial() {
   return true;
 }
 
-// Caixas de quest decorativas do fundo (janelas do Sistema de cantos
-// cortados, desfocadas, abrindo e fechando devagar atrás do conteúdo).
-// Sem texto: só contorno e linhas decorativas (ver EstiloGlobal).
+// Janelas do Sistema decorativas do fundo (linguagem visual das
+// janelas de quest/status: painel translúcido, barra de título com
+// [!], linhas de itens e barrinha de progresso — sem palavras e sem
+// copiar arte do anime). Desfocadas e em baixa opacidade, abrindo e
+// fechando devagar atrás do conteúdo (ver EstiloGlobal).
 const caixasQuest = [
-  { top: '8%', left: '4%', largura: 230, altura: 150, duracao: '11s', atraso: '0s', roxo: false },
-  { top: '18%', right: '5%', largura: 190, altura: 260, duracao: '14s', atraso: '-4s', roxo: true },
-  { top: '42%', left: '2%', largura: 170, altura: 120, duracao: '12s', atraso: '-7s', roxo: true },
-  { top: '55%', right: '3%', largura: 250, altura: 160, duracao: '15s', atraso: '-2s', roxo: false },
-  { top: '74%', left: '6%', largura: 200, altura: 280, duracao: '13s', atraso: '-9s', roxo: false },
-  { top: '86%', right: '7%', largura: 180, altura: 130, duracao: '10s', atraso: '-5s', roxo: true },
-  { top: '32%', left: '44%', largura: 150, altura: 100, duracao: '16s', atraso: '-11s', roxo: false },
-  { top: '66%', left: '40%', largura: 210, altura: 140, duracao: '12.5s', atraso: '-3s', roxo: true },
+  { top: '8%', left: '4%', largura: 250, altura: 170, duracao: '11s', atraso: '0s', roxo: false, barra: 72 },
+  { top: '18%', right: '5%', largura: 205, altura: 275, duracao: '14s', atraso: '-4s', roxo: true, barra: 45 },
+  { top: '42%', left: '2%', largura: 185, altura: 140, duracao: '12s', atraso: '-7s', roxo: true, barra: 88 },
+  { top: '55%', right: '3%', largura: 265, altura: 180, duracao: '15s', atraso: '-2s', roxo: false, barra: 60 },
+  { top: '74%', left: '6%', largura: 215, altura: 295, duracao: '13s', atraso: '-9s', roxo: false, barra: 34 },
+  { top: '86%', right: '7%', largura: 195, altura: 150, duracao: '10s', atraso: '-5s', roxo: true, barra: 79 },
+  { top: '32%', left: '44%', largura: 165, altura: 120, duracao: '16s', atraso: '-11s', roxo: false, barra: 52 },
+  { top: '66%', left: '40%', largura: 225, altura: 160, duracao: '12.5s', atraso: '-3s', roxo: true, barra: 67 },
 ];
 
 function App() {
@@ -152,7 +154,20 @@ function App() {
               animationDuration: caixa.duracao,
               animationDelay: caixa.atraso,
             }}
-          />
+          >
+            <span className="janela-topo">
+              <span className="janela-alerta">!</span>
+              <span className="janela-titulo" />
+              <span className="janela-losango" />
+            </span>
+            <span className="janela-linha janela-linha--longa" />
+            <span className="janela-linha janela-linha--media" />
+            <span className="janela-linha janela-linha--curta" />
+            <span className="janela-barra">
+              <span style={{ width: `${caixa.barra}%` }} />
+            </span>
+            <span className="janela-botao" />
+          </span>
         ))}
       </div>
       <div className="luz-cursor" ref={luzRef} aria-hidden="true" />

@@ -70,6 +70,7 @@ export const DescricaoFormacao = styled.p`
 export const SeloFormacao = styled.span`
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   padding: 0.35rem 0.8rem;
   /* Carimbo inclinado da prévia (texto atual mantido) */
   transform: rotate(-2deg);

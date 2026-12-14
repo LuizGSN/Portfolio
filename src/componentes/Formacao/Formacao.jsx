@@ -11,6 +11,7 @@ import {
   SeloFormacao,
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
+import PontoAtividade from "../PontoAtividade";
 
 const formacoes = [
   {
@@ -20,6 +21,7 @@ const formacoes = [
     descricao:
       "Graduação tecnológica em andamento — 3º semestre, entrando no 4º no início de 2027.",
     selo: "Em andamento",
+    ativo: true,
   },
   {
     icone: <FaBriefcase />,
@@ -59,7 +61,10 @@ function Formacao() {
             <TituloFormacao>{item.titulo}</TituloFormacao>
             <InstituicaoFormacao>{item.instituicao}</InstituicaoFormacao>
             <DescricaoFormacao>{item.descricao}</DescricaoFormacao>
-            <SeloFormacao>{item.selo}</SeloFormacao>
+            <SeloFormacao>
+              {item.ativo && <PontoAtividade />}
+              {item.selo}
+            </SeloFormacao>
           </CartaoFormacao>
         ))}
       </GradeFormacao>
