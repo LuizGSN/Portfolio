@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   SecaoHabilidades,
   Trilha,
@@ -139,6 +139,21 @@ function Habilidades() {
       TOTAL_JANELAS) -
     1;
 
+  // Card que troca de ponta no giro em ciclo (salto maior que 1):
+  // ele cruza por trás sumindo e reaparecendo, em vez de varrer a
+  // seção animando de uma ponta à outra.
+  const posicoesAnterioresRef = useRef(null);
+  const posicoes = Array.from({ length: TOTAL_JANELAS }, (_, i) => posicaoDe(i));
+  const cruzandoDe = (indice) => {
+    const anteriores = posicoesAnterioresRef.current;
+    if (!anteriores) return 0;
+    const salto = posicoes[indice] - anteriores[indice];
+    return Math.abs(salto) > 1 ? Math.sign(salto) : 0;
+  };
+  useEffect(() => {
+    posicoesAnterioresRef.current = posicoes;
+  });
+
   const aoPressionar = (evento) => {
     arrastoRef.current = evento.clientX;
   };
@@ -180,7 +195,7 @@ function Habilidades() {
           }
         }}
       >
-        <Janela $tom="azul" $grupo="suporte" $posicao={posicaoDe(0)} onClick={() => irPara(0)}>
+        <Janela $tom="azul" $grupo="suporte" $posicao={posicoes[0]} $cruzando={cruzandoDe(0)} onClick={() => irPara(0)}>
           <BarraJanela $tom="azul">
             <span aria-hidden="true">[!]</span>
             <strong>Suporte &amp; Infraestrutura</strong>
@@ -197,7 +212,7 @@ function Habilidades() {
           </CorpoJanela>
         </Janela>
 
-        <Janela $tom="roxo" $grupo="dev" $posicao={posicaoDe(1)} onClick={() => irPara(1)}>
+        <Janela $tom="roxo" $grupo="dev" $posicao={posicoes[1]} $cruzando={cruzandoDe(1)} onClick={() => irPara(1)}>
           <BarraJanela $tom="roxo">
             <span aria-hidden="true">[!]</span>
             <strong>Desenvolvimento</strong>
@@ -219,7 +234,7 @@ function Habilidades() {
           </CorpoJanela>
         </Janela>
 
-        <Janela $tom="azul" $posicao={posicaoDe(2)} onClick={() => irPara(2)}>
+        <Janela $tom="azul" $posicao={posicoes[2]} $cruzando={cruzandoDe(2)} onClick={() => irPara(2)}>
           <BarraJanela $tom="azul">
             <span aria-hidden="true">[!]</span>
             <strong>Como eu trabalho</strong>

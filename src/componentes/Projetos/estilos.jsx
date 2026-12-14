@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 
 // Carrossel coverflow de Projetos (aprovado em 14/12/2026, mesmo
 // padrão das Habilidades): três janelas do Sistema padronizadas —
@@ -16,6 +16,38 @@ const corDoTom = (theme, $tom) =>
 
 const brilhoDoTom = (theme, $tom) =>
   $tom === "roxo" ? theme.brilhoRoxo : theme.brilhoVerde;
+
+const cruzarParaDireita = keyframes`
+  from {
+    transform: translate(-50%, -50%)
+      translateX(calc(var(--deslocamento) * -1)) scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+  45% {
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) translateX(var(--deslocamento))
+      scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+`;
+
+const cruzarParaEsquerda = keyframes`
+  from {
+    transform: translate(-50%, -50%) translateX(var(--deslocamento))
+      scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+  45% {
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%)
+      translateX(calc(var(--deslocamento) * -1)) scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+`;
 
 export const SecaoProjetos = styled.section`
   padding: 6rem 5%;
@@ -38,7 +70,7 @@ export const Trilha = styled.div`
   position: relative;
   width: 100%;
   max-width: 1100px;
-  height: 550px;
+  height: 510px;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -49,51 +81,58 @@ export const Trilha = styled.div`
   }
 
   @media (min-width: 860px) {
-    height: 570px;
+    height: 525px;
   }
 `;
 
 export const Janela = styled.article`
+  --deslocamento: 62%;
+  --escala-ponta: 0.8;
   position: absolute;
-  top: 0;
+  top: 50%;
   left: 50%;
   width: min(80vw, 330px);
-  min-height: 515px;
+  height: 485px;
   display: flex;
   flex-direction: column;
   clip-path: ${corte(16)};
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   box-shadow: ${({ theme }) => theme.sombra};
-  transform: translateX(-50%)
-    ${({ $posicao }) =>
-      $posicao === 0
-        ? "translateX(0) scale(1)"
-        : `translateX(${$posicao * 62}%) scale(0.8)`};
+  /* Centralizada pelo meio (translate -50%,-50%): ao escalar para a
+     ponta o card não "quica" na vertical durante o giro. */
+  transform: translate(-50%, -50%)
+    translateX(calc(var(--deslocamento) * ${({ $posicao }) => $posicao}))
+    scale(${({ $posicao }) => ($posicao === 0 ? 1 : 'var(--escala-ponta)')});
   opacity: ${({ $posicao }) => ($posicao === 0 ? 1 : 0.45)};
-  filter: ${({ $posicao }) =>
-    $posicao === 0 ? "none" : "brightness(0.65) saturate(0.8)"};
   z-index: ${({ $posicao }) => ($posicao === 0 ? 3 : 1)};
-  cursor: ${({ $posicao }) => ($posicao === 0 ? "default" : "pointer")};
+  cursor: ${({ $posicao }) => ($posicao === 0 ? 'default' : 'pointer')};
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease, filter 0.55s ease, box-shadow 0.25s ease;
+    opacity 0.55s ease;
 
-  &:hover {
-    box-shadow: ${({ theme }) => theme.sombraElevada};
-  }
+  /* No giro em ciclo, o card que troca de ponta (esquerda <-> direita)
+     não atravessa a tela por trás do central: ele some e reaparece do
+     outro lado, sem varrer a seção. */
+  ${({ $cruzando }) =>
+    $cruzando &&
+    `
+    animation: ${$cruzando > 0 ? cruzarParaDireita : cruzarParaEsquerda}
+      0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  `}
 
   @media (min-width: 860px) {
+    --deslocamento: 82%;
+    --escala-ponta: 0.82;
     width: 380px;
-    min-height: 535px;
-    transform: translateX(-50%)
-      ${({ $posicao }) =>
-        $posicao === 0
-          ? "translateX(0) scale(1)"
-          : `translateX(${$posicao * 82}%) scale(0.82)`};
+    height: 500px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+    animation: none;
   }
 `;
 
@@ -101,8 +140,10 @@ export const BarraJanela = styled.div`
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 3.25rem;
-  padding: 0.8rem 1.1rem;
+  height: 3.25rem;
+  flex: none;
+  padding: 0 1.1rem;
+  white-space: nowrap;
   background: linear-gradient(
     90deg,
     ${({ theme, $tom }) => brilhoDoTom(theme, $tom)},
@@ -133,10 +174,14 @@ export const ImagemProjeto = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
   transition: transform 0.5s ease;
 
-  ${Janela}:hover & {
-    transform: scale(1.03);
+  @media (hover: hover) {
+    ${Janela}:hover & {
+      transform: scale(1.03);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -213,12 +258,14 @@ export const BotaoLink = styled.a`
   font-size: 0.85rem;
   text-decoration: none;
   pointer-events: ${({ $central }) => ($central ? "auto" : "none")};
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 
-  &:hover {
-    border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
-    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    &:hover {
+      border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+      color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+      transform: translateY(-2px);
+    }
   }
 
   svg {

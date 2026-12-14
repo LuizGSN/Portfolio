@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import {
@@ -123,6 +123,21 @@ export default function Projetos() {
       TOTAL_JANELAS) -
     1;
 
+  // Card que troca de ponta no giro em ciclo (salto maior que 1):
+  // ele cruza por trás sumindo e reaparecendo, em vez de varrer a
+  // seção animando de uma ponta à outra.
+  const posicoesAnterioresRef = useRef(null);
+  const posicoes = Array.from({ length: TOTAL_JANELAS }, (_, i) => posicaoDe(i));
+  const cruzandoDe = (indice) => {
+    const anteriores = posicoesAnterioresRef.current;
+    if (!anteriores) return 0;
+    const salto = posicoes[indice] - anteriores[indice];
+    return Math.abs(salto) > 1 ? Math.sign(salto) : 0;
+  };
+  useEffect(() => {
+    posicoesAnterioresRef.current = posicoes;
+  });
+
   const aoPressionar = (evento) => {
     arrastoRef.current = evento.clientX;
   };
@@ -171,7 +186,8 @@ export default function Projetos() {
           <Janela
             key={projeto.id}
             $tom={projeto.tom}
-            $posicao={posicaoDe(indice)}
+            $posicao={posicoes[indice]}
+            $cruzando={cruzandoDe(indice)}
             onClick={() => irPara(indice)}
           >
             <BarraJanela $tom={projeto.tom}>
@@ -182,7 +198,8 @@ export default function Projetos() {
               <ImagemProjeto
                 src={projeto.imagem}
                 alt={projeto.titulo}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 draggable={false}
               />
             </CapaProjeto>
@@ -205,9 +222,9 @@ export default function Projetos() {
                   target="_blank"
                   rel="noopener noreferrer"
                   $tom={projeto.tom}
-                  $central={posicaoDe(indice) === 0}
-                  tabIndex={posicaoDe(indice) === 0 ? 0 : -1}
-                  aria-hidden={posicaoDe(indice) !== 0 || undefined}
+                  $central={posicoes[indice] === 0}
+                  tabIndex={posicoes[indice] === 0 ? 0 : -1}
+                  aria-hidden={posicoes[indice] !== 0 || undefined}
                 >
                   <FiExternalLink /> Ver projeto
                 </BotaoLink>
@@ -216,9 +233,9 @@ export default function Projetos() {
                   target="_blank"
                   rel="noopener noreferrer"
                   $tom={projeto.tom}
-                  $central={posicaoDe(indice) === 0}
-                  tabIndex={posicaoDe(indice) === 0 ? 0 : -1}
-                  aria-hidden={posicaoDe(indice) !== 0 || undefined}
+                  $central={posicoes[indice] === 0}
+                  tabIndex={posicoes[indice] === 0 ? 0 : -1}
+                  aria-hidden={posicoes[indice] !== 0 || undefined}
                 >
                   <FiGithub /> GitHub
                 </BotaoLink>

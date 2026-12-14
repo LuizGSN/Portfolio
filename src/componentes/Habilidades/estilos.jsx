@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 // Carrossel coverflow (aprovado em 14/12/2026): três janelas do
 // Sistema padronizadas — mesma estrutura, altura, barra de título,
@@ -16,6 +16,38 @@ const corDoTom = (theme, $tom) =>
 const brilhoDoTom = (theme, $tom) =>
   $tom === 'roxo' ? theme.brilhoRoxo : theme.brilhoVerde;
 
+const cruzarParaDireita = keyframes`
+  from {
+    transform: translate(-50%, -50%)
+      translateX(calc(var(--deslocamento) * -1)) scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+  45% {
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) translateX(var(--deslocamento))
+      scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+`;
+
+const cruzarParaEsquerda = keyframes`
+  from {
+    transform: translate(-50%, -50%) translateX(var(--deslocamento))
+      scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+  45% {
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%)
+      translateX(calc(var(--deslocamento) * -1)) scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+`;
+
 export const SecaoHabilidades = styled.section`
   padding: 6rem 5%;
   display: flex;
@@ -28,7 +60,7 @@ export const Trilha = styled.div`
   position: relative;
   width: 100%;
   max-width: 1100px;
-  height: 575px;
+  height: 585px;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -39,35 +71,40 @@ export const Trilha = styled.div`
   }
 
   @media (min-width: 860px) {
-    height: 595px;
+    height: 605px;
   }
 `;
 
 export const Janela = styled.article`
+  --deslocamento: 62%;
+  --escala-ponta: 0.8;
   position: absolute;
-  top: 0;
+  top: 50%;
   left: 50%;
   width: min(80vw, 330px);
-  min-height: 540px;
+  height: 560px;
   display: flex;
   flex-direction: column;
   clip-path: ${corte(16)};
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   box-shadow: ${({ theme }) => theme.sombra};
-  transform: translateX(-50%)
-    ${({ $posicao }) =>
-      $posicao === 0
-        ? 'translateX(0) scale(1)'
-        : `translateX(${$posicao * 62}%) scale(0.8)`};
+  /* Centralizada pelo meio (translate -50%,-50%): ao escalar para a
+     ponta o card não "quica" na vertical durante o giro. */
+  transform: translate(-50%, -50%)
+    translateX(calc(var(--deslocamento) * ${({ $posicao }) => $posicao}))
+    scale(${({ $posicao }) => ($posicao === 0 ? 1 : 'var(--escala-ponta)')});
   opacity: ${({ $posicao }) => ($posicao === 0 ? 1 : 0.45)};
-  filter: ${({ $posicao }) =>
-    $posicao === 0 ? 'none' : 'brightness(0.65) saturate(0.8)'};
   z-index: ${({ $posicao }) => ($posicao === 0 ? 3 : 1)};
   cursor: ${({ $posicao }) => ($posicao === 0 ? 'default' : 'pointer')};
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease, filter 0.55s ease;
+    opacity 0.55s ease;
 
+  /* No modo Desenvolvedor a janela de Suporte fica levemente apagada,
+     sem esconder o conteúdo. */
   ${({ $grupo, $posicao }) =>
     $grupo === 'suporte' &&
     `
@@ -76,18 +113,26 @@ export const Janela = styled.article`
     }
   `}
 
+  /* No giro em ciclo, o card que troca de ponta (esquerda <-> direita)
+     não atravessa a tela por trás do central: ele some e reaparece do
+     outro lado, sem varrer a seção. */
+  ${({ $cruzando }) =>
+    $cruzando &&
+    `
+    animation: ${$cruzando > 0 ? cruzarParaDireita : cruzarParaEsquerda}
+      0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  `}
+
   @media (min-width: 860px) {
+    --deslocamento: 82%;
+    --escala-ponta: 0.82;
     width: 380px;
-    min-height: 560px;
-    transform: translateX(-50%)
-      ${({ $posicao }) =>
-        $posicao === 0
-          ? 'translateX(0) scale(1)'
-          : `translateX(${$posicao * 82}%) scale(0.82)`};
+    height: 580px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+    animation: none;
   }
 `;
 
@@ -95,8 +140,10 @@ export const BarraJanela = styled.div`
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 3.25rem;
-  padding: 0.8rem 1.1rem;
+  height: 3.25rem;
+  flex: none;
+  padding: 0 1.1rem;
+  white-space: nowrap;
   background: linear-gradient(
     90deg,
     ${({ theme, $tom }) => brilhoDoTom(theme, $tom)},
@@ -104,9 +151,9 @@ export const BarraJanela = styled.div`
   );
   border-bottom: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.texto};
 
@@ -119,15 +166,24 @@ export const BarraJanela = styled.div`
 
 export const CorpoJanela = styled.div`
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: 1.1rem;
+
+  /* Suporte tem menos conteúdo que Desenvolvimento: a grade fica
+     centrada na vertical, com itens do mesmo tamanho dos outros
+     cards, em vez de esticar ou deixar vazio só embaixo. */
+  & > div:first-child:last-child {
+    margin-block: auto;
+  }
 `;
 
 export const GradeItens = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
+  grid-auto-rows: 1fr;
+  gap: 0.55rem;
 `;
 
 export const ItemInventario = styled.div`
@@ -135,8 +191,8 @@ export const ItemInventario = styled.div`
   align-items: center;
   gap: 0.55rem;
   min-width: 0;
-  min-height: 3.4rem;
-  padding: 0.65rem 0.7rem;
+  min-height: 2.9rem;
+  padding: 0.55rem 0.7rem;
   clip-path: ${corte(9)};
   background: ${({ theme }) => theme.fundo};
   border: 1px solid ${({ theme }) => theme.borda};
@@ -157,9 +213,11 @@ export const ItemInventario = styled.div`
     overflow-wrap: anywhere;
   }
 
-  &:hover {
-    transform: translateY(-2px);
-    border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -172,13 +230,29 @@ export const ItemInventario = styled.div`
 `;
 
 export const Subgrupo = styled.div`
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
   & + & {
-    margin-top: 1rem;
+    margin-top: 0.8rem;
+  }
+
+  /* Front-end tem 3 fileiras; os demais, 2. A proporção mantém os
+     itens com a mesma altura nos três subgrupos. */
+  &:first-child {
+    flex: 1.45;
+  }
+
+  & > div {
+    flex: 1;
+    min-height: 0;
   }
 `;
 
 export const TituloSubgrupo = styled.h4`
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.45rem;
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: 0.9rem;
   font-weight: 700;
@@ -188,16 +262,19 @@ export const TituloSubgrupo = styled.h4`
 `;
 
 export const ListaEvidencias = styled.div`
+  flex: 1;
+  margin-block: 0 !important;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.6rem;
+  grid-auto-rows: 1fr;
+  gap: 0.55rem;
 `;
 
 export const ItemEvidencia = styled.div`
   display: flex;
   gap: 0.7rem;
   align-items: flex-start;
-  min-height: 5.6rem;
+  min-height: 0;
   padding: 0.85rem 0.9rem;
   clip-path: ${corte(10)};
   background: ${({ theme }) => theme.fundo};
