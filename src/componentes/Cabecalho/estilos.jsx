@@ -81,7 +81,11 @@ export const NavItem = styled.a`
 `;
 
 export const MobileMenuButton = styled.button`
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   cursor: pointer;
   color: ${({ theme }) => theme.texto};
   background: none;
@@ -98,29 +102,91 @@ export const MobileMenuButton = styled.button`
   }
 `;
 
-export const MobileMenu = styled.div`
+export const MobileMenuBackdrop = styled.div`
   position: fixed;
-  top: 0;
-  right: 0;
-  width: 70%;
-  height: 100dvh;
-  background: ${({ theme }) => theme.superficie};
-  border-left: 1px solid ${({ theme }) => theme.borda};
+  inset: 0;
+  z-index: 998;
+  background: rgba(2, 6, 18, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: ${({ $open }) => ($open ? 1 : 0)};
+  visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+
+  @media (min-width: 769px) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+/* Painel dropdown sob o cabeçalho (janela do Sistema), não tela cheia:
+   altura limitada e rolagem própria para caber em telas baixas. */
+export const MobileMenu = styled.nav`
+  position: fixed;
+  top: calc(72px + 0.75rem);
+  left: 1rem;
+  right: 1rem;
+  max-height: min(70dvh, calc(100dvh - 6.5rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  background: ${({ theme }) => theme.superficie + 'f2'};
+  backdrop-filter: blur(14px);
+  border: 1px solid ${({ theme }) => theme.destaque + '66'};
+  clip-path: polygon(
+    14px 0, 100% 0, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0 100%, 0 14px
+  );
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45),
+    0 0 24px ${({ theme }) => theme.destaque + '33'};
   z-index: 999;
-  padding: 6rem 2rem;
+  padding: 0.75rem 1rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  transform: ${({ $open }) => ($open ? 'translateX(0)' : 'translateX(100%)')};
+  gap: 0.25rem;
+  opacity: ${({ $open }) => ($open ? 1 : 0)};
+  transform: ${({ $open }) =>
+    $open ? 'translateY(0) scale(1)' : 'translateY(-10px) scale(0.98)'};
+  transform-origin: top right;
   visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
-  transition: transform 0.3s ease, visibility 0.3s ease;
+  pointer-events: ${({ $open }) => ($open ? 'auto' : 'none')};
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
 
   ${NavItem} {
-    font-size: 1.2rem;
-    padding: 0.75rem 0;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 1.1rem;
+    padding: 0.75rem 0.5rem;
     border-bottom: 1px solid ${({ theme }) => theme.borda};
     text-align: left;
+    flex-shrink: 0;
   }
+
+  ${NavItem}:last-of-type {
+    border-bottom: none;
+  }
+
+  @media (min-width: 769px) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    scroll-behavior: auto;
+  }
+`;
+
+export const MobileMenuRodape = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.5rem 0.25rem;
+  border-top: 1px solid ${({ theme }) => theme.borda};
+  flex-shrink: 0;
 `;
 
 export const ThemeToggle = styled.button`

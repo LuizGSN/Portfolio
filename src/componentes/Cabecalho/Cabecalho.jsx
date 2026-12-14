@@ -7,6 +7,8 @@ import {
   NavItem,
   MobileMenuButton,
   MobileMenu,
+  MobileMenuBackdrop,
+  MobileMenuRodape,
   ThemeToggle,
 } from './estilos';
 import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
@@ -55,15 +57,29 @@ export default function Cabecalho({ alternarTema, temaDark }) {
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen) return undefined;
+
+    /* Trava a rolagem da página enquanto o painel está aberto;
+       a rolagem acontece dentro do próprio painel. */
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMobileOpen(false);
         botaoMenuRef.current?.focus();
       }
     };
+    const handleResize = () => {
+      if (window.innerWidth >= 769) setMobileOpen(false);
+    };
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [mobileOpen]);
 
   useEffect(() => {
@@ -75,13 +91,23 @@ export default function Cabecalho({ alternarTema, temaDark }) {
   }, [location]);
 
   const handleNavigation = (path, isHash = false) => {
+    const estavaAberto = mobileOpen;
     setMobileOpen(false);
 
-    if (isHash) {
-      const element = document.getElementById(path.replace('#', ''));
-      element?.scrollIntoView({ behavior: 'smooth' });
+    const navegar = () => {
+      if (isHash) {
+        const element = document.getElementById(path.replace('#', ''));
+        element?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    /* Espera o painel fechar e a rolagem da página destravar. */
+    if (estavaAberto) {
+      requestAnimationFrame(() => requestAnimationFrame(navegar));
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navegar();
     }
   };
 
@@ -132,31 +158,47 @@ export default function Cabecalho({ alternarTema, temaDark }) {
           ref={botaoMenuRef}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-expanded={mobileOpen}
+          aria-controls="menu-mobile"
           aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
         >
           {mobileOpen ? <FiX size={24} /> : <FiMenu size={24} />}
         </MobileMenuButton>
       </NavbarContainer>
 
-      <MobileMenu $open={mobileOpen} aria-hidden={!mobileOpen}>
+      <MobileMenuBackdrop
+        $open={mobileOpen}
+        aria-hidden="true"
+        onClick={() => setMobileOpen(false)}
+      />
+
+      <MobileMenu
+        id="menu-mobile"
+        $open={mobileOpen}
+        aria-hidden={!mobileOpen}
+        aria-label="Navegação principal"
+      >
         {navItems.map((item) => (
           <NavItem
             key={item.path}
             as="button"
             $active={isActive(item.path, item.isHash)}
+            tabIndex={mobileOpen ? 0 : -1}
             onClick={() => handleNavigation(item.path, item.isHash)}
           >
             {item.label}
           </NavItem>
         ))}
-        <ThemeToggle
-          onClick={alternarTema}
-          $temaDark={temaDark}
-          aria-label={temaDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
-        >
-          <FiSun className="sun" />
-          <FiMoon className="moon" />
-        </ThemeToggle>
+        <MobileMenuRodape>
+          <ThemeToggle
+            onClick={alternarTema}
+            $temaDark={temaDark}
+            tabIndex={mobileOpen ? 0 : -1}
+            aria-label={temaDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+          >
+            <FiSun className="sun" />
+            <FiMoon className="moon" />
+          </ThemeToggle>
+        </MobileMenuRodape>
       </MobileMenu>
     </>
   );
