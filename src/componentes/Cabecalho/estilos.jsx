@@ -121,14 +121,14 @@ export const MobileMenuBackdrop = styled.div`
   }
 `;
 
-/* Painel dropdown sob o cabeçalho (janela do Sistema), não tela cheia:
-   altura limitada e rolagem própria para caber em telas baixas. */
+/* Painel dropdown compacto sob o cabeçalho (janela do Sistema), não tela
+   cheia: estreito, alinhado à direita, altura limitada e rolagem própria. */
 export const MobileMenu = styled.nav`
   position: fixed;
-  top: calc(72px + 0.75rem);
-  left: 1rem;
+  top: calc(72px + 0.5rem);
   right: 1rem;
-  max-height: min(70dvh, calc(100dvh - 6.5rem));
+  width: min(300px, calc(100vw - 2rem));
+  max-height: min(60dvh, calc(100dvh - 6rem));
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -137,16 +137,16 @@ export const MobileMenu = styled.nav`
   backdrop-filter: blur(14px);
   border: 1px solid ${({ theme }) => theme.destaque + '66'};
   clip-path: polygon(
-    14px 0, 100% 0, 100% calc(100% - 14px),
-    calc(100% - 14px) 100%, 0 100%, 0 14px
+    10px 0, 100% 0, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 0 100%, 0 10px
   );
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45),
     0 0 24px ${({ theme }) => theme.destaque + '33'};
   z-index: 999;
-  padding: 0.75rem 1rem 1rem;
+  padding: 0.5rem 0.75rem 0.625rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.125rem;
   opacity: ${({ $open }) => ($open ? 1 : 0)};
   transform: ${({ $open }) =>
     $open ? 'translateY(0) scale(1)' : 'translateY(-10px) scale(0.98)'};
@@ -158,9 +158,9 @@ export const MobileMenu = styled.nav`
   ${NavItem} {
     display: flex;
     align-items: center;
-    min-height: 48px;
-    font-size: 1.1rem;
-    padding: 0.75rem 0.5rem;
+    min-height: 44px;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.375rem;
     border-bottom: 1px solid ${({ theme }) => theme.borda};
     text-align: left;
     flex-shrink: 0;
@@ -184,7 +184,7 @@ export const MobileMenuRodape = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 0.5rem 0.25rem;
+  padding: 0.5rem 0.375rem 0.125rem;
   border-top: 1px solid ${({ theme }) => theme.borda};
   flex-shrink: 0;
 `;
