@@ -107,12 +107,13 @@ const EstiloGlobal = createGlobalStyle`
     gap: 9px;
     padding: 0 16px 14px;
     color: ${({ theme }) => theme.destaque};
-    border: 1px solid ${({ theme }) => theme.destaque};
+    border: 1px solid transparent;
     background:
-      linear-gradient(165deg, rgba(61, 169, 252, 0.22), rgba(5, 18, 43, 0.55) 55%, rgba(5, 9, 20, 0.35)),
-      ${({ theme }) => theme.brilhoVerde};
+      linear-gradient(165deg, rgba(61, 169, 252, 0.22), rgba(5, 18, 43, 0.55) 55%, rgba(139, 92, 246, 0.24)) padding-box,
+      ${({ theme }) => theme.cartaoBorda} border-box;
     box-shadow:
       inset 0 0 26px rgba(61, 169, 252, 0.35),
+      inset 0 0 26px rgba(139, 92, 246, 0.30),
       inset 0 1px 0 rgba(190, 227, 255, 0.45);
     clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
     opacity: 0.2;
@@ -121,16 +122,8 @@ const EstiloGlobal = createGlobalStyle`
     animation: abrir-fechar-quest 12s ease-in-out infinite alternate;
     will-change: transform, opacity;
   }
-  .caixa-quest--roxa {
-    color: ${({ theme }) => theme.destaque2};
-    border-color: ${({ theme }) => theme.destaque2};
-    background:
-      linear-gradient(165deg, rgba(139, 92, 246, 0.24), rgba(24, 10, 51, 0.55) 55%, rgba(5, 9, 20, 0.35)),
-      ${({ theme }) => theme.brilhoRoxo};
-    box-shadow:
-      inset 0 0 26px rgba(139, 92, 246, 0.38),
-      inset 0 1px 0 rgba(221, 205, 255, 0.45);
-  }
+  /* Variante antiga azul/roxo alternada removida: janela de fundo
+     segue o mesmo card gradiente azul -> roxo do site todo. */
   /* Barra de título da janela: faixa mais clara, [!] e losango */
   .janela-topo {
     display: flex;

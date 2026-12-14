@@ -195,15 +195,15 @@ function Habilidades() {
           }
         }}
       >
-        <Janela $tom="azul" $grupo="suporte" $posicao={posicoes[0]} $cruzando={cruzandoDe(0)} onClick={() => irPara(0)}>
-          <BarraJanela $tom="azul">
+        <Janela $grupo="suporte" $posicao={posicoes[0]} $cruzando={cruzandoDe(0)} onClick={() => irPara(0)}>
+          <BarraJanela>
             <span aria-hidden="true">[!]</span>
             <strong>Suporte &amp; Infraestrutura</strong>
           </BarraJanela>
           <CorpoJanela>
             <GradeItens>
               {suporteSkills.map((skill) => (
-                <ItemInventario key={skill.nome} $tom="azul">
+                <ItemInventario key={skill.nome}>
                   {skill.icone}
                   <span>{skill.nome}</span>
                 </ItemInventario>
@@ -212,8 +212,8 @@ function Habilidades() {
           </CorpoJanela>
         </Janela>
 
-        <Janela $tom="roxo" $grupo="dev" $posicao={posicoes[1]} $cruzando={cruzandoDe(1)} onClick={() => irPara(1)}>
-          <BarraJanela $tom="roxo">
+        <Janela $grupo="dev" $posicao={posicoes[1]} $cruzando={cruzandoDe(1)} onClick={() => irPara(1)}>
+          <BarraJanela>
             <span aria-hidden="true">[!]</span>
             <strong>Desenvolvimento</strong>
           </BarraJanela>
@@ -223,7 +223,7 @@ function Habilidades() {
                 <TituloSubgrupo>{subgrupo.titulo}</TituloSubgrupo>
                 <GradeItens>
                   {subgrupo.itens.map((skill) => (
-                    <ItemInventario key={skill.nome} $tom="roxo">
+                    <ItemInventario key={skill.nome}>
                       {skill.icone}
                       <span>{skill.nome}</span>
                     </ItemInventario>
@@ -234,15 +234,15 @@ function Habilidades() {
           </CorpoJanela>
         </Janela>
 
-        <Janela $tom="azul" $posicao={posicoes[2]} $cruzando={cruzandoDe(2)} onClick={() => irPara(2)}>
-          <BarraJanela $tom="azul">
+        <Janela $posicao={posicoes[2]} $cruzando={cruzandoDe(2)} onClick={() => irPara(2)}>
+          <BarraJanela>
             <span aria-hidden="true">[!]</span>
             <strong>Como eu trabalho</strong>
           </BarraJanela>
           <CorpoJanela>
             <ListaEvidencias>
               {evidencias.map((item) => (
-                <ItemEvidencia key={item.nome} $tom="azul">
+                <ItemEvidencia key={item.nome}>
                   {item.icone}
                   <div>
                     <strong>{item.nome}</strong>

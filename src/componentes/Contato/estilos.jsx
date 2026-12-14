@@ -23,8 +23,9 @@ export const ContainerContato = styled.div`
   margin: 0 auto;
   padding: 2rem;
   /* Janela do Sistema com brilho respirando (partyGlow da prévia) */
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
   clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
   position: relative;
   &::after {

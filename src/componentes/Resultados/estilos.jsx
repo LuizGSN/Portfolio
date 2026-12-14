@@ -34,8 +34,9 @@ export const GradeEstatisticas = styled.div`
 `;
 
 export const CartaoEstatistica = styled.article`
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   padding: 1.5rem 1rem;
   display: flex;
@@ -47,12 +48,13 @@ export const CartaoEstatistica = styled.article`
   transition: transform 0.25s ease, border-color 0.25s ease;
 
   ${({ $destaque, theme }) => $destaque && `
-    border-color: ${theme.destaque};
+    box-shadow: 0 0 24px ${theme.brilhoVerde}, 0 0 24px ${theme.brilhoRoxo};
   `}
 
   &:hover {
     transform: translateY(-3px);
-    border-color: ${({ theme }) => theme.destaque};
+    box-shadow: 0 0 24px ${({ theme }) => theme.brilhoVerde},
+      0 0 24px ${({ theme }) => theme.brilhoRoxo};
   }
 `;
 
@@ -66,7 +68,10 @@ export const NumeroEstatistica = styled.p`
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: clamp(1.8rem, 5vw, 2.4rem);
   font-weight: 700;
-  color: ${({ theme }) => theme.destaque};
+  background: ${({ theme }) => theme.cartaoBorda};
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   line-height: 1.1;
 `;
 
@@ -80,8 +85,9 @@ export const CartaoGrafico = styled.article`
   width: 100%;
   max-width: 1000px;
   margin-top: 2rem;
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   padding: 1.5rem;
 `;
@@ -133,7 +139,7 @@ export const Barra = styled.div`
   clip-path: polygon(0 8px, 8px 0, 100% 0, 100% 100%, 0 100%);
   background-image:
     repeating-linear-gradient(0deg, rgba(255,255,255,0.14) 0 5px, transparent 5px 10px),
-    linear-gradient(180deg, ${({ $pico, theme }) => ($pico ? theme.destaque2 : theme.destaque)}, ${({ $pico, theme }) => ($pico ? theme.destaque2 : theme.destaque)});
+    linear-gradient(180deg, ${({ theme }) => theme.destaque2}, ${({ theme }) => theme.destaque});
   box-shadow: 0 0 16px ${({ $pico, theme }) => ($pico ? theme.brilhoRoxo : theme.brilhoVerde)};
   transform-origin: bottom;
   /* Cresce em 1,2s só quando a seção entra na tela ($visivel) */

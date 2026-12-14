@@ -10,11 +10,9 @@ import styled from "styled-components";
 // - nenhuma animação por keyframes, nenhum clip-path, will-change,
 //   backface-visibility ou filter no card;
 // - o card que troca de ponta aparece direto, sem transição.
-const corDoTom = (theme, $tom) =>
-  $tom === "roxo" ? theme.destaque2 : theme.destaque;
-
-const brilhoDoTom = (theme, $tom) =>
-  $tom === "roxo" ? theme.brilhoRoxo : theme.brilhoVerde;
+// Padrão de card do portfólio todo (aprovado 14/12/2026): os três
+// cards são iguais, mesclados azul -> roxo em gradiente. Botões
+// "Ver projeto"/"GitHub" ficam sobre a capa, translúcidos.
 
 export const SecaoProjetos = styled.section`
   padding: 6rem 5%;
@@ -37,7 +35,7 @@ export const Palco = styled.div`
   position: relative;
   width: 100%;
   max-width: 1100px;
-  height: 510px;
+  height: 460px;
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -49,7 +47,7 @@ export const Palco = styled.div`
   }
 
   @media (min-width: 860px) {
-    height: 525px;
+    height: 475px;
   }
 `;
 
@@ -58,16 +56,20 @@ export const Janela = styled.article`
   left: 50%;
   top: 50%;
   width: min(78vw, 340px);
-  height: 485px;
+  height: 435px;
   /* Metade da largura/altura: centraliza sem usar o transform. */
   margin-left: calc(min(78vw, 340px) / -2);
-  margin-top: -242.5px;
+  margin-top: -217.5px;
   display: flex;
   flex-direction: column;
   border-radius: 6px;
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
-  box-shadow: ${({ theme }) => theme.sombra};
+  overflow: hidden;
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
+  box-shadow: ${({ theme }) => theme.sombra},
+    0 0 28px ${({ theme }) => theme.brilhoVerde},
+    0 0 28px ${({ theme }) => theme.brilhoRoxo};
   transform: ${({ $posicao }) =>
     $posicao === 0
       ? "translateX(0%) scale(1)"
@@ -82,9 +84,9 @@ export const Janela = styled.article`
 
   @media (min-width: 860px) {
     width: 380px;
-    height: 500px;
+    height: 450px;
     margin-left: -190px;
-    margin-top: -250px;
+    margin-top: -225px;
     transform: ${({ $posicao }) =>
       $posicao === 0
         ? "translateX(0%) scale(1)"
@@ -104,12 +106,9 @@ export const BarraJanela = styled.div`
   flex: none;
   padding: 0 1.1rem;
   white-space: nowrap;
-  background: linear-gradient(
-    90deg,
-    ${({ theme, $tom }) => brilhoDoTom(theme, $tom)},
-    transparent 75%
-  );
-  border-bottom: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
+  background: ${({ theme }) => theme.cartaoBrilho};
+  border-bottom: 1px solid transparent;
+  border-image: ${({ theme }) => theme.cartaoBorda} 1;
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: 1.05rem;
   font-weight: 700;
@@ -119,15 +118,29 @@ export const BarraJanela = styled.div`
 
   span {
     flex: none;
-    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
-    text-shadow: 0 0 12px ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    background: ${({ theme }) => theme.cartaoBorda};
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 `;
 
 export const CapaProjeto = styled.div`
+  position: relative;
   height: 148px;
   flex: none;
   overflow: hidden;
+
+  /* Véu na base da capa para os botões translúcidos lerem bem
+     sobre qualquer imagem. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 64px;
+    background: linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.55));
+    pointer-events: none;
+  }
 `;
 
 export const ImagemProjeto = styled.img`
@@ -180,15 +193,19 @@ export const TagTecnologia = styled.span`
 
   svg {
     font-size: 1rem;
-    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    color: ${({ theme }) => theme.destaque};
   }
 `;
 
+/* Botões sobre a imagem de capa (aprovado 14/12/2026). */
 export const BotoesAcao = styled.div`
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.75rem;
+  z-index: 2;
   display: flex;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 1rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 `;
 
@@ -198,18 +215,26 @@ export const BotaoLink = styled.a`
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  border: 1px solid ${({ theme }) => theme.borda};
-  color: ${({ theme }) => theme.texto};
-  font-weight: 500;
+  /* Vidro escuro translúcido com borda luminosa em gradiente.
+     Blur leve (6px): translucidez sem custo pesado no WebKit. */
+  background:
+    linear-gradient(135deg, rgba(61, 169, 252, 0.28), rgba(5, 9, 20, 0.55) 55%, rgba(139, 92, 246, 0.30)) padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(6px) saturate(1.3);
+  -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  color: #ffffff;
+  font-weight: 600;
   font-size: 0.85rem;
   text-decoration: none;
+  text-shadow: 0 1px 6px rgba(5, 9, 20, 0.8);
   pointer-events: ${({ $central }) => ($central ? "auto" : "none")};
-  transition: border-color 0.3s ease, color 0.3s ease;
+  transition: box-shadow 0.3s ease;
 
   @media (hover: hover) {
     &:hover {
-      border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
-      color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+      box-shadow: 0 0 18px ${({ theme }) => theme.brilhoVerde},
+        0 0 18px ${({ theme }) => theme.brilhoRoxo};
     }
   }
 
@@ -236,8 +261,9 @@ export const BotaoControle = styled.button`
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 6px;
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme }) => theme.destaque};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
   color: ${({ theme }) => theme.destaque};
   font-size: 1rem;
   cursor: pointer;
@@ -266,13 +292,13 @@ export const Pontinho = styled.button`
   border: none;
   border-radius: 999px;
   background: ${({ theme, $ativo }) =>
-    $ativo ? theme.destaque : theme.borda};
+    $ativo ? theme.cartaoBorda : theme.borda};
   cursor: pointer;
   transition: width 0.3s ease, background 0.3s ease;
 
   html[data-area="dev"] & {
     background: ${({ theme, $ativo }) =>
-      $ativo ? theme.destaque2 : theme.borda};
+      $ativo ? theme.cartaoBorda : theme.borda};
   }
 
   @media (prefers-reduced-motion: reduce) {

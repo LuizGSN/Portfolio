@@ -296,12 +296,13 @@ export const JanelaHero = styled.div`
   overflow: hidden;
   /* Primeira camada: brilho que segue o toque/cursor (--mx/--my) */
   background:
-    radial-gradient(420px 300px at var(--mx, 80%) var(--my, 0%), ${({ theme }) => theme.brilhoVerde}, transparent 70%),
-    linear-gradient(160deg, ${({ theme }) => theme.superficie}f2, ${({ theme }) => theme.fundo}cc);
-  border: 1px solid ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)};
-  box-shadow: 0 0 0 1px ${({ theme }) => theme.borda}, 0 0 42px ${({ $dev, theme }) => ($dev ? theme.brilhoRoxo : theme.brilhoVerde)}, inset 0 0 60px ${({ theme }) => theme.brilhoVerde};
+    radial-gradient(420px 300px at var(--mx, 80%) var(--my, 0%), ${({ theme }) => theme.brilhoVerde}, transparent 70%) padding-box,
+    ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 0 42px ${({ theme }) => theme.brilhoVerde}, 0 0 42px ${({ theme }) => theme.brilhoRoxo}, inset 0 0 60px ${({ theme }) => theme.brilhoVerde};
   clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: box-shadow 0.35s ease;
   &::before, &::after {
     content: ''; position: absolute; width: 26px; height: 26px; pointer-events: none;
     border-color: ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)}; border-style: solid;
@@ -354,7 +355,7 @@ export const Atributo = styled.div`
   b { display: block; position: relative; overflow: hidden; height: 100%; width: ${({ $valor }) => $valor}%;
       background-image:
         repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 6px, transparent 6px 12px),
-        linear-gradient(90deg, ${({ theme }) => theme.destaque}, ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)});
+        linear-gradient(90deg, ${({ theme }) => theme.destaque}, ${({ theme }) => theme.destaque2});
       box-shadow: 0 0 12px ${({ $dev, theme }) => ($dev ? theme.destaque2 : theme.destaque)};
       animation: ${encherBarra} 1.4s ease-out backwards; transition: width 1.1s cubic-bezier(0.22, 0.8, 0.3, 1), background 0.4s ease; }
   b::after { content: ''; position: absolute; inset: 0;

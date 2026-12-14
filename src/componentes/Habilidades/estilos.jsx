@@ -4,17 +4,13 @@ import styled, { css, keyframes } from 'styled-components';
 // Sistema padronizadas — mesma estrutura, altura, barra de título,
 // espaçamentos e itens. A janela central fica maior e em destaque; as
 // das pontas, menores, apagadas e atrás, no celular e no computador.
-// O jogo de cores é sempre a mesma lógica: azul (Suporte / Como eu
-// trabalho) e roxo (Desenvolvimento), com o destaque acompanhando o
-// perfil do hero via html[data-area='dev'].
+// Padrão de card do portfólio todo (aprovado 14/12/2026): as três
+// janelas são iguais, mescladas azul -> roxo em gradiente, sem
+// alternar cores. O destaque dos controles acompanha o perfil do
+// hero via html[data-area='dev'].
 const corte = (px) =>
   `polygon(${px}px 0, 100% 0, 100% calc(100% - ${px}px), calc(100% - ${px}px) 100%, 0 100%, 0 ${px}px)`;
 
-const corDoTom = (theme, $tom) =>
-  $tom === 'roxo' ? theme.destaque2 : theme.destaque;
-
-const brilhoDoTom = (theme, $tom) =>
-  $tom === 'roxo' ? theme.brilhoRoxo : theme.brilhoVerde;
 
 const cruzarParaDireita = keyframes`
   from {
@@ -86,9 +82,12 @@ export const Janela = styled.article`
   display: flex;
   flex-direction: column;
   clip-path: ${corte(16)};
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
-  box-shadow: ${({ theme }) => theme.sombra};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
+  box-shadow: ${({ theme }) => theme.sombra},
+    0 0 28px ${({ theme }) => theme.brilhoVerde},
+    0 0 28px ${({ theme }) => theme.brilhoRoxo};
   /* Centralizada pelo meio (translate -50%,-50%): ao escalar para a
      ponta o card não "quica" na vertical durante o giro. */
   transform: translate(-50%, -50%)
@@ -144,12 +143,9 @@ export const BarraJanela = styled.div`
   flex: none;
   padding: 0 1.1rem;
   white-space: nowrap;
-  background: linear-gradient(
-    90deg,
-    ${({ theme, $tom }) => brilhoDoTom(theme, $tom)},
-    transparent 75%
-  );
-  border-bottom: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
+  background: ${({ theme }) => theme.cartaoBrilho};
+  border-bottom: 1px solid transparent;
+  border-image: ${({ theme }) => theme.cartaoBorda} 1;
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: 0.98rem;
   font-weight: 700;
@@ -159,8 +155,10 @@ export const BarraJanela = styled.div`
 
   span {
     flex: none;
-    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
-    text-shadow: 0 0 12px ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    background: ${({ theme }) => theme.cartaoBorda};
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 `;
 
@@ -194,8 +192,9 @@ export const ItemInventario = styled.div`
   min-height: 2.9rem;
   padding: 0.55rem 0.7rem;
   clip-path: ${corte(9)};
-  background: ${({ theme }) => theme.fundo};
-  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
   color: ${({ theme }) => theme.texto};
   font-family: ${({ theme }) => theme.fonteCorpo};
   font-size: 0.88rem;
@@ -206,7 +205,7 @@ export const ItemInventario = styled.div`
   svg {
     flex: none;
     font-size: 1.25rem;
-    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    color: ${({ theme }) => theme.destaque};
   }
 
   span {
@@ -216,7 +215,7 @@ export const ItemInventario = styled.div`
   @media (hover: hover) {
     &:hover {
       transform: translateY(-2px);
-      border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+      box-shadow: 0 0 16px ${({ theme }) => theme.brilhoVerde}, 0 0 16px ${({ theme }) => theme.brilhoRoxo};
     }
   }
 
@@ -277,14 +276,15 @@ export const ItemEvidencia = styled.div`
   min-height: 0;
   padding: 0.85rem 0.9rem;
   clip-path: ${corte(10)};
-  background: ${({ theme }) => theme.fundo};
-  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
 
   svg {
     flex: none;
     margin-top: 0.15rem;
     font-size: 1.25rem;
-    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    color: ${({ theme }) => theme.destaque};
   }
 
   strong {
@@ -318,8 +318,9 @@ export const BotaoControle = styled.button`
   width: 2.75rem;
   height: 2.75rem;
   clip-path: ${corte(9)};
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme }) => theme.destaque};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
   color: ${({ theme }) => theme.destaque};
   font-size: 1rem;
   cursor: pointer;
@@ -353,13 +354,13 @@ export const Pontinho = styled.button`
   border: none;
   border-radius: 999px;
   background: ${({ theme, $ativo }) =>
-    $ativo ? theme.destaque : theme.borda};
+    $ativo ? theme.cartaoBorda : theme.borda};
   cursor: pointer;
   transition: width 0.3s ease, background 0.3s ease;
 
   html[data-area='dev'] & {
     background: ${({ theme, $ativo }) =>
-      $ativo ? theme.destaque2 : theme.borda};
+      $ativo ? theme.cartaoBorda : theme.borda};
   }
 
   @media (prefers-reduced-motion: reduce) {

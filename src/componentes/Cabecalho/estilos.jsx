@@ -133,15 +133,16 @@ export const MobileMenu = styled.nav`
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
-  background: ${({ theme }) => theme.superficie + 'f2'};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
   backdrop-filter: blur(14px);
-  border: 1px solid ${({ theme }) => theme.destaque + '66'};
+  border: 1px solid transparent;
   clip-path: polygon(
     10px 0, 100% 0, 100% calc(100% - 10px),
     calc(100% - 10px) 100%, 0 100%, 0 10px
   );
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45),
-    0 0 24px ${({ theme }) => theme.destaque + '33'};
+    0 0 24px ${({ theme }) => theme.brilhoVerde}, 0 0 24px ${({ theme }) => theme.brilhoRoxo};
   z-index: 999;
   padding: 0.5rem 0.75rem 0.625rem;
   display: flex;

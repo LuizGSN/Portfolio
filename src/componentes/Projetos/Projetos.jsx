@@ -65,7 +65,6 @@ const iconesTecnologias = {
 const projetos = [
   {
     id: 1,
-    tom: "azul",
     titulo: "FinanceTrack",
     destaque: "Controle financeiro pessoal full stack",
     descricao:
@@ -84,7 +83,6 @@ const projetos = [
   },
   {
     id: 2,
-    tom: "roxo",
     titulo: "TaskTrack",
     destaque: "Gerenciamento de tarefas full stack",
     descricao:
@@ -96,7 +94,6 @@ const projetos = [
   },
   {
     id: 3,
-    tom: "azul",
     titulo: "Keeg Store",
     destaque: "Loja virtual em React",
     descricao:
@@ -202,12 +199,11 @@ export default function Projetos() {
           return (
             <Janela
               key={projeto.id}
-              $tom={projeto.tom}
               $posicao={posicao}
               $semAnimacao={indice === semAnimacao}
               onClick={() => irPara(indice)}
             >
-              <BarraJanela $tom={projeto.tom}>
+              <BarraJanela>
                 <span aria-hidden="true">[!]</span>
                 <strong>{projeto.titulo}</strong>
               </BarraJanela>
@@ -219,26 +215,11 @@ export default function Projetos() {
                   decoding="async"
                   draggable={false}
                 />
-              </CapaProjeto>
-              <CorpoJanela>
-                <DescricaoProjeto>
-                  <strong>{projeto.destaque}</strong>
-                  {projeto.descricao}
-                </DescricaoProjeto>
-                <TagsTecnologia>
-                  {projeto.tecnologias.map((tech) => (
-                    <TagTecnologia key={tech} $tom={projeto.tom}>
-                      {iconesTecnologias[tech]}
-                      <span>{tech}</span>
-                    </TagTecnologia>
-                  ))}
-                </TagsTecnologia>
                 <BotoesAcao>
                   <BotaoLink
                     href={projeto.linkDemo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    $tom={projeto.tom}
                     $central={central}
                     tabIndex={central ? 0 : -1}
                     aria-hidden={!central || undefined}
@@ -249,7 +230,6 @@ export default function Projetos() {
                     href={projeto.linkRepositorio}
                     target="_blank"
                     rel="noopener noreferrer"
-                    $tom={projeto.tom}
                     $central={central}
                     tabIndex={central ? 0 : -1}
                     aria-hidden={!central || undefined}
@@ -257,6 +237,20 @@ export default function Projetos() {
                     <FiGithub /> GitHub
                   </BotaoLink>
                 </BotoesAcao>
+              </CapaProjeto>
+              <CorpoJanela>
+                <DescricaoProjeto>
+                  <strong>{projeto.destaque}</strong>
+                  {projeto.descricao}
+                </DescricaoProjeto>
+                <TagsTecnologia>
+                  {projeto.tecnologias.map((tech) => (
+                    <TagTecnologia key={tech}>
+                      {iconesTecnologias[tech]}
+                      <span>{tech}</span>
+                    </TagTecnologia>
+                  ))}
+                </TagsTecnologia>
               </CorpoJanela>
             </Janela>
           );

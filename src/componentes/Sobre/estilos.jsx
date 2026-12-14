@@ -47,12 +47,13 @@ export const TextoSobre = styled.div`
 `;
 
 export const Highlights = styled.div`
-  background: ${({ theme }) => theme.superficie};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
   padding: 15px;
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   margin: 20px 0;
-  border: 1px solid ${({ theme }) => theme.borda};
-  border-left: 3px solid ${({ theme }) => theme.destaque};
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
 
   p {
     margin: 10px 0;
@@ -86,7 +87,8 @@ export const ImagemSobre = styled.div`
     width: 100%;
     max-width: 280px;
     clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-    border: 1px solid ${({ theme }) => theme.borda};
+    border: 1px solid transparent;
+    background: ${({ theme }) => theme.cartaoBorda} border-box;
     transition: transform 0.3s ease;
 
     &:hover {

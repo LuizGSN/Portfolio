@@ -28,8 +28,9 @@ export const GradeFormacao = styled.div`
 `;
 
 export const CartaoFormacao = styled.article`
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  border: 1px solid transparent;
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   padding: 2rem;
   display: flex;
@@ -75,8 +76,10 @@ export const SeloFormacao = styled.span`
   /* Carimbo inclinado da prévia (texto atual mantido) */
   transform: rotate(-2deg);
   border-radius: 2px;
-  border: 1.5px solid ${({ theme }) => theme.destaque2};
-  color: ${({ theme }) => theme.destaque2};
+  border: 1.5px solid transparent;
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
+  color: ${({ theme }) => theme.texto};
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-weight: 700;
   letter-spacing: 0.06em;

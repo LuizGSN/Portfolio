@@ -13,6 +13,11 @@ export const temaEscuro = {
   brilhoVerde: 'rgba(61, 169, 252, 0.14)',
   brilhoRoxo: 'rgba(139, 92, 246, 0.16)',
   whatsapp: '#25D366',
+  /* Padrão de card do portfólio todo (aprovado 14/12/2026):
+     mesclado azul -> roxo em gradiente, sem alternar cores. */
+  cartaoFundo: 'linear-gradient(135deg, rgba(61, 169, 252, 0.18), rgba(10, 18, 38, 0.97) 45%, rgba(139, 92, 246, 0.20))',
+  cartaoBorda: 'linear-gradient(135deg, #3DA9FC, #8B5CF6)',
+  cartaoBrilho: 'linear-gradient(90deg, rgba(61, 169, 252, 0.22), rgba(139, 92, 246, 0.22))',
   fonteDisplay: "'Rajdhani', 'Space Grotesk', 'Inter', sans-serif",
   fonteCorpo: "'Inter', sans-serif",
   raioMedio: '4px',
@@ -33,6 +38,9 @@ export const temaClaro = {
   brilhoVerde: 'rgba(3, 105, 161, 0.08)',
   brilhoRoxo: 'rgba(109, 40, 217, 0.07)',
   whatsapp: '#128C7E',
+  cartaoFundo: 'linear-gradient(135deg, rgba(3, 105, 161, 0.12), #FFFFFF 48%, rgba(124, 58, 237, 0.14))',
+  cartaoBorda: 'linear-gradient(135deg, #0369A1, #7C3AED)',
+  cartaoBrilho: 'linear-gradient(90deg, rgba(3, 105, 161, 0.14), rgba(124, 58, 237, 0.14))',
   fonteDisplay: "'Rajdhani', 'Space Grotesk', 'Inter', sans-serif",
   fonteCorpo: "'Inter', sans-serif",
   raioMedio: '4px',

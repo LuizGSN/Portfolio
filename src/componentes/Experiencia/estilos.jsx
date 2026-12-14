@@ -35,11 +35,12 @@ export const ItemExperiencia = styled.article`
     background: ${({ theme }) => theme.destaque}; transform: rotate(45deg);
     box-shadow: 0 0 14px ${({ theme }) => theme.destaque};
   }
-  background: ${({ theme }) => theme.superficie};
+  background: ${({ theme }) => theme.cartaoFundo} padding-box,
+    ${({ theme }) => theme.cartaoBorda} border-box;
   padding: 2rem;
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  border: 1px solid ${({ theme }) => theme.borda};
-  border-left: 3px solid ${({ theme }) => theme.destaque};
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
   /* Losango do cargo atual pulsante (dotPulse da prévia) */
   &:first-child::before {
     color: ${({ theme }) => theme.destaque};
