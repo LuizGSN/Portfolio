@@ -1,12 +1,13 @@
 import styled from "styled-components";
 
-// Carrossel enxuto de Projetos, no mesmo padrão das Habilidades: três
-// janelas do Sistema padronizadas — mesma estrutura, altura, barra de
-// título, capa, espaçamentos e botões alinhados embaixo. O jogo de
-// cores é sempre a mesma lógica: azul (FinanceTrack / Keeg Store) e
-// roxo (TaskTrack), com os controles acompanhando o perfil do hero
-// via html[data-area='dev']. No celular as janelas deslizam com
-// scroll-snap e uma espiada da próxima; no computador, grade de três.
+// Carrossel coverflow de Projetos (aprovado em 14/12/2026, mesmo
+// padrão das Habilidades): três janelas do Sistema padronizadas —
+// mesma estrutura, altura, barra de título, capa, espaçamentos e
+// botões alinhados embaixo. A janela central fica maior e em
+// destaque; as das pontas, menores, apagadas e atrás, no celular e
+// no computador. O jogo de cores é sempre a mesma lógica: azul
+// (FinanceTrack / Keeg Store) e roxo (TaskTrack), com os controles
+// acompanhando o perfil do hero via html[data-area='dev'].
 const corte = (px) =>
   `polygon(${px}px 0, 100% 0, 100% calc(100% - ${px}px), calc(100% - ${px}px) 100%, 0 100%, 0 ${px}px)`;
 
@@ -34,59 +35,65 @@ export const SubtituloProjetos = styled.p`
 `;
 
 export const Trilha = styled.div`
+  position: relative;
   width: 100%;
   max-width: 1100px;
-  display: flex;
-  align-items: stretch;
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding: 0.25rem 0.25rem 0.75rem;
+  height: 550px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
 
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    scroll-behavior: auto;
+  &:active {
+    cursor: grabbing;
   }
 
   @media (min-width: 860px) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
-    padding: 0.25rem 0 0.75rem;
+    height: 570px;
   }
 `;
 
 export const Janela = styled.article`
-  flex: 0 0 min(86%, 340px);
-  scroll-snap-align: start;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(80vw, 330px);
+  min-height: 515px;
   display: flex;
   flex-direction: column;
   clip-path: ${corte(16)};
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   box-shadow: ${({ theme }) => theme.sombra};
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform: translateX(-50%)
+    ${({ $posicao }) =>
+      $posicao === 0
+        ? "translateX(0) scale(1)"
+        : `translateX(${$posicao * 62}%) scale(0.8)`};
+  opacity: ${({ $posicao }) => ($posicao === 0 ? 1 : 0.45)};
+  filter: ${({ $posicao }) =>
+    $posicao === 0 ? "none" : "brightness(0.65) saturate(0.8)"};
+  z-index: ${({ $posicao }) => ($posicao === 0 ? 3 : 1)};
+  cursor: ${({ $posicao }) => ($posicao === 0 ? "default" : "pointer")};
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease, filter 0.55s ease, box-shadow 0.25s ease;
 
   &:hover {
-    transform: translateY(-4px);
     box-shadow: ${({ theme }) => theme.sombraElevada};
   }
 
   @media (min-width: 860px) {
-    flex: none;
+    width: 380px;
+    min-height: 535px;
+    transform: translateX(-50%)
+      ${({ $posicao }) =>
+        $posicao === 0
+          ? "translateX(0) scale(1)"
+          : `translateX(${$posicao * 82}%) scale(0.82)`};
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-
-    &:hover {
-      transform: none;
-    }
   }
 `;
 
@@ -205,6 +212,7 @@ export const BotaoLink = styled.a`
   font-weight: 500;
   font-size: 0.85rem;
   text-decoration: none;
+  pointer-events: ${({ $central }) => ($central ? "auto" : "none")};
   transition: all 0.3s ease;
 
   &:hover {
@@ -232,10 +240,6 @@ export const Controles = styled.div`
   justify-content: center;
   gap: 1rem;
   margin-top: 0.5rem;
-
-  @media (min-width: 860px) {
-    display: none;
-  }
 `;
 
 export const BotaoControle = styled.button`

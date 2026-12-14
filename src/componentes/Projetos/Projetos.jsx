@@ -34,13 +34,16 @@ import {
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
 
-// Carrossel enxuto de janelas (aprovado em 14/12/2026, mesmo padrão das
-// Habilidades): três janelas do Sistema padronizadas — mesma estrutura,
-// altura e espaçamento — deslizando no celular e lado a lado no
-// computador. Sem selos, sem contadores e sem os blocos longos de case:
-// capa, descrição curta, stack em chips e botões. O jogo de cores é
-// sempre a mesma lógica: azul (FinanceTrack / Keeg Store) e roxo
-// (TaskTrack), com os controles acompanhando o perfil do hero.
+// Carrossel coverflow (aprovado em 14/12/2026, mesmo padrão das
+// Habilidades): três janelas do Sistema padronizadas — mesma
+// estrutura, altura e espaçamento. A central fica maior e em
+// destaque; as das pontas, menores, apagadas e atrás, no celular e
+// no computador. Gira por deslize/arrasto, toque no card lateral,
+// setas e pontinhos, em ciclo. Sem selos, sem contadores e sem os
+// blocos longos de case: capa, descrição curta, stack em chips e
+// botões, clicáveis só no card central. O jogo de cores é sempre a
+// mesma lógica: azul (FinanceTrack / Keeg Store) e roxo (TaskTrack),
+// com os controles acompanhando o perfil do hero.
 const iconesTecnologias = {
   JavaScript: <SiJavascript />,
   React: <SiReact />,
@@ -104,31 +107,38 @@ const projetos = [
 const TOTAL_JANELAS = projetos.length;
 
 export default function Projetos() {
-  const trilhaRef = useRef(null);
   const [ativa, setAtiva] = useState(0);
+  const arrastoRef = useRef(null);
+  const arrastouRef = useRef(false);
 
+  // Coverflow em ciclo: girar passa do último para o primeiro e
+  // vice-versa. A posição de cada janela é -1 (ponta esquerda),
+  // 0 (centro, maior) ou 1 (ponta direita).
   const irPara = (indice) => {
-    const trilha = trilhaRef.current;
-    if (!trilha) return;
-    const alvo = Math.max(0, Math.min(TOTAL_JANELAS - 1, indice));
-    const janela = trilha.children[alvo];
-    if (!janela) return;
-    const semMovimento = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    trilha.scrollTo({
-      left: janela.offsetLeft - trilha.offsetLeft,
-      behavior: semMovimento ? "auto" : "smooth",
-    });
-    setAtiva(alvo);
+    setAtiva(((indice % TOTAL_JANELAS) + TOTAL_JANELAS) % TOTAL_JANELAS);
   };
 
-  const aoRolar = () => {
-    const trilha = trilhaRef.current;
-    if (!trilha || trilha.scrollWidth <= trilha.clientWidth) return;
-    const passo = trilha.scrollWidth / TOTAL_JANELAS;
-    const indice = Math.round(trilha.scrollLeft / passo);
-    setAtiva(Math.max(0, Math.min(TOTAL_JANELAS - 1, indice)));
+  const posicaoDe = (indice) =>
+    ((((indice - ativa + 1) % TOTAL_JANELAS) + TOTAL_JANELAS) %
+      TOTAL_JANELAS) -
+    1;
+
+  const aoPressionar = (evento) => {
+    arrastoRef.current = evento.clientX;
+  };
+
+  const aoSoltar = (evento) => {
+    if (arrastoRef.current === null) return;
+    const deslocamento = evento.clientX - arrastoRef.current;
+    arrastoRef.current = null;
+    if (Math.abs(deslocamento) < 40) return;
+    arrastouRef.current = true;
+    irPara(ativa + (deslocamento < 0 ? 1 : -1));
+  };
+
+  const aoTeclar = (evento) => {
+    if (evento.key === "ArrowLeft") irPara(ativa - 1);
+    if (evento.key === "ArrowRight") irPara(ativa + 1);
   };
 
   return (
@@ -138,9 +148,32 @@ export default function Projetos() {
         Projetos pessoais de desenvolvimento web.
       </SubtituloProjetos>
 
-      <Trilha ref={trilhaRef} onScroll={aoRolar}>
-        {projetos.map((projeto) => (
-          <Janela key={projeto.id} $tom={projeto.tom}>
+      <Trilha
+        role="group"
+        aria-roledescription="carrossel"
+        aria-label="Projetos"
+        tabIndex={0}
+        onPointerDown={aoPressionar}
+        onPointerUp={aoSoltar}
+        onPointerCancel={() => {
+          arrastoRef.current = null;
+        }}
+        onKeyDown={aoTeclar}
+        onClickCapture={(evento) => {
+          if (arrastouRef.current) {
+            arrastouRef.current = false;
+            evento.preventDefault();
+            evento.stopPropagation();
+          }
+        }}
+      >
+        {projetos.map((projeto, indice) => (
+          <Janela
+            key={projeto.id}
+            $tom={projeto.tom}
+            $posicao={posicaoDe(indice)}
+            onClick={() => irPara(indice)}
+          >
             <BarraJanela $tom={projeto.tom}>
               <span aria-hidden="true">[!]</span>
               <strong>{projeto.titulo}</strong>
@@ -150,6 +183,7 @@ export default function Projetos() {
                 src={projeto.imagem}
                 alt={projeto.titulo}
                 loading="lazy"
+                draggable={false}
               />
             </CapaProjeto>
             <CorpoJanela>
@@ -171,6 +205,9 @@ export default function Projetos() {
                   target="_blank"
                   rel="noopener noreferrer"
                   $tom={projeto.tom}
+                  $central={posicaoDe(indice) === 0}
+                  tabIndex={posicaoDe(indice) === 0 ? 0 : -1}
+                  aria-hidden={posicaoDe(indice) !== 0 || undefined}
                 >
                   <FiExternalLink /> Ver projeto
                 </BotaoLink>
@@ -179,6 +216,9 @@ export default function Projetos() {
                   target="_blank"
                   rel="noopener noreferrer"
                   $tom={projeto.tom}
+                  $central={posicaoDe(indice) === 0}
+                  tabIndex={posicaoDe(indice) === 0 ? 0 : -1}
+                  aria-hidden={posicaoDe(indice) !== 0 || undefined}
                 >
                   <FiGithub /> GitHub
                 </BotaoLink>
@@ -193,7 +233,6 @@ export default function Projetos() {
           type="button"
           aria-label="Projeto anterior"
           onClick={() => irPara(ativa - 1)}
-          disabled={ativa === 0}
         >
           <FaChevronLeft />
         </BotaoControle>
@@ -213,7 +252,6 @@ export default function Projetos() {
           type="button"
           aria-label="Próximo projeto"
           onClick={() => irPara(ativa + 1)}
-          disabled={ativa === TOTAL_JANELAS - 1}
         >
           <FaChevronRight />
         </BotaoControle>

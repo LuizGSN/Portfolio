@@ -48,12 +48,14 @@ import {
 } from 'react-icons/fa';
 import TituloSecao from '../TituloSecao';
 
-// Carrossel enxuto de janelas (aprovado em 14/12/2026): três janelas
-// padronizadas — mesma estrutura, tamanho e espaçamento — deslizando no
-// celular e lado a lado no computador. Sem selos, sem contadores e sem
-// comentários: só o título do grupo e as habilidades. O jogo de cores
-// azul/roxo segue a mesma lógica em todas, e o destaque acompanha o
-// perfil escolhido no hero via html[data-area='dev'].
+// Carrossel coverflow (aprovado em 14/12/2026): três janelas
+// padronizadas — mesma estrutura, tamanho e espaçamento. A central
+// fica maior e em destaque; as das pontas, menores, apagadas e atrás,
+// no celular e no computador. Gira por deslize/arrasto, toque no card
+// lateral, setas e pontinhos, em ciclo. Sem selos e sem contadores:
+// só o título do grupo e as habilidades. O jogo de cores azul/roxo
+// segue a mesma lógica em todas, e o destaque acompanha o perfil
+// escolhido no hero via html[data-area='dev'].
 const suporteSkills = [
   { nome: 'GLPI', icone: <FaTicketAlt /> },
   { nome: 'Active Directory', icone: <FaSitemap /> },
@@ -121,39 +123,64 @@ const evidencias = [
 const TOTAL_JANELAS = 3;
 
 function Habilidades() {
-  const trilhaRef = useRef(null);
   const [ativa, setAtiva] = useState(0);
+  const arrastoRef = useRef(null);
+  const arrastouRef = useRef(false);
 
+  // Coverflow em ciclo: girar passa do último para o primeiro e
+  // vice-versa. A posição de cada janela é -1 (ponta esquerda),
+  // 0 (centro, maior) ou 1 (ponta direita).
   const irPara = (indice) => {
-    const trilha = trilhaRef.current;
-    if (!trilha) return;
-    const alvo = Math.max(0, Math.min(TOTAL_JANELAS - 1, indice));
-    const janela = trilha.children[alvo];
-    if (!janela) return;
-    const semMovimento = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    trilha.scrollTo({
-      left: janela.offsetLeft - trilha.offsetLeft,
-      behavior: semMovimento ? 'auto' : 'smooth',
-    });
-    setAtiva(alvo);
+    setAtiva(((indice % TOTAL_JANELAS) + TOTAL_JANELAS) % TOTAL_JANELAS);
   };
 
-  const aoRolar = () => {
-    const trilha = trilhaRef.current;
-    if (!trilha || trilha.scrollWidth <= trilha.clientWidth) return;
-    const passo = trilha.scrollWidth / TOTAL_JANELAS;
-    const indice = Math.round(trilha.scrollLeft / passo);
-    setAtiva(Math.max(0, Math.min(TOTAL_JANELAS - 1, indice)));
+  const posicaoDe = (indice) =>
+    ((((indice - ativa + 1) % TOTAL_JANELAS) + TOTAL_JANELAS) %
+      TOTAL_JANELAS) -
+    1;
+
+  const aoPressionar = (evento) => {
+    arrastoRef.current = evento.clientX;
+  };
+
+  const aoSoltar = (evento) => {
+    if (arrastoRef.current === null) return;
+    const deslocamento = evento.clientX - arrastoRef.current;
+    arrastoRef.current = null;
+    if (Math.abs(deslocamento) < 40) return;
+    arrastouRef.current = true;
+    irPara(ativa + (deslocamento < 0 ? 1 : -1));
+  };
+
+  const aoTeclar = (evento) => {
+    if (evento.key === 'ArrowLeft') irPara(ativa - 1);
+    if (evento.key === 'ArrowRight') irPara(ativa + 1);
   };
 
   return (
     <SecaoHabilidades id="habilidades">
       <TituloSecao>Minhas Habilidades</TituloSecao>
 
-      <Trilha ref={trilhaRef} onScroll={aoRolar}>
-        <Janela $tom="azul" $grupo="suporte">
+      <Trilha
+        role="group"
+        aria-roledescription="carrossel"
+        aria-label="Habilidades"
+        tabIndex={0}
+        onPointerDown={aoPressionar}
+        onPointerUp={aoSoltar}
+        onPointerCancel={() => {
+          arrastoRef.current = null;
+        }}
+        onKeyDown={aoTeclar}
+        onClickCapture={(evento) => {
+          if (arrastouRef.current) {
+            arrastouRef.current = false;
+            evento.preventDefault();
+            evento.stopPropagation();
+          }
+        }}
+      >
+        <Janela $tom="azul" $grupo="suporte" $posicao={posicaoDe(0)} onClick={() => irPara(0)}>
           <BarraJanela $tom="azul">
             <span aria-hidden="true">[!]</span>
             <strong>Suporte &amp; Infraestrutura</strong>
@@ -170,7 +197,7 @@ function Habilidades() {
           </CorpoJanela>
         </Janela>
 
-        <Janela $tom="roxo" $grupo="dev">
+        <Janela $tom="roxo" $grupo="dev" $posicao={posicaoDe(1)} onClick={() => irPara(1)}>
           <BarraJanela $tom="roxo">
             <span aria-hidden="true">[!]</span>
             <strong>Desenvolvimento</strong>
@@ -192,7 +219,7 @@ function Habilidades() {
           </CorpoJanela>
         </Janela>
 
-        <Janela $tom="azul">
+        <Janela $tom="azul" $posicao={posicaoDe(2)} onClick={() => irPara(2)}>
           <BarraJanela $tom="azul">
             <span aria-hidden="true">[!]</span>
             <strong>Como eu trabalho</strong>
@@ -218,7 +245,6 @@ function Habilidades() {
           type="button"
           aria-label="Janela anterior"
           onClick={() => irPara(ativa - 1)}
-          disabled={ativa === 0}
         >
           <FaChevronLeft />
         </BotaoControle>
@@ -238,7 +264,6 @@ function Habilidades() {
           type="button"
           aria-label="Próxima janela"
           onClick={() => irPara(ativa + 1)}
-          disabled={ativa === TOTAL_JANELAS - 1}
         >
           <FaChevronRight />
         </BotaoControle>
