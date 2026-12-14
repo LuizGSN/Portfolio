@@ -17,14 +17,34 @@ const corDoTom = (theme, $tom) =>
 const brilhoDoTom = (theme, $tom) =>
   $tom === "roxo" ? theme.brilhoRoxo : theme.brilhoVerde;
 
-const cruzar = keyframes`
+const cruzarParaDireita = keyframes`
   from {
-    opacity: 0;
+    transform: translate(-50%, -50%)
+      translateX(calc(var(--deslocamento) * -1)) scale(var(--escala-ponta));
+    opacity: 0.45;
   }
-  55% {
+  45% {
     opacity: 0;
   }
   to {
+    transform: translate(-50%, -50%) translateX(var(--deslocamento))
+      scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+`;
+
+const cruzarParaEsquerda = keyframes`
+  from {
+    transform: translate(-50%, -50%) translateX(var(--deslocamento))
+      scale(var(--escala-ponta));
+    opacity: 0.45;
+  }
+  45% {
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%)
+      translateX(calc(var(--deslocamento) * -1)) scale(var(--escala-ponta));
     opacity: 0.45;
   }
 `;
@@ -70,13 +90,8 @@ export const Janela = styled.article`
   --deslocamento: 62%;
   --escala-ponta: 0.8;
   position: absolute;
-  /* Centralizada pelo left/top calculados (metade da largura/altura),
-     NUNCA pelo transform: no WebKit do iPhone o translate(-50%,-50%)
-     se perdia durante o giro e o card fugia para o canto inferior
-     direito (print do Luiz em 14/12/2026). Sem centralização no
-     transform, nenhum frame da transição/animação desloca o card. */
-  top: calc(50% - 242.5px);
-  left: calc(50% - min(40vw, 165px));
+  top: 50%;
+  left: 50%;
   width: min(80vw, 330px);
   height: 485px;
   display: flex;
@@ -85,14 +100,18 @@ export const Janela = styled.article`
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   box-shadow: ${({ theme }) => theme.sombra};
-  transform: translateX(
-      calc(var(--deslocamento) * ${({ $posicao }) => $posicao})
-    )
+  /* Mecânica idêntica à de Habilidades (que funciona no iPhone do
+     Luiz): centralizada pelo meio (translate -50%,-50%), mesmo
+     transform, mesma transição e mesma animação de cruzamento. */
+  transform: translate(-50%, -50%)
+    translateX(calc(var(--deslocamento) * ${({ $posicao }) => $posicao}))
     scale(${({ $posicao }) => ($posicao === 0 ? 1 : 'var(--escala-ponta)')});
-  transform-origin: center;
   opacity: ${({ $posicao }) => ($posicao === 0 ? 1 : 0.45)};
   z-index: ${({ $posicao }) => ($posicao === 0 ? 3 : 1)};
   cursor: ${({ $posicao }) => ($posicao === 0 ? 'default' : 'pointer')};
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.55s ease;
 
@@ -102,18 +121,13 @@ export const Janela = styled.article`
   ${({ $cruzando }) =>
     $cruzando &&
     css`
-      /* Cruzamento só por opacidade e sem transition: o card já nasce
-         na ponta nova invisível e reaparece; nada de animar transform
-         (era o caminho que bugava no giro). */
-      transition: none;
-      animation: ${cruzar} 0.55s ease;
+      animation: ${$cruzando > 0 ? cruzarParaDireita : cruzarParaEsquerda}
+        0.55s cubic-bezier(0.22, 1, 0.36, 1);
     `}
 
   @media (min-width: 860px) {
     --deslocamento: 82%;
     --escala-ponta: 0.82;
-    top: calc(50% - 250px);
-    left: calc(50% - 190px);
     width: 380px;
     height: 500px;
   }
@@ -164,25 +178,11 @@ export const ImagemProjeto = styled.img`
   object-fit: cover;
   pointer-events: none;
   -webkit-user-drag: none;
-  transition: transform 0.5s ease;
-
-  @media (hover: hover) {
-    ${Janela}:hover & {
-      transform: scale(1.03);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-
-    ${Janela}:hover & {
-      transform: none;
-    }
-  }
 `;
 
 export const CorpoJanela = styled.div`
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: 1.1rem;
