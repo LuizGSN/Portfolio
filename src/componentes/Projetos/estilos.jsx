@@ -1,35 +1,20 @@
-import styled, { css, keyframes } from "styled-components";
+import styled from "styled-components";
 
-// Carrossel coverflow de Projetos (aprovado em 14/12/2026, mesmo
-// padrão das Habilidades): três janelas do Sistema padronizadas —
-// mesma estrutura, altura, barra de título, capa, espaçamentos e
-// botões alinhados embaixo. A janela central fica maior e em
-// destaque; as das pontas, menores, apagadas e atrás, no celular e
-// no computador. O jogo de cores é sempre a mesma lógica: azul
-// (FinanceTrack / Keeg Store) e roxo (TaskTrack), com os controles
-// acompanhando o perfil do hero via html[data-area='dev'].
-const corte = (px) =>
-  `polygon(${px}px 0, 100% 0, 100% calc(100% - ${px}px), calc(100% - ${px}px) 100%, 0 100%, 0 ${px}px)`;
-
+// Estilos da seção de Projetos, reescritos do zero em 14/12/2026.
+//
+// Regras que esta versão segue para o giro não bugar no WebKit:
+// - centralização fora do transform: left/top 50% com margens
+//   negativas fixas (metade da largura/altura do card);
+// - transform só com deslocamento lateral + escala, valores
+//   literais por posição, uma única transition;
+// - nenhuma animação por keyframes, nenhum clip-path, will-change,
+//   backface-visibility ou filter no card;
+// - o card que troca de ponta aparece direto, sem transição.
 const corDoTom = (theme, $tom) =>
   $tom === "roxo" ? theme.destaque2 : theme.destaque;
 
 const brilhoDoTom = (theme, $tom) =>
   $tom === "roxo" ? theme.brilhoRoxo : theme.brilhoVerde;
-
-// Cruzamento de ponta: SÓ fade de opacidade. Nada de animar
-// transform atravessando a tela — no WebKit do iPhone, animação +
-// transição de transform com var()/calc() sobre card com imagem
-// grande fazia o card perder a centralização e fugir pro canto,
-// com fantasmas semitransparentes (vídeo do Luiz, 14/12/2026).
-const surgirNaPonta = keyframes`
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.45;
-  }
-`;
 
 export const SecaoProjetos = styled.section`
   padding: 6rem 5%;
@@ -48,7 +33,7 @@ export const SubtituloProjetos = styled.p`
   text-align: center;
 `;
 
-export const Trilha = styled.div`
+export const Palco = styled.div`
   position: relative;
   width: 100%;
   max-width: 1100px;
@@ -70,54 +55,44 @@ export const Trilha = styled.div`
 
 export const Janela = styled.article`
   position: absolute;
-  top: 50%;
   left: 50%;
-  width: min(76vw, 330px);
+  top: 50%;
+  width: min(78vw, 340px);
   height: 485px;
+  /* Metade da largura/altura: centraliza sem usar o transform. */
+  margin-left: calc(min(78vw, 340px) / -2);
+  margin-top: -242.5px;
   display: flex;
   flex-direction: column;
-  /* Sem clip-path, will-change nem backface-visibility no card
-     animado: essa combinação com imagem grande força repintura a
-     cada frame no WebKit e gera os fantasmas do giro. A janela
-     mantém borda, fundo e sombra; cantos levemente arredondados. */
   border-radius: 6px;
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   box-shadow: ${({ theme }) => theme.sombra};
-  /* Transform com valores literais por posição, sem var()/calc():
-     o WebKit interpola mal variáveis CSS dentro de transform em
-     transição, e o card perdia o translate(-50%,-50%). */
   transform: ${({ $posicao }) =>
     $posicao === 0
-      ? "translate(-50%, -50%) translateX(0%) scale(1)"
-      : `translate(-50%, -50%) translateX(${$posicao * 58}%) scale(0.8)`};
+      ? "translateX(0%) scale(1)"
+      : `translateX(${$posicao * 58}%) scale(0.8)`};
   opacity: ${({ $posicao }) => ($posicao === 0 ? 1 : 0.45)};
   z-index: ${({ $posicao }) => ($posicao === 0 ? 3 : 1)};
   cursor: ${({ $posicao }) => ($posicao === 0 ? "default" : "pointer")};
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s ease;
-
-  /* Card que troca de ponta: já nasce na ponta nova, sem transição
-     de transform (não atravessa a tela) e só surge com fade. */
-  ${({ $cruzando }) =>
-    $cruzando &&
-    css`
-      transition: none;
-      animation: ${surgirNaPonta} 0.45s ease;
-    `}
+  transition: ${({ $semAnimacao }) =>
+    $semAnimacao
+      ? "none"
+      : "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease"};
 
   @media (min-width: 860px) {
     width: 380px;
     height: 500px;
+    margin-left: -190px;
+    margin-top: -250px;
     transform: ${({ $posicao }) =>
       $posicao === 0
-        ? "translate(-50%, -50%) translateX(0%) scale(1)"
-        : `translate(-50%, -50%) translateX(${$posicao * 82}%) scale(0.82)`};
+        ? "translateX(0%) scale(1)"
+        : `translateX(${$posicao * 82}%) scale(0.82)`};
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    animation: none;
   }
 `;
 
@@ -229,13 +204,12 @@ export const BotaoLink = styled.a`
   font-size: 0.85rem;
   text-decoration: none;
   pointer-events: ${({ $central }) => ($central ? "auto" : "none")};
-  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.3s ease, color 0.3s ease;
 
   @media (hover: hover) {
     &:hover {
       border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
       color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
-      transform: translateY(-2px);
     }
   }
 
@@ -245,10 +219,6 @@ export const BotaoLink = styled.a`
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-
-    &:hover {
-      transform: none;
-    }
   }
 `;
 
@@ -265,20 +235,15 @@ export const BotaoControle = styled.button`
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  clip-path: ${corte(9)};
+  border-radius: 6px;
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme }) => theme.destaque};
   color: ${({ theme }) => theme.destaque};
   font-size: 1rem;
   cursor: pointer;
-  transition: opacity 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  transition: border-color 0.3s ease, color 0.3s ease;
 
-  &:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
-
-  html[data-area='dev'] & {
+  html[data-area="dev"] & {
     border-color: ${({ theme }) => theme.destaque2};
     color: ${({ theme }) => theme.destaque2};
   }
@@ -305,7 +270,7 @@ export const Pontinho = styled.button`
   cursor: pointer;
   transition: width 0.3s ease, background 0.3s ease;
 
-  html[data-area='dev'] & {
+  html[data-area="dev"] & {
     background: ${({ theme, $ativo }) =>
       $ativo ? theme.destaque2 : theme.borda};
   }

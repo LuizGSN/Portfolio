@@ -16,7 +16,7 @@ import {
 import {
   SecaoProjetos,
   SubtituloProjetos,
-  Trilha,
+  Palco,
   Janela,
   BarraJanela,
   CapaProjeto,
@@ -34,16 +34,20 @@ import {
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
 
-// Carrossel coverflow (aprovado em 14/12/2026, mesmo padrão das
-// Habilidades): três janelas do Sistema padronizadas — mesma
-// estrutura, altura e espaçamento. A central fica maior e em
-// destaque; as das pontas, menores, apagadas e atrás, no celular e
-// no computador. Gira por deslize/arrasto, toque no card lateral,
-// setas e pontinhos, em ciclo. Sem selos, sem contadores e sem os
-// blocos longos de case: capa, descrição curta, stack em chips e
-// botões, clicáveis só no card central. O jogo de cores é sempre a
-// mesma lógica: azul (FinanceTrack / Keeg Store) e roxo (TaskTrack),
-// com os controles acompanhando o perfil do hero.
+// Seção de Projetos reescrita do zero em 14/12/2026, após o giro
+// do coverflow bugar no iPhone (Brave e Safari). A versão anterior
+// acumulou remendos: centralização dentro do transform animado,
+// transition e keyframes concorrendo no mesmo card e estado de
+// cruzamento calculado via ref durante o render.
+//
+// Esta versão é mínima de propósito:
+// - o card é centralizado por left/top + margens negativas fixas,
+//   fora do transform;
+// - o transform só desloca para a ponta e escala, com uma única
+//   transition de transform + opacity;
+// - o card que troca de ponta aparece direto na ponta nova, sem
+//   animação nenhuma (não atravessa a tela);
+// - estado: só o índice ativo e a trava de giro.
 const iconesTecnologias = {
   JavaScript: <SiJavascript />,
   React: <SiReact />,
@@ -104,63 +108,58 @@ const projetos = [
   },
 ];
 
-const TOTAL_JANELAS = projetos.length;
+const TOTAL = projetos.length;
+
+// Posição de cada card em relação ao ativo, em ciclo:
+// -1 = ponta esquerda, 0 = centro, 1 = ponta direita.
+function posicaoDe(indice, ativa) {
+  const diferenca = (((indice - ativa) % TOTAL) + TOTAL) % TOTAL;
+  return diferenca === TOTAL - 1 ? -1 : diferenca;
+}
 
 export default function Projetos() {
   const [ativa, setAtiva] = useState(0);
-  const arrastoRef = useRef(null);
-  // Trava de giro: cliques repetidos nas setas reiniciavam a
-  // transição no meio e o WebKit perdia a posição dos cards
-  // (fantasmas no vídeo de 14/12/2026). Um giro por vez, até a
-  // transição de 0,45s terminar.
+  // Card que trocou de ponta no último giro: ele não anima, aparece
+  // direto atrás do central. Guardado junto do giro, sem ref lida
+  // durante o render.
+  const [semAnimacao, setSemAnimacao] = useState(-1);
   const girandoRef = useRef(false);
   const travaRef = useRef(null);
-  useEffect(() => () => clearTimeout(travaRef.current), []);
+  const inicioToqueRef = useRef(null);
   const arrastouRef = useRef(false);
 
-  // Coverflow em ciclo: girar passa do último para o primeiro e
-  // vice-versa. A posição de cada janela é -1 (ponta esquerda),
-  // 0 (centro, maior) ou 1 (ponta direita).
+  useEffect(() => () => clearTimeout(travaRef.current), []);
+
   const irPara = (indice) => {
     if (girandoRef.current) return;
-    const destino =
-      ((indice % TOTAL_JANELAS) + TOTAL_JANELAS) % TOTAL_JANELAS;
+    const destino = ((indice % TOTAL) + TOTAL) % TOTAL;
     if (destino === ativa) return;
+
+    // Quem estava numa ponta e vai para a outra (salto de 2) é o
+    // único card sem animação neste giro.
+    let cruzando = -1;
+    for (let i = 0; i < TOTAL; i += 1) {
+      if (Math.abs(posicaoDe(i, destino) - posicaoDe(i, ativa)) > 1) {
+        cruzando = i;
+      }
+    }
+
     girandoRef.current = true;
     travaRef.current = setTimeout(() => {
       girandoRef.current = false;
     }, 480);
+    setSemAnimacao(cruzando);
     setAtiva(destino);
   };
 
-  const posicaoDe = (indice) =>
-    ((((indice - ativa + 1) % TOTAL_JANELAS) + TOTAL_JANELAS) %
-      TOTAL_JANELAS) -
-    1;
-
-  // Card que troca de ponta no giro em ciclo (salto maior que 1):
-  // ele cruza por trás sumindo e reaparecendo, em vez de varrer a
-  // seção animando de uma ponta à outra.
-  const posicoesAnterioresRef = useRef(null);
-  const posicoes = Array.from({ length: TOTAL_JANELAS }, (_, i) => posicaoDe(i));
-  const cruzandoDe = (indice) => {
-    const anteriores = posicoesAnterioresRef.current;
-    if (!anteriores) return 0;
-    const salto = posicoes[indice] - anteriores[indice];
-    return Math.abs(salto) > 1 ? Math.sign(salto) : 0;
-  };
-  useEffect(() => {
-    posicoesAnterioresRef.current = posicoes;
-  });
-
   const aoPressionar = (evento) => {
-    arrastoRef.current = evento.clientX;
+    inicioToqueRef.current = evento.clientX;
   };
 
   const aoSoltar = (evento) => {
-    if (arrastoRef.current === null) return;
-    const deslocamento = evento.clientX - arrastoRef.current;
-    arrastoRef.current = null;
+    if (inicioToqueRef.current === null) return;
+    const deslocamento = evento.clientX - inicioToqueRef.current;
+    inicioToqueRef.current = null;
     if (Math.abs(deslocamento) < 40) return;
     arrastouRef.current = true;
     irPara(ativa + (deslocamento < 0 ? 1 : -1));
@@ -178,7 +177,7 @@ export default function Projetos() {
         Projetos pessoais de desenvolvimento web.
       </SubtituloProjetos>
 
-      <Trilha
+      <Palco
         role="group"
         aria-roledescription="carrossel"
         aria-label="Projetos"
@@ -186,7 +185,7 @@ export default function Projetos() {
         onPointerDown={aoPressionar}
         onPointerUp={aoSoltar}
         onPointerCancel={() => {
-          arrastoRef.current = null;
+          inicioToqueRef.current = null;
         }}
         onKeyDown={aoTeclar}
         onClickCapture={(evento) => {
@@ -197,68 +196,72 @@ export default function Projetos() {
           }
         }}
       >
-        {projetos.map((projeto, indice) => (
-          <Janela
-            key={projeto.id}
-            $tom={projeto.tom}
-            $posicao={posicoes[indice]}
-            $cruzando={cruzandoDe(indice)}
-            onClick={() => irPara(indice)}
-          >
-            <BarraJanela $tom={projeto.tom}>
-              <span aria-hidden="true">[!]</span>
-              <strong>{projeto.titulo}</strong>
-            </BarraJanela>
-            <CapaProjeto>
-              <ImagemProjeto
-                src={projeto.imagem}
-                alt={projeto.titulo}
-                loading="eager"
-                decoding="async"
-                draggable={false}
-              />
-            </CapaProjeto>
-            <CorpoJanela>
-              <DescricaoProjeto>
-                <strong>{projeto.destaque}</strong>
-                {projeto.descricao}
-              </DescricaoProjeto>
-              <TagsTecnologia>
-                {projeto.tecnologias.map((tech) => (
-                  <TagTecnologia key={tech} $tom={projeto.tom}>
-                    {iconesTecnologias[tech]}
-                    <span>{tech}</span>
-                  </TagTecnologia>
-                ))}
-              </TagsTecnologia>
-              <BotoesAcao>
-                <BotaoLink
-                  href={projeto.linkDemo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  $tom={projeto.tom}
-                  $central={posicoes[indice] === 0}
-                  tabIndex={posicoes[indice] === 0 ? 0 : -1}
-                  aria-hidden={posicoes[indice] !== 0 || undefined}
-                >
-                  <FiExternalLink /> Ver projeto
-                </BotaoLink>
-                <BotaoLink
-                  href={projeto.linkRepositorio}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  $tom={projeto.tom}
-                  $central={posicoes[indice] === 0}
-                  tabIndex={posicoes[indice] === 0 ? 0 : -1}
-                  aria-hidden={posicoes[indice] !== 0 || undefined}
-                >
-                  <FiGithub /> GitHub
-                </BotaoLink>
-              </BotoesAcao>
-            </CorpoJanela>
-          </Janela>
-        ))}
-      </Trilha>
+        {projetos.map((projeto, indice) => {
+          const posicao = posicaoDe(indice, ativa);
+          const central = posicao === 0;
+          return (
+            <Janela
+              key={projeto.id}
+              $tom={projeto.tom}
+              $posicao={posicao}
+              $semAnimacao={indice === semAnimacao}
+              onClick={() => irPara(indice)}
+            >
+              <BarraJanela $tom={projeto.tom}>
+                <span aria-hidden="true">[!]</span>
+                <strong>{projeto.titulo}</strong>
+              </BarraJanela>
+              <CapaProjeto>
+                <ImagemProjeto
+                  src={projeto.imagem}
+                  alt={projeto.titulo}
+                  loading="eager"
+                  decoding="async"
+                  draggable={false}
+                />
+              </CapaProjeto>
+              <CorpoJanela>
+                <DescricaoProjeto>
+                  <strong>{projeto.destaque}</strong>
+                  {projeto.descricao}
+                </DescricaoProjeto>
+                <TagsTecnologia>
+                  {projeto.tecnologias.map((tech) => (
+                    <TagTecnologia key={tech} $tom={projeto.tom}>
+                      {iconesTecnologias[tech]}
+                      <span>{tech}</span>
+                    </TagTecnologia>
+                  ))}
+                </TagsTecnologia>
+                <BotoesAcao>
+                  <BotaoLink
+                    href={projeto.linkDemo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    $tom={projeto.tom}
+                    $central={central}
+                    tabIndex={central ? 0 : -1}
+                    aria-hidden={!central || undefined}
+                  >
+                    <FiExternalLink /> Ver projeto
+                  </BotaoLink>
+                  <BotaoLink
+                    href={projeto.linkRepositorio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    $tom={projeto.tom}
+                    $central={central}
+                    tabIndex={central ? 0 : -1}
+                    aria-hidden={!central || undefined}
+                  >
+                    <FiGithub /> GitHub
+                  </BotaoLink>
+                </BotoesAcao>
+              </CorpoJanela>
+            </Janela>
+          );
+        })}
+      </Palco>
 
       <Controles>
         <BotaoControle
