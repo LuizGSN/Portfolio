@@ -1,4 +1,4 @@
-import styled, { keyframes } from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 
 // Carrossel coverflow de Projetos (aprovado em 14/12/2026, mesmo
 // padrão das Habilidades): três janelas do Sistema padronizadas —
@@ -118,10 +118,10 @@ export const Janela = styled.article`
      outro lado, sem varrer a seção. */
   ${({ $cruzando }) =>
     $cruzando &&
-    `
-    animation: ${$cruzando > 0 ? cruzarParaDireita : cruzarParaEsquerda}
-      0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  `}
+    css`
+      animation: ${$cruzando > 0 ? cruzarParaDireita : cruzarParaEsquerda}
+        0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    `}
 
   @media (min-width: 860px) {
     --deslocamento: 82%;
