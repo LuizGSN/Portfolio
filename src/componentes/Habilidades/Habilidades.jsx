@@ -1,14 +1,19 @@
-import { useRef, useState } from 'react';
 import {
   SecaoHabilidades,
-  Abas,
-  BotaoAba,
-  PainelAba,
-  ListaSkills,
-  ListaSoftSkills,
-  ItemSkill,
-  GridHardSkills,
-  IconeHardSkill,
+  Subtitulo,
+  JanelaInventario,
+  BarraJanela,
+  Grupo,
+  CabecalhoGrupo,
+  TituloGrupo,
+  SeloGrupo,
+  DescricaoGrupo,
+  GradeItens,
+  ItemInventario,
+  Subgrupo,
+  TituloSubgrupo,
+  ListaEvidencias,
+  ItemEvidencia,
 } from './estilos';
 import {
   SiJavascript,
@@ -29,8 +34,6 @@ import {
   FaUsers,
   FaComments,
   FaLightbulb,
-  FaBrain,
-  FaSyncAlt,
   FaClock,
   FaTicketAlt,
   FaSitemap,
@@ -45,135 +48,155 @@ import {
 } from 'react-icons/fa';
 import TituloSecao from '../TituloSecao';
 
-const abas = [
-  { id: 'soft', rotulo: 'Soft Skills' },
-  { id: 'hard', rotulo: 'Hard Skills' },
-  { id: 'suporte', rotulo: 'Suporte & Infraestrutura' },
+// Inventário enxuto (aprovado em 14/12/2026): janela única, sem abas —
+// tudo visível numa varredura. Suporte primeiro e em destaque,
+// desenvolvimento agrupado por camada e soft skills só com evidência.
+// O destaque acompanha o perfil escolhido no hero via
+// html[data-area='dev'] (azul suporte / roxo desenvolvedor).
+const suporteSkills = [
+  { nome: 'GLPI', icone: <FaTicketAlt /> },
+  { nome: 'Active Directory', icone: <FaSitemap /> },
+  { nome: 'Microsoft 365', icone: <FaMicrosoft /> },
+  { nome: 'SLA', icone: <FaFileContract /> },
+  { nome: 'Acesso Remoto', icone: <FaDesktop /> },
+  { nome: 'Redes / Wi-Fi', icone: <FaWifi /> },
+  { nome: 'Impressoras', icone: <FaPrint /> },
+  { nome: 'Backup e Restauração', icone: <FaDatabase /> },
+  { nome: 'Inventário / Patrimônio', icone: <FaBoxes /> },
+];
+
+const desenvolvimento = [
+  {
+    titulo: 'Front-end',
+    itens: [
+      { nome: 'JavaScript', icone: <SiJavascript /> },
+      { nome: 'React', icone: <SiReact /> },
+      { nome: 'Vite', icone: <SiVite /> },
+      { nome: 'HTML5', icone: <SiHtml5 /> },
+      { nome: 'CSS3', icone: <FaCss3 /> },
+      { nome: 'Tailwind CSS', icone: <SiTailwindcss /> },
+      { nome: 'Styled Components', icone: <SiStyledcomponents /> },
+    ],
+  },
+  {
+    titulo: 'Back-end e dados',
+    itens: [
+      { nome: 'Node.js', icone: <SiNodedotjs /> },
+      { nome: 'Express', icone: <SiExpress /> },
+      { nome: 'PostgreSQL', icone: <SiPostgresql /> },
+    ],
+  },
+  {
+    titulo: 'Ferramentas e deploy',
+    itens: [
+      { nome: 'Docker', icone: <SiDocker /> },
+      { nome: 'Git', icone: <SiGit /> },
+      { nome: 'GitHub', icone: <SiGithub /> },
+      { nome: 'Vercel', icone: <SiVercel /> },
+    ],
+  },
+];
+
+const evidencias = [
+  {
+    nome: 'Gestão de tempo e priorização',
+    icone: <FaClock />,
+    prova: '1.016 chamados resolvidos, 100% dentro do SLA em 6 meses de operação.',
+  },
+  {
+    nome: 'Comunicação clara',
+    icone: <FaComments />,
+    prova: 'Atendimento remoto a usuários todos os dias — e inglês fluente (diploma CNA).',
+  },
+  {
+    nome: 'Resolução de problemas',
+    icone: <FaLightbulb />,
+    prova: 'Diagnóstico de chamados no suporte e, nos projetos, migração da Keeg Store de API fora do ar sem derrubar a loja.',
+  },
+  {
+    nome: 'Trabalho em equipe',
+    icone: <FaUsers />,
+    prova: 'Mentoria de novos agentes no Itaú e +47% de satisfação dos clientes atendidos.',
+  },
 ];
 
 function Habilidades() {
-  const [abaAtiva, setAbaAtiva] = useState('soft');
-  const botoesRef = useRef([]);
-
-  const hardSkills = [
-    { nome: 'JavaScript', icone: <SiJavascript /> },
-    { nome: 'React', icone: <SiReact /> },
-    { nome: 'Vite', icone: <SiVite /> },
-    { nome: 'Node.js', icone: <SiNodedotjs /> },
-    { nome: 'Express', icone: <SiExpress /> },
-    { nome: 'PostgreSQL', icone: <SiPostgresql /> },
-    { nome: 'Tailwind CSS', icone: <SiTailwindcss /> },
-    { nome: 'Styled Components', icone: <SiStyledcomponents /> },
-    { nome: 'Docker', icone: <SiDocker /> },
-    { nome: 'Vercel', icone: <SiVercel /> },
-    { nome: 'HTML5', icone: <SiHtml5 /> },
-    { nome: 'CSS3', icone: <FaCss3 /> },
-    { nome: 'Git', icone: <SiGit /> },
-    { nome: 'GitHub', icone: <SiGithub /> },
-  ];
-
-  const softSkills = [
-    { nome: 'Trabalho em Equipe', icone: <FaUsers /> },
-    { nome: 'Comunicação Clara', icone: <FaComments /> },
-    { nome: 'Resolução de Problemas', icone: <FaLightbulb /> },
-    { nome: 'Pensamento Crítico', icone: <FaBrain /> },
-    { nome: 'Adaptabilidade', icone: <FaSyncAlt /> },
-    { nome: 'Gestão de Tempo', icone: <FaClock /> },
-  ];
-
-  const suporteSkills = [
-    { nome: 'GLPI', icone: <FaTicketAlt /> },
-    { nome: 'Active Directory', icone: <FaSitemap /> },
-    { nome: 'SLA', icone: <FaFileContract /> },
-    { nome: 'Microsoft 365', icone: <FaMicrosoft /> },
-    { nome: 'Redes/Wi-Fi', icone: <FaWifi /> },
-    { nome: 'Backup e Restauração', icone: <FaDatabase /> },
-    { nome: 'Inventário/Patrimônio', icone: <FaBoxes /> },
-    { nome: 'Acesso Remoto', icone: <FaDesktop /> },
-    { nome: 'Impressoras', icone: <FaPrint /> },
-  ];
-
-  const aoTeclarAba = (evento, indice) => {
-    let proximo = null;
-    if (evento.key === 'ArrowRight') proximo = (indice + 1) % abas.length;
-    if (evento.key === 'ArrowLeft') proximo = (indice - 1 + abas.length) % abas.length;
-    if (proximo === null) return;
-    evento.preventDefault();
-    setAbaAtiva(abas[proximo].id);
-    botoesRef.current[proximo]?.focus();
-  };
-
   return (
     <SecaoHabilidades id="habilidades">
       <TituloSecao>Minhas Habilidades</TituloSecao>
-      <Abas role="tablist" aria-label="Grupos de habilidades">
-        {abas.map((aba, indice) => (
-          <BotaoAba
-            key={aba.id}
-            ref={(elemento) => {
-              botoesRef.current[indice] = elemento;
-            }}
-            role="tab"
-            id={`aba-${aba.id}`}
-            aria-selected={abaAtiva === aba.id}
-            aria-controls={`painel-${aba.id}`}
-            tabIndex={abaAtiva === aba.id ? 0 : -1}
-            $ativo={abaAtiva === aba.id}
-            onClick={() => setAbaAtiva(aba.id)}
-            onKeyDown={(evento) => aoTeclarAba(evento, indice)}
-          >
-            {aba.rotulo}
-          </BotaoAba>
-        ))}
-      </Abas>
+      <Subtitulo>
+        Uma janela só, sem abas: tudo visível numa varredura. Suporte primeiro,
+        desenvolvimento agrupado e soft skills só com evidência.
+      </Subtitulo>
 
-      <PainelAba
-        role="tabpanel"
-        id="painel-soft"
-        aria-labelledby="aba-soft"
-        hidden={abaAtiva !== 'soft'}
-      >
-        <ListaSoftSkills>
-          {softSkills.map((skill) => (
-            <ItemSkill key={skill.nome}>
-              {skill.icone}
-              <span>{skill.nome}</span>
-            </ItemSkill>
-          ))}
-        </ListaSoftSkills>
-      </PainelAba>
+      <JanelaInventario>
+        <BarraJanela>
+          <span aria-hidden="true">[!]</span>
+          <strong>Inventário de habilidades</strong>
+          <small>Sem abas · tudo à vista</small>
+        </BarraJanela>
 
-      <PainelAba
-        role="tabpanel"
-        id="painel-hard"
-        aria-labelledby="aba-hard"
-        hidden={abaAtiva !== 'hard'}
-      >
-        <GridHardSkills>
-          {hardSkills.map((skill) => (
-            <IconeHardSkill key={skill.nome} title={skill.nome}>
-              {skill.icone}
-              <span>{skill.nome}</span>
-            </IconeHardSkill>
-          ))}
-        </GridHardSkills>
-      </PainelAba>
+        <Grupo $destaque="suporte">
+          <CabecalhoGrupo>
+            <TituloGrupo>Suporte &amp; Infraestrutura</TituloGrupo>
+            <SeloGrupo>Seu posicionamento</SeloGrupo>
+          </CabecalhoGrupo>
+          <DescricaoGrupo>
+            O que a vaga de suporte remoto procura — primeiro, maior e sem clique pra revelar.
+          </DescricaoGrupo>
+          <GradeItens>
+            {suporteSkills.map((skill) => (
+              <ItemInventario key={skill.nome}>
+                {skill.icone}
+                <span>{skill.nome}</span>
+              </ItemInventario>
+            ))}
+          </GradeItens>
+        </Grupo>
 
-      <PainelAba
-        role="tabpanel"
-        id="painel-suporte"
-        aria-labelledby="aba-suporte"
-        hidden={abaAtiva !== 'suporte'}
-      >
-        <ListaSkills>
-          {suporteSkills.map((skill) => (
-            <ItemSkill key={skill.nome}>
-              {skill.icone}
-              <span>{skill.nome}</span>
-            </ItemSkill>
+        <Grupo $destaque="dev">
+          <CabecalhoGrupo>
+            <TituloGrupo>Desenvolvimento</TituloGrupo>
+            <SeloGrupo $roxo>Full Stack</SeloGrupo>
+          </CabecalhoGrupo>
+          <DescricaoGrupo>
+            Agrupado por camada, pra deixar claro o que é base e o que é ferramenta — sem 14 itens no mesmo peso.
+          </DescricaoGrupo>
+          {desenvolvimento.map((subgrupo) => (
+            <Subgrupo key={subgrupo.titulo}>
+              <TituloSubgrupo>{subgrupo.titulo}</TituloSubgrupo>
+              <GradeItens>
+                {subgrupo.itens.map((skill) => (
+                  <ItemInventario key={skill.nome}>
+                    {skill.icone}
+                    <span>{skill.nome}</span>
+                  </ItemInventario>
+                ))}
+              </GradeItens>
+            </Subgrupo>
           ))}
-        </ListaSkills>
-      </PainelAba>
+        </Grupo>
+
+        <Grupo>
+          <CabecalhoGrupo>
+            <TituloGrupo>Como eu trabalho</TituloGrupo>
+          </CabecalhoGrupo>
+          <DescricaoGrupo>
+            Soft skill sem prova é enfeite — aqui cada uma vem com o fato que sustenta.
+          </DescricaoGrupo>
+          <ListaEvidencias>
+            {evidencias.map((item) => (
+              <ItemEvidencia key={item.nome}>
+                {item.icone}
+                <div>
+                  <strong>{item.nome}</strong>
+                  <p>{item.prova}</p>
+                </div>
+              </ItemEvidencia>
+            ))}
+          </ListaEvidencias>
+        </Grupo>
+      </JanelaInventario>
     </SecaoHabilidades>
   );
 }
