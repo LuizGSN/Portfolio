@@ -1,31 +1,7 @@
+import { useRef, useState } from "react";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
-import { FaCss3 } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import {
-  SecaoProjetos,
-  SubtituloProjetos,
-  GradeProjetos,
-  CartaoProjeto,
-  ImagemContainer,
-  NumeroProjeto,
-  ImagemProjeto,
-  InfoProjeto,
-  CabecalhoProjeto,
-  TipoProjeto,
-  TituloProjeto,
-  BlocosEstudo,
-  BlocoEstudo,
-  TituloBloco,
-  TextoBloco,
-  NotaProjeto,
-  TagsTecnologia,
-  TagTecnologia,
-  BotoesAcao,
-  BotaoLink,
-} from "./estilos";
-import TituloSecao from "../TituloSecao";
-
-import {
-  SiHtml5,
   SiJavascript,
   SiReact,
   SiStyledcomponents,
@@ -36,190 +12,212 @@ import {
   SiPostgresql,
   SiDocker,
   SiVite,
-  SiRender,
-  SiVercel,
-  SiJsonwebtokens,
 } from "react-icons/si";
+import {
+  SecaoProjetos,
+  SubtituloProjetos,
+  Trilha,
+  Janela,
+  BarraJanela,
+  CapaProjeto,
+  ImagemProjeto,
+  CorpoJanela,
+  DescricaoProjeto,
+  TagsTecnologia,
+  TagTecnologia,
+  BotoesAcao,
+  BotaoLink,
+  Controles,
+  BotaoControle,
+  Pontinhos,
+  Pontinho,
+} from "./estilos";
+import TituloSecao from "../TituloSecao";
 
-const Tecnologia = ({ nome }) => {
-  const iconesTecnologias = {
-    HTML5: <SiHtml5 />,
-    CSS3: <FaCss3 />,
-    JavaScript: <SiJavascript />,
-    React: <SiReact />,
-    "React 19": <SiReact />,
-    "Styled Components": <SiStyledcomponents />,
-    "Tailwind CSS": <SiTailwindcss />,
-    "React Router": <SiReactrouter />,
-    "Node.js": <SiNodedotjs />,
-    Express: <SiExpress />,
-    "Express 5": <SiExpress />,
-    PostgreSQL: <SiPostgresql />,
-    "PostgreSQL 18": <SiPostgresql />,
-    Docker: <SiDocker />,
-    Vite: <SiVite />,
-    Render: <SiRender />,
-    Vercel: <SiVercel />,
-    JWT: <SiJsonwebtokens />,
-    // Recharts, Neon, Docker Compose e API DummyJSON não têm ícone no
-    // Simple Icons: a tag sai só com o texto.
-  };
-
-  return (
-    <TagTecnologia>
-      {iconesTecnologias[nome]}
-      <span>{nome}</span>
-    </TagTecnologia>
-  );
-};
-
-const ProjetoCard = ({ projeto }) => {
-  return (
-    <CartaoProjeto>
-      <ImagemContainer>
-        <NumeroProjeto>{projeto.numero}</NumeroProjeto>
-        <ImagemProjeto
-          src={projeto.imagem}
-          alt={projeto.titulo}
-          loading="lazy"
-        />
-      </ImagemContainer>
-      <InfoProjeto>
-        <CabecalhoProjeto>
-          <TipoProjeto>{projeto.tipo}</TipoProjeto>
-          <TituloProjeto>{projeto.titulo}</TituloProjeto>
-        </CabecalhoProjeto>
-        <BlocosEstudo>
-          <BlocoEstudo>
-            <TituloBloco>O problema</TituloBloco>
-            <TextoBloco>{projeto.problema}</TextoBloco>
-          </BlocoEstudo>
-          <BlocoEstudo>
-            <TituloBloco>O que eu fiz</TituloBloco>
-            <TextoBloco>{projeto.feito}</TextoBloco>
-          </BlocoEstudo>
-          <BlocoEstudo>
-            <TituloBloco>Resultado</TituloBloco>
-            <TextoBloco>{projeto.resultado}</TextoBloco>
-          </BlocoEstudo>
-        </BlocosEstudo>
-        {projeto.nota && <NotaProjeto>{projeto.nota}</NotaProjeto>}
-        <TagsTecnologia>
-          {projeto.tecnologias.map((tech) => (
-            <Tecnologia key={tech} nome={tech} />
-          ))}
-        </TagsTecnologia>
-        <BotoesAcao>
-          {projeto.linkDemo && (
-            <BotaoLink
-              href={projeto.linkDemo}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FiExternalLink /> Projeto
-            </BotaoLink>
-          )}
-          {projeto.linkRepositorio && (
-            <BotaoLink
-              href={projeto.linkRepositorio}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FiGithub /> GitHub
-            </BotaoLink>
-          )}
-        </BotoesAcao>
-      </InfoProjeto>
-    </CartaoProjeto>
-  );
+// Carrossel enxuto de janelas (aprovado em 14/12/2026, mesmo padrão das
+// Habilidades): três janelas do Sistema padronizadas — mesma estrutura,
+// altura e espaçamento — deslizando no celular e lado a lado no
+// computador. Sem selos, sem contadores e sem os blocos longos de case:
+// capa, descrição curta, stack em chips e botões. O jogo de cores é
+// sempre a mesma lógica: azul (FinanceTrack / Keeg Store) e roxo
+// (TaskTrack), com os controles acompanhando o perfil do hero.
+const iconesTecnologias = {
+  JavaScript: <SiJavascript />,
+  React: <SiReact />,
+  "Styled Components": <SiStyledcomponents />,
+  "Tailwind CSS": <SiTailwindcss />,
+  "React Router": <SiReactrouter />,
+  "Node.js": <SiNodedotjs />,
+  Express: <SiExpress />,
+  PostgreSQL: <SiPostgresql />,
+  Docker: <SiDocker />,
+  Vite: <SiVite />,
+  // Recharts não tem ícone no Simple Icons: o chip sai só com o texto.
 };
 
 const projetos = [
   {
     id: 1,
-    numero: "01",
-    tipo: "Full Stack",
-    titulo: "FinanceTrack | App Financeiro Full Stack",
-    problema:
-      "Controlar receitas, despesas e investimentos em planilhas soltas não dá uma visão rápida de para onde o dinheiro está indo — e qualquer erro passa despercebido.",
-    feito:
-      "Construí a aplicação completa, do banco à interface: API em Node.js/Express com PostgreSQL, autenticação JWT, CRUD de receitas e despesas, controle de investimentos e dashboard com gráficos no front-end em React.",
-    resultado:
-      "Um app financeiro full stack publicado e funcional, com tema claro/escuro e conta demo aberta — qualquer pessoa testa em segundos, sem precisar se cadastrar.",
-    nota: "Conta demo: demo@financetrack.app / demo123456",
+    tom: "azul",
+    titulo: "FinanceTrack",
+    destaque: "Controle financeiro pessoal full stack",
+    descricao:
+      " — receitas, despesas, dashboard com analytics e investimentos, com login JWT e acesso demo.",
     imagem: "/imagens/FinanceTrack.png",
     tecnologias: [
-      "React 19",
+      "React",
       "Node.js",
       "Express",
       "PostgreSQL",
-      "JWT",
       "Tailwind CSS",
       "Recharts",
-      "Docker",
     ],
     linkRepositorio: "https://github.com/LuizGSN/FinanceTrack",
     linkDemo: "https://financetrack-rust.vercel.app",
   },
   {
     id: 2,
-    numero: "02",
-    tipo: "Full Stack",
-    titulo: "TaskTrack | Gerenciador de Tarefas Full Stack",
-    problema:
-      "Eu queria um gerenciador de tarefas direto ao ponto, com os dados persistidos de verdade em banco — não só salvos no navegador, como a maioria dos projetos de estudo.",
-    feito:
-      "Front-end em React 19 com Vite consumindo uma API própria em Node.js/Express 5, com PostgreSQL 18. Todo o ambiente sobe com um único comando via Docker Compose.",
-    resultado:
-      "Gerenciador funcional de ponta a ponta, com ambiente reproduzível: quem clona o projeto roda front, API e banco juntos, sem configurar nada na mão.",
-    nota: "O servidor pode levar até ~1 minuto para acordar na primeira visita",
+    tom: "roxo",
+    titulo: "TaskTrack",
+    destaque: "Gerenciamento de tarefas full stack",
+    descricao:
+      " — API REST, filtros de listagem, prioridade urgente e interface React com dark mode.",
     imagem: "/imagens/TaskTrack.png",
-    tecnologias: [
-      "React 19",
-      "Vite",
-      "Node.js",
-      "Express 5",
-      "PostgreSQL 18",
-      "Docker Compose",
-    ],
+    tecnologias: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Docker"],
     linkRepositorio: "https://github.com/LuizGSN/TaskTrack",
     linkDemo: "https://task-track-client.vercel.app",
   },
   {
     id: 3,
-    numero: "03",
-    tipo: "Frontend",
-    titulo: "Keeg Store | E-commerce Front-end",
-    problema:
-      "A loja consumia a Fake Store API, que saiu do ar (erro 523). Como o código não tratava a falha, o catálogo renderizava vazio, em silêncio — a loja parecia quebrada sem dizer o porquê.",
-    feito:
-      "Migrei todas as telas — Home, produtos, detalhes, carrinho e wishlist — para a API DummyJSON, adicionei mensagem de erro quando a requisição falha e corrigi o base path do Vite, que deixava o acesso direto a uma página de produto em branco.",
-    resultado:
-      "Loja de volta no ar, com catálogo, detalhes, carrinho e wishlist funcionando. E se a API cair de novo, o visitante vê um aviso claro em vez de uma página vazia.",
+    tom: "azul",
+    titulo: "Keeg Store",
+    destaque: "Loja virtual em React",
+    descricao:
+      " — catálogo de produtos, carrinho de compras, favoritos e navegação entre páginas.",
     imagem: "/imagens/Keeg-store.png",
-    tecnologias: [
-      "React",
-      "Styled Components",
-      "React Router",
-      "API DummyJSON",
-    ],
+    tecnologias: ["React", "JavaScript", "Styled Components", "React Router"],
     linkRepositorio: "https://github.com/LuizGSN/Keeg-store",
     linkDemo: "https://keeg-store.vercel.app",
   },
 ];
 
+const TOTAL_JANELAS = projetos.length;
+
 export default function Projetos() {
+  const trilhaRef = useRef(null);
+  const [ativa, setAtiva] = useState(0);
+
+  const irPara = (indice) => {
+    const trilha = trilhaRef.current;
+    if (!trilha) return;
+    const alvo = Math.max(0, Math.min(TOTAL_JANELAS - 1, indice));
+    const janela = trilha.children[alvo];
+    if (!janela) return;
+    const semMovimento = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    trilha.scrollTo({
+      left: janela.offsetLeft - trilha.offsetLeft,
+      behavior: semMovimento ? "auto" : "smooth",
+    });
+    setAtiva(alvo);
+  };
+
+  const aoRolar = () => {
+    const trilha = trilhaRef.current;
+    if (!trilha || trilha.scrollWidth <= trilha.clientWidth) return;
+    const passo = trilha.scrollWidth / TOTAL_JANELAS;
+    const indice = Math.round(trilha.scrollLeft / passo);
+    setAtiva(Math.max(0, Math.min(TOTAL_JANELAS - 1, indice)));
+  };
+
   return (
     <SecaoProjetos id="projetos">
       <TituloSecao>Meus Projetos</TituloSecao>
       <SubtituloProjetos>
         Projetos pessoais de desenvolvimento web.
       </SubtituloProjetos>
-      <GradeProjetos>
+
+      <Trilha ref={trilhaRef} onScroll={aoRolar}>
         {projetos.map((projeto) => (
-          <ProjetoCard key={projeto.id} projeto={projeto} />
+          <Janela key={projeto.id} $tom={projeto.tom}>
+            <BarraJanela $tom={projeto.tom}>
+              <span aria-hidden="true">[!]</span>
+              <strong>{projeto.titulo}</strong>
+            </BarraJanela>
+            <CapaProjeto>
+              <ImagemProjeto
+                src={projeto.imagem}
+                alt={projeto.titulo}
+                loading="lazy"
+              />
+            </CapaProjeto>
+            <CorpoJanela>
+              <DescricaoProjeto>
+                <strong>{projeto.destaque}</strong>
+                {projeto.descricao}
+              </DescricaoProjeto>
+              <TagsTecnologia>
+                {projeto.tecnologias.map((tech) => (
+                  <TagTecnologia key={tech} $tom={projeto.tom}>
+                    {iconesTecnologias[tech]}
+                    <span>{tech}</span>
+                  </TagTecnologia>
+                ))}
+              </TagsTecnologia>
+              <BotoesAcao>
+                <BotaoLink
+                  href={projeto.linkDemo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  $tom={projeto.tom}
+                >
+                  <FiExternalLink /> Ver projeto
+                </BotaoLink>
+                <BotaoLink
+                  href={projeto.linkRepositorio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  $tom={projeto.tom}
+                >
+                  <FiGithub /> GitHub
+                </BotaoLink>
+              </BotoesAcao>
+            </CorpoJanela>
+          </Janela>
         ))}
-      </GradeProjetos>
+      </Trilha>
+
+      <Controles>
+        <BotaoControle
+          type="button"
+          aria-label="Projeto anterior"
+          onClick={() => irPara(ativa - 1)}
+          disabled={ativa === 0}
+        >
+          <FaChevronLeft />
+        </BotaoControle>
+        <Pontinhos>
+          {projetos.map((projeto, indice) => (
+            <Pontinho
+              key={projeto.id}
+              type="button"
+              aria-label={`Ir para o projeto ${projeto.titulo}`}
+              aria-current={ativa === indice || undefined}
+              $ativo={ativa === indice}
+              onClick={() => irPara(indice)}
+            />
+          ))}
+        </Pontinhos>
+        <BotaoControle
+          type="button"
+          aria-label="Próximo projeto"
+          onClick={() => irPara(ativa + 1)}
+          disabled={ativa === TOTAL_JANELAS - 1}
+        >
+          <FaChevronRight />
+        </BotaoControle>
+      </Controles>
     </SecaoProjetos>
   );
 }

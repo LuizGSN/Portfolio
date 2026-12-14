@@ -1,10 +1,27 @@
 import styled from "styled-components";
 
+// Carrossel enxuto de Projetos, no mesmo padrão das Habilidades: três
+// janelas do Sistema padronizadas — mesma estrutura, altura, barra de
+// título, capa, espaçamentos e botões alinhados embaixo. O jogo de
+// cores é sempre a mesma lógica: azul (FinanceTrack / Keeg Store) e
+// roxo (TaskTrack), com os controles acompanhando o perfil do hero
+// via html[data-area='dev']. No celular as janelas deslizam com
+// scroll-snap e uma espiada da próxima; no computador, grade de três.
+const corte = (px) =>
+  `polygon(${px}px 0, 100% 0, 100% calc(100% - ${px}px), calc(100% - ${px}px) 100%, 0 100%, 0 ${px}px)`;
+
+const corDoTom = (theme, $tom) =>
+  $tom === "roxo" ? theme.destaque2 : theme.destaque;
+
+const brilhoDoTom = (theme, $tom) =>
+  $tom === "roxo" ? theme.brilhoRoxo : theme.brilhoVerde;
+
 export const SecaoProjetos = styled.section`
   padding: 6rem 5%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  overflow: hidden;
 `;
 
 export const SubtituloProjetos = styled.p`
@@ -16,60 +33,93 @@ export const SubtituloProjetos = styled.p`
   text-align: center;
 `;
 
-export const GradeProjetos = styled.div`
+export const Trilha = styled.div`
   width: 100%;
-  max-width: 1000px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
+  max-width: 1100px;
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.25rem 0.25rem 0.75rem;
 
-  @media (min-width: 820px) {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+
+  @media (min-width: 860px) {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
+    overflow: visible;
+    padding: 0.25rem 0 0.75rem;
   }
 `;
 
-export const CartaoProjeto = styled.article`
-  height: 100%;
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  overflow: hidden;
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme }) => theme.borda};
-  box-shadow: ${({ theme }) => theme.sombra};
+export const Janela = styled.article`
+  flex: 0 0 min(86%, 340px);
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  clip-path: ${corte(16)};
+  background: ${({ theme }) => theme.superficie};
+  border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
+  box-shadow: ${({ theme }) => theme.sombra};
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {
     transform: translateY(-4px);
-    border-color: ${({ theme }) => theme.destaque};
     box-shadow: ${({ theme }) => theme.sombraElevada};
   }
-`;
 
-export const ImagemContainer = styled.div`
-  height: 190px;
-  overflow: hidden;
-  position: relative;
-
-  @media (min-width: 481px) {
-    height: 220px;
+  @media (min-width: 860px) {
+    flex: none;
   }
 
-  @media (min-width: 820px) {
-    height: 190px;
-    min-height: 0;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 `;
 
-export const NumeroProjeto = styled.span`
-  position: absolute; top: 0.4rem; right: 0.9rem; z-index: 2;
+export const BarraJanela = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.1rem;
+  background: linear-gradient(
+    90deg,
+    ${({ theme, $tom }) => brilhoDoTom(theme, $tom)},
+    transparent 75%
+  );
+  border-bottom: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 3.4rem; font-weight: 700; line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px ${({ theme }) => theme.destaque};
-  text-shadow: 0 0 22px ${({ theme }) => theme.brilhoVerde};
-  pointer-events: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.texto};
+
+  span {
+    flex: none;
+    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    text-shadow: 0 0 12px ${({ theme, $tom }) => corDoTom(theme, $tom)};
+  }
+`;
+
+export const CapaProjeto = styled.div`
+  height: 148px;
+  flex: none;
+  overflow: hidden;
 `;
 
 export const ImagemProjeto = styled.img`
@@ -78,102 +128,52 @@ export const ImagemProjeto = styled.img`
   object-fit: cover;
   transition: transform 0.5s ease;
 
-  ${CartaoProjeto}:hover & {
+  ${Janela}:hover & {
     transform: scale(1.03);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    ${Janela}:hover & {
+      transform: none;
+    }
+  }
 `;
 
-export const InfoProjeto = styled.div`
-  padding: 1.25rem;
-  display: flex;
+export const CorpoJanela = styled.div`
   flex: 1;
-  flex-direction: column;
-
-  @media (min-width: 820px) {
-    padding: 1.35rem;
-  }
-`;
-
-export const TituloProjeto = styled.h3`
-  font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-bottom: 0;
-  color: ${({ theme }) => theme.texto};
-  line-height: 1.4;
-`;
-
-export const CabecalhoProjeto = styled.div`
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.75rem;
+  flex-direction: column;
+  padding: 1.1rem;
 `;
 
-export const TipoProjeto = styled.span`
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 0.25rem 0.65rem;
-  /* Carimbo inclinado da prévia (texto atual mantido) */
-  border-radius: 2px;
-  transform: rotate(-2deg);
-  background: ${({ theme }) => theme.brilhoRoxo};
-  border: 1.5px solid ${({ theme }) => theme.destaque2};
-  color: ${({ theme }) => theme.destaque2};
-  font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-`;
-
-export const BlocosEstudo = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-
-  @media (min-width: 820px) {
-    gap: 0.15rem;
-  }
-`;
-
-export const BlocoEstudo = styled.div`
-  margin-bottom: 0.75rem;
-`;
-
-export const TituloBloco = styled.h4`
-  font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 1rem;
-  font-weight: 600;
-  color: ${({ theme }) => theme.destaque};
-  margin-bottom: 0.3rem;
-`;
-
-export const TextoBloco = styled.p`
+export const DescricaoProjeto = styled.p`
+  min-height: 4.6rem;
+  margin: 0 0 1rem;
   color: ${({ theme }) => theme.textoSuave};
-  font-size: 0.88rem;
+  font-family: ${({ theme }) => theme.fonteCorpo};
+  font-size: 0.92rem;
   line-height: 1.55;
-`;
 
-export const NotaProjeto = styled.p`
-  color: ${({ theme }) => theme.textoSuave};
-  font-size: 0.85rem;
-  font-style: italic;
-  margin: 0.15rem 0 0.75rem;
+  strong {
+    color: ${({ theme }) => theme.texto};
+  }
 `;
 
 export const TagsTecnologia = styled.div`
   display: flex;
+  align-content: flex-start;
   gap: 0.4rem;
   flex-wrap: wrap;
+  min-height: 4.4rem;
 `;
 
 export const TagTecnologia = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  height: fit-content;
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
   border: 1px solid ${({ theme }) => theme.borda};
@@ -182,7 +182,7 @@ export const TagTecnologia = styled.span`
 
   svg {
     font-size: 1rem;
-    color: ${({ theme }) => theme.texto};
+    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
   }
 `;
 
@@ -208,81 +208,87 @@ export const BotaoLink = styled.a`
   transition: all 0.3s ease;
 
   &:hover {
-    border-color: ${({ theme }) => theme.destaque};
-    color: ${({ theme }) => theme.destaque};
+    border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
     transform: translateY(-2px);
   }
 
   svg {
     font-size: 1.1rem;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
 `;
 
-export const ControlesCarrossel = styled.div`
+export const Controles = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-top: 1.25rem;
+  margin-top: 0.5rem;
+
+  @media (min-width: 860px) {
+    display: none;
+  }
 `;
 
-export const BotaoSeta = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  border: 1px solid ${({ theme }) => theme.borda};
-  background: transparent;
-  color: ${({ theme }) => theme.texto};
-  font-size: 1.25rem;
+export const BotaoControle = styled.button`
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  clip-path: ${corte(9)};
+  background: ${({ theme }) => theme.superficie};
+  border: 1px solid ${({ theme }) => theme.destaque};
+  color: ${({ theme }) => theme.destaque};
+  font-size: 1rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: opacity 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 
-  &:hover {
-    border-color: ${({ theme }) => theme.destaque};
-    color: ${({ theme }) => theme.destaque};
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.destaque};
-    outline-offset: 2px;
+  html[data-area='dev'] & {
+    border-color: ${({ theme }) => theme.destaque2};
+    color: ${({ theme }) => theme.destaque2};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 `;
 
-export const Bolinhas = styled.div`
+export const Pontinhos = styled.div`
   display: flex;
-  gap: 0.5rem;
   align-items: center;
+  gap: 0.5rem;
 `;
 
-export const Bolinha = styled.button`
-  width: 0.65rem;
-  height: 0.65rem;
+export const Pontinho = styled.button`
+  width: ${({ $ativo }) => ($ativo ? "1.6rem" : "0.6rem")};
+  height: 0.6rem;
   padding: 0;
-  border-radius: 50%;
-  border: 1px solid
-    ${({ $ativo, theme }) => ($ativo ? theme.destaque : theme.borda)};
-  background: ${({ $ativo, theme }) =>
-    $ativo ? theme.destaque : "transparent"};
+  border: none;
+  border-radius: 999px;
+  background: ${({ theme, $ativo }) =>
+    $ativo ? theme.destaque : theme.borda};
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: width 0.3s ease, background 0.3s ease;
 
-  &:hover {
-    border-color: ${({ theme }) => theme.destaque};
+  html[data-area='dev'] & {
+    background: ${({ theme, $ativo }) =>
+      $ativo ? theme.destaque2 : theme.borda};
   }
 
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.destaque};
-    outline-offset: 2px;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
-`;
-
-export const Contador = styled.span`
-  color: ${({ theme }) => theme.textoSuave};
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-width: 3rem;
-  text-align: center;
 `;
