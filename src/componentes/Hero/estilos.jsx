@@ -25,15 +25,15 @@ const glitch = keyframes`
     clip-path: inset(0 0 0 0);
   }
   6% {
-    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(2px);
   }
   10% {
-    text-shadow: -4px 0 rgba(139, 92, 246, 0.9), 4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: -4px 0 rgba(191, 233, 255, 0.9), 4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(-2px);
   }
   14% {
-    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(2px);
   }
   18%, 41% {
@@ -42,17 +42,17 @@ const glitch = keyframes`
     clip-path: inset(0 0 0 0);
   }
   42% {
-    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(2px);
     clip-path: inset(12% 0 58% 0);
   }
   46% {
-    text-shadow: -4px 0 rgba(139, 92, 246, 0.9), 4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: -4px 0 rgba(191, 233, 255, 0.9), 4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(-2px);
     clip-path: inset(62% 0 8% 0);
   }
   50% {
-    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(2px);
     clip-path: inset(30% 0 40% 0);
   }
@@ -62,15 +62,15 @@ const glitch = keyframes`
     clip-path: inset(0 0 0 0);
   }
   74% {
-    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(2px);
   }
   78% {
-    text-shadow: -4px 0 rgba(139, 92, 246, 0.9), 4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: -4px 0 rgba(191, 233, 255, 0.9), 4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(-2px);
   }
   82% {
-    text-shadow: 4px 0 rgba(139, 92, 246, 0.9), -4px 0 rgba(61, 169, 252, 0.9);
+    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
     transform: translateX(2px);
   }
   86%, 100% {
@@ -143,7 +143,7 @@ export const TituloHero = styled.h1`
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.05;
-  /* Nome em gradiente branco→azul→roxo com sublinhado que se desenha,
+  /* Nome em gradiente branco→azul luminoso→azul-gelo com sublinhado que se desenha,
      como na prévia aprovada (o glitch anterior continua por cima).
      Tocar no nome redesenha a linha: o clique alterna $repetir e a
      animação do ::after troca de nome, reiniciando. */

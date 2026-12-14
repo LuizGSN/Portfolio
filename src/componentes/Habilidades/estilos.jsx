@@ -5,7 +5,7 @@ import styled, { css, keyframes } from 'styled-components';
 // espaçamentos e itens. A janela central fica maior e em destaque; as
 // das pontas, menores, apagadas e atrás, no celular e no computador.
 // Padrão de card do portfólio todo (aprovado 14/12/2026): as três
-// janelas são iguais, mescladas azul -> roxo em gradiente, sem
+// janelas são iguais, escuras com borda azul luminosa, sem
 // alternar cores. O destaque dos controles acompanha o perfil do
 // hero via html[data-area='dev'].
 const corte = (px) =>

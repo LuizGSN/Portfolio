@@ -45,7 +45,7 @@ function App() {
   // (ponteiro fino com hover): camada fixa com transform via rAF,
   // pointer-events none. No celular nada muda — o brilho do toque
   // continua só dentro da janela do hero. A cor acompanha o perfil
-  // escolhido (azul suporte / roxo dev) via html[data-area].
+  // escolhido (azul suporte / azul-gelo dev) via html[data-area].
   useEffect(() => {
     const luz = luzRef.current;
     if (!luz) return undefined;

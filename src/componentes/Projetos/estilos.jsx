@@ -11,7 +11,7 @@ import styled from "styled-components";
 //   backface-visibility ou filter no card;
 // - o card que troca de ponta aparece direto, sem transição.
 // Padrão de card do portfólio todo (aprovado 14/12/2026): os três
-// cards são iguais, mesclados azul -> roxo em gradiente. Botões
+// cards são iguais, escuros com borda azul luminosa (paleta Janela do Sistema). Botões
 // "Ver projeto"/"GitHub" ficam sobre a capa, translúcidos.
 
 export const SecaoProjetos = styled.section`
@@ -138,7 +138,7 @@ export const CapaProjeto = styled.div`
     position: absolute;
     inset: auto 0 0;
     height: 64px;
-    background: linear-gradient(180deg, transparent, rgba(5, 9, 20, 0.45));
+    background: linear-gradient(180deg, transparent, rgba(4, 7, 15, 0.45));
     pointer-events: none;
   }
 `;
@@ -219,7 +219,7 @@ export const BotaoLink = styled.a`
      (suavizado a pedido do Luiz). Blur leve (8px): translucidez
      sem custo pesado no WebKit; sombra mantém o texto legível. */
   background:
-    linear-gradient(135deg, rgba(61, 169, 252, 0.12), rgba(5, 9, 20, 0.28) 55%, rgba(139, 92, 246, 0.14)) padding-box,
+    linear-gradient(135deg, rgba(56, 182, 255, 0.12), rgba(4, 7, 15, 0.28) 55%, rgba(191, 233, 255, 0.10)) padding-box,
     ${({ theme }) => theme.cartaoBorda} border-box;
   border: 1px solid transparent;
   backdrop-filter: blur(8px) saturate(1.2);
@@ -228,7 +228,7 @@ export const BotaoLink = styled.a`
   font-weight: 600;
   font-size: 0.85rem;
   text-decoration: none;
-  text-shadow: 0 1px 8px rgba(5, 9, 20, 0.9);
+  text-shadow: 0 1px 8px rgba(4, 7, 15, 0.9);
   pointer-events: ${({ $central }) => ($central ? "auto" : "none")};
   transition: box-shadow 0.3s ease;
 

@@ -1,9 +1,9 @@
 import styled, { keyframes } from 'styled-components';
 
 const pulsarMarco = keyframes`
-  0% { box-shadow: 0 0 14px currentColor, 0 0 0 0 rgba(61, 169, 252, 0.55); }
-  70% { box-shadow: 0 0 14px currentColor, 0 0 0 11px rgba(61, 169, 252, 0); }
-  100% { box-shadow: 0 0 14px currentColor, 0 0 0 0 rgba(61, 169, 252, 0); }
+  0% { box-shadow: 0 0 14px currentColor, 0 0 0 0 rgba(56, 182, 255, 0.55); }
+  70% { box-shadow: 0 0 14px currentColor, 0 0 0 11px rgba(56, 182, 255, 0); }
+  100% { box-shadow: 0 0 14px currentColor, 0 0 0 0 rgba(56, 182, 255, 0); }
 `;
 
 export const SecaoExperiencia = styled.section`

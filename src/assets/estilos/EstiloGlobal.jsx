@@ -53,7 +53,7 @@ const EstiloGlobal = createGlobalStyle`
     to { opacity: 0.5; }
   }
 
-  /* Brilhos verde/roxo ao fundo (estilo Codewonders).
+  /* Brilhos azuis ao fundo.
      No celular os brilhos rolam junto com a página, ficam restritos ao
      topo (só decoram o Hero), com raio menor e encostados nos cantos,
      para nunca ficarem parados atrás de texto rolando e prejudicarem
@@ -109,11 +109,11 @@ const EstiloGlobal = createGlobalStyle`
     color: ${({ theme }) => theme.destaque};
     border: 1px solid transparent;
     background:
-      linear-gradient(165deg, rgba(61, 169, 252, 0.09), rgba(5, 18, 43, 0.45) 55%, rgba(139, 92, 246, 0.10)) padding-box,
+      linear-gradient(165deg, rgba(56, 182, 255, 0.09), rgba(4, 12, 28, 0.45) 55%, rgba(56, 182, 255, 0.05)) padding-box,
       ${({ theme }) => theme.cartaoBorda} border-box;
     box-shadow:
-      inset 0 0 26px rgba(61, 169, 252, 0.18),
-      inset 0 0 26px rgba(139, 92, 246, 0.16),
+      inset 0 0 26px rgba(56, 182, 255, 0.18),
+      inset 0 0 26px rgba(191, 233, 255, 0.10),
       inset 0 1px 0 rgba(190, 227, 255, 0.25);
     clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
     opacity: 0.2;
@@ -123,7 +123,7 @@ const EstiloGlobal = createGlobalStyle`
     will-change: transform, opacity;
   }
   /* Variante antiga azul/roxo alternada removida: janela de fundo
-     segue o mesmo card gradiente azul -> roxo do site todo. */
+     segue o mesmo card da paleta Janela do Sistema do site todo. */
   /* Barra de título da janela: faixa mais clara, [!] e losango */
   .janela-topo {
     display: flex;

@@ -6,9 +6,9 @@ import styled, { keyframes } from 'styled-components';
 // Em prefers-reduced-motion o pulso para (regra global) e a bolinha
 // continua visível.
 const pulsarAtividade = keyframes`
-  0% { box-shadow: 0 0 8px currentColor, 0 0 0 0 rgba(61, 169, 252, 0.55); }
-  70% { box-shadow: 0 0 8px currentColor, 0 0 0 9px rgba(61, 169, 252, 0); }
-  100% { box-shadow: 0 0 8px currentColor, 0 0 0 0 rgba(61, 169, 252, 0); }
+  0% { box-shadow: 0 0 8px currentColor, 0 0 0 0 rgba(56, 182, 255, 0.55); }
+  70% { box-shadow: 0 0 8px currentColor, 0 0 0 9px rgba(56, 182, 255, 0); }
+  100% { box-shadow: 0 0 8px currentColor, 0 0 0 0 rgba(56, 182, 255, 0); }
 `;
 
 const Ponto = styled.span`
