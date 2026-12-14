@@ -1,19 +1,20 @@
+import { useRef, useState } from 'react';
 import {
   SecaoHabilidades,
-  Subtitulo,
-  JanelaInventario,
+  Trilha,
+  Janela,
   BarraJanela,
-  Grupo,
-  CabecalhoGrupo,
-  TituloGrupo,
-  SeloGrupo,
-  DescricaoGrupo,
+  CorpoJanela,
   GradeItens,
   ItemInventario,
   Subgrupo,
   TituloSubgrupo,
   ListaEvidencias,
   ItemEvidencia,
+  Controles,
+  BotaoControle,
+  Pontinhos,
+  Pontinho,
 } from './estilos';
 import {
   SiJavascript,
@@ -23,11 +24,9 @@ import {
   SiExpress,
   SiPostgresql,
   SiTailwindcss,
-  SiStyledcomponents,
   SiDocker,
   SiVercel,
   SiHtml5,
-  SiGit,
   SiGithub,
 } from 'react-icons/si';
 import {
@@ -44,15 +43,17 @@ import {
   FaBoxes,
   FaDesktop,
   FaPrint,
-  FaCss3,
+  FaChevronLeft,
+  FaChevronRight,
 } from 'react-icons/fa';
 import TituloSecao from '../TituloSecao';
 
-// Inventário enxuto (aprovado em 14/12/2026): janela única, sem abas —
-// tudo visível numa varredura. Suporte primeiro e em destaque,
-// desenvolvimento agrupado por camada e soft skills só com evidência.
-// O destaque acompanha o perfil escolhido no hero via
-// html[data-area='dev'] (azul suporte / roxo desenvolvedor).
+// Carrossel enxuto de janelas (aprovado em 14/12/2026): três janelas
+// padronizadas — mesma estrutura, tamanho e espaçamento — deslizando no
+// celular e lado a lado no computador. Sem selos, sem contadores e sem
+// comentários: só o título do grupo e as habilidades. O jogo de cores
+// azul/roxo segue a mesma lógica em todas, e o destaque acompanha o
+// perfil escolhido no hero via html[data-area='dev'].
 const suporteSkills = [
   { nome: 'GLPI', icone: <FaTicketAlt /> },
   { nome: 'Active Directory', icone: <FaSitemap /> },
@@ -69,13 +70,11 @@ const desenvolvimento = [
   {
     titulo: 'Front-end',
     itens: [
-      { nome: 'JavaScript', icone: <SiJavascript /> },
       { nome: 'React', icone: <SiReact /> },
+      { nome: 'JavaScript', icone: <SiJavascript /> },
       { nome: 'Vite', icone: <SiVite /> },
-      { nome: 'HTML5', icone: <SiHtml5 /> },
-      { nome: 'CSS3', icone: <FaCss3 /> },
       { nome: 'Tailwind CSS', icone: <SiTailwindcss /> },
-      { nome: 'Styled Components', icone: <SiStyledcomponents /> },
+      { nome: 'HTML / CSS', icone: <SiHtml5 /> },
     ],
   },
   {
@@ -87,11 +86,10 @@ const desenvolvimento = [
     ],
   },
   {
-    titulo: 'Ferramentas e deploy',
+    titulo: 'Ferramentas',
     itens: [
       { nome: 'Docker', icone: <SiDocker /> },
-      { nome: 'Git', icone: <SiGit /> },
-      { nome: 'GitHub', icone: <SiGithub /> },
+      { nome: 'Git / GitHub', icone: <SiGithub /> },
       { nome: 'Vercel', icone: <SiVercel /> },
     ],
   },
@@ -99,104 +97,152 @@ const desenvolvimento = [
 
 const evidencias = [
   {
-    nome: 'Gestão de tempo e priorização',
+    nome: 'Priorização',
     icone: <FaClock />,
-    prova: '1.016 chamados resolvidos, 100% dentro do SLA em 6 meses de operação.',
+    prova: '1.016 chamados, 100% dentro do SLA',
   },
   {
-    nome: 'Comunicação clara',
+    nome: 'Comunicação',
     icone: <FaComments />,
-    prova: 'Atendimento remoto a usuários todos os dias — e inglês fluente (diploma CNA).',
+    prova: 'Atendimento remoto diário · inglês fluente',
   },
   {
     nome: 'Resolução de problemas',
     icone: <FaLightbulb />,
-    prova: 'Diagnóstico de chamados no suporte e, nos projetos, migração da Keeg Store de API fora do ar sem derrubar a loja.',
+    prova: 'Diagnóstico no suporte e nos projetos',
   },
   {
     nome: 'Trabalho em equipe',
     icone: <FaUsers />,
-    prova: 'Mentoria de novos agentes no Itaú e +47% de satisfação dos clientes atendidos.',
+    prova: 'Mentoria no Itaú · +47% de satisfação',
   },
 ];
 
+const TOTAL_JANELAS = 3;
+
 function Habilidades() {
+  const trilhaRef = useRef(null);
+  const [ativa, setAtiva] = useState(0);
+
+  const irPara = (indice) => {
+    const trilha = trilhaRef.current;
+    if (!trilha) return;
+    const alvo = Math.max(0, Math.min(TOTAL_JANELAS - 1, indice));
+    const janela = trilha.children[alvo];
+    if (!janela) return;
+    const semMovimento = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    trilha.scrollTo({
+      left: janela.offsetLeft - trilha.offsetLeft,
+      behavior: semMovimento ? 'auto' : 'smooth',
+    });
+    setAtiva(alvo);
+  };
+
+  const aoRolar = () => {
+    const trilha = trilhaRef.current;
+    if (!trilha || trilha.scrollWidth <= trilha.clientWidth) return;
+    const passo = trilha.scrollWidth / TOTAL_JANELAS;
+    const indice = Math.round(trilha.scrollLeft / passo);
+    setAtiva(Math.max(0, Math.min(TOTAL_JANELAS - 1, indice)));
+  };
+
   return (
     <SecaoHabilidades id="habilidades">
       <TituloSecao>Minhas Habilidades</TituloSecao>
-      <Subtitulo>
-        Uma janela só, sem abas: tudo visível numa varredura. Suporte primeiro,
-        desenvolvimento agrupado e soft skills só com evidência.
-      </Subtitulo>
 
-      <JanelaInventario>
-        <BarraJanela>
-          <span aria-hidden="true">[!]</span>
-          <strong>Inventário de habilidades</strong>
-          <small>Sem abas · tudo à vista</small>
-        </BarraJanela>
+      <Trilha ref={trilhaRef} onScroll={aoRolar}>
+        <Janela $tom="azul" $grupo="suporte">
+          <BarraJanela $tom="azul">
+            <span aria-hidden="true">[!]</span>
+            <strong>Suporte &amp; Infraestrutura</strong>
+          </BarraJanela>
+          <CorpoJanela>
+            <GradeItens>
+              {suporteSkills.map((skill) => (
+                <ItemInventario key={skill.nome} $tom="azul">
+                  {skill.icone}
+                  <span>{skill.nome}</span>
+                </ItemInventario>
+              ))}
+            </GradeItens>
+          </CorpoJanela>
+        </Janela>
 
-        <Grupo $destaque="suporte">
-          <CabecalhoGrupo>
-            <TituloGrupo>Suporte &amp; Infraestrutura</TituloGrupo>
-            <SeloGrupo>Seu posicionamento</SeloGrupo>
-          </CabecalhoGrupo>
-          <DescricaoGrupo>
-            O que a vaga de suporte remoto procura — primeiro, maior e sem clique pra revelar.
-          </DescricaoGrupo>
-          <GradeItens>
-            {suporteSkills.map((skill) => (
-              <ItemInventario key={skill.nome}>
-                {skill.icone}
-                <span>{skill.nome}</span>
-              </ItemInventario>
+        <Janela $tom="roxo" $grupo="dev">
+          <BarraJanela $tom="roxo">
+            <span aria-hidden="true">[!]</span>
+            <strong>Desenvolvimento</strong>
+          </BarraJanela>
+          <CorpoJanela>
+            {desenvolvimento.map((subgrupo) => (
+              <Subgrupo key={subgrupo.titulo}>
+                <TituloSubgrupo>{subgrupo.titulo}</TituloSubgrupo>
+                <GradeItens>
+                  {subgrupo.itens.map((skill) => (
+                    <ItemInventario key={skill.nome} $tom="roxo">
+                      {skill.icone}
+                      <span>{skill.nome}</span>
+                    </ItemInventario>
+                  ))}
+                </GradeItens>
+              </Subgrupo>
             ))}
-          </GradeItens>
-        </Grupo>
+          </CorpoJanela>
+        </Janela>
 
-        <Grupo $destaque="dev">
-          <CabecalhoGrupo>
-            <TituloGrupo>Desenvolvimento</TituloGrupo>
-            <SeloGrupo $roxo>Full Stack</SeloGrupo>
-          </CabecalhoGrupo>
-          <DescricaoGrupo>
-            Agrupado por camada, pra deixar claro o que é base e o que é ferramenta — sem 14 itens no mesmo peso.
-          </DescricaoGrupo>
-          {desenvolvimento.map((subgrupo) => (
-            <Subgrupo key={subgrupo.titulo}>
-              <TituloSubgrupo>{subgrupo.titulo}</TituloSubgrupo>
-              <GradeItens>
-                {subgrupo.itens.map((skill) => (
-                  <ItemInventario key={skill.nome}>
-                    {skill.icone}
-                    <span>{skill.nome}</span>
-                  </ItemInventario>
-                ))}
-              </GradeItens>
-            </Subgrupo>
+        <Janela $tom="azul">
+          <BarraJanela $tom="azul">
+            <span aria-hidden="true">[!]</span>
+            <strong>Como eu trabalho</strong>
+          </BarraJanela>
+          <CorpoJanela>
+            <ListaEvidencias>
+              {evidencias.map((item) => (
+                <ItemEvidencia key={item.nome} $tom="azul">
+                  {item.icone}
+                  <div>
+                    <strong>{item.nome}</strong>
+                    <p>{item.prova}</p>
+                  </div>
+                </ItemEvidencia>
+              ))}
+            </ListaEvidencias>
+          </CorpoJanela>
+        </Janela>
+      </Trilha>
+
+      <Controles>
+        <BotaoControle
+          type="button"
+          aria-label="Janela anterior"
+          onClick={() => irPara(ativa - 1)}
+          disabled={ativa === 0}
+        >
+          <FaChevronLeft />
+        </BotaoControle>
+        <Pontinhos>
+          {Array.from({ length: TOTAL_JANELAS }, (_, indice) => (
+            <Pontinho
+              key={indice}
+              type="button"
+              aria-label={`Ir para a janela ${indice + 1}`}
+              aria-current={ativa === indice || undefined}
+              $ativo={ativa === indice}
+              onClick={() => irPara(indice)}
+            />
           ))}
-        </Grupo>
-
-        <Grupo>
-          <CabecalhoGrupo>
-            <TituloGrupo>Como eu trabalho</TituloGrupo>
-          </CabecalhoGrupo>
-          <DescricaoGrupo>
-            Soft skill sem prova é enfeite — aqui cada uma vem com o fato que sustenta.
-          </DescricaoGrupo>
-          <ListaEvidencias>
-            {evidencias.map((item) => (
-              <ItemEvidencia key={item.nome}>
-                {item.icone}
-                <div>
-                  <strong>{item.nome}</strong>
-                  <p>{item.prova}</p>
-                </div>
-              </ItemEvidencia>
-            ))}
-          </ListaEvidencias>
-        </Grupo>
-      </JanelaInventario>
+        </Pontinhos>
+        <BotaoControle
+          type="button"
+          aria-label="Próxima janela"
+          onClick={() => irPara(ativa + 1)}
+          disabled={ativa === TOTAL_JANELAS - 1}
+        >
+          <FaChevronRight />
+        </BotaoControle>
+      </Controles>
     </SecaoHabilidades>
   );
 }

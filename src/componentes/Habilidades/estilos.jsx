@@ -1,38 +1,79 @@
 import styled from 'styled-components';
 
-// Inventário enxuto: uma janela única do Sistema, sem abas. O grupo em
-// destaque acompanha o perfil escolhido no hero — Suporte em azul,
-// Desenvolvedor em roxo (html[data-area='dev']) — sem esconder nada.
+// Carrossel enxuto: três janelas do Sistema padronizadas — mesma
+// estrutura, altura, barra de título, espaçamentos e itens. O jogo de
+// cores é sempre a mesma lógica: azul (Suporte / Como eu trabalho) e
+// roxo (Desenvolvimento), com o destaque acompanhando o perfil do hero
+// via html[data-area='dev']. No celular as janelas deslizam com
+// scroll-snap e uma espiada da próxima; no computador, grade de três.
 const corte = (px) =>
   `polygon(${px}px 0, 100% 0, 100% calc(100% - ${px}px), calc(100% - ${px}px) 100%, 0 100%, 0 ${px}px)`;
+
+const corDoTom = (theme, $tom) =>
+  $tom === 'roxo' ? theme.destaque2 : theme.destaque;
+
+const brilhoDoTom = (theme, $tom) =>
+  $tom === 'roxo' ? theme.brilhoRoxo : theme.brilhoVerde;
 
 export const SecaoHabilidades = styled.section`
   padding: 6rem 5%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  overflow: hidden;
 `;
 
-export const Subtitulo = styled.p`
-  max-width: 720px;
-  margin: -1.25rem 0 2rem;
-  text-align: center;
-  color: ${({ theme }) => theme.textoSuave};
-  font-family: ${({ theme }) => theme.fonteCorpo};
-  line-height: 1.6;
-`;
-
-export const JanelaInventario = styled.div`
+export const Trilha = styled.div`
   width: 100%;
-  max-width: 1000px;
-  clip-path: ${corte(18)};
-  background: ${({ theme }) => theme.superficie};
-  border: 1px solid ${({ theme }) => theme.borda};
-  box-shadow: ${({ theme }) => theme.sombra};
-  padding: 0 1.25rem 1.5rem;
+  max-width: 1100px;
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.25rem 0.25rem 0.75rem;
 
-  @media (min-width: 769px) {
-    padding: 0 2rem 2rem;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+
+  @media (min-width: 860px) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0.25rem 0 0.75rem;
+  }
+`;
+
+export const Janela = styled.article`
+  flex: 0 0 min(86%, 340px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  min-height: 540px;
+  clip-path: ${corte(16)};
+  background: ${({ theme }) => theme.superficie};
+  border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
+  box-shadow: ${({ theme }) => theme.sombra};
+  transition: opacity 0.4s ease;
+
+  ${({ $grupo }) =>
+    $grupo === 'suporte' &&
+    `
+    html[data-area='dev'] & {
+      opacity: 0.6;
+    }
+  `}
+
+  @media (min-width: 860px) {
+    flex: none;
+    min-height: 560px;
   }
 `;
 
@@ -40,138 +81,62 @@ export const BarraJanela = styled.div`
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  flex-wrap: wrap;
-  margin: 0 -1.25rem 1.5rem;
-  padding: 0.8rem 1.25rem;
-  background: linear-gradient(90deg, ${({ theme }) => theme.brilhoVerde}, transparent 70%);
-  border-bottom: 1px solid ${({ theme }) => theme.borda};
+  min-height: 3.25rem;
+  padding: 0.8rem 1.1rem;
+  background: linear-gradient(
+    90deg,
+    ${({ theme, $tom }) => brilhoDoTom(theme, $tom)},
+    transparent 75%
+  );
+  border-bottom: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   font-family: ${({ theme }) => theme.fonteDisplay};
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.texto};
-
-  span {
-    color: ${({ theme }) => theme.destaque};
-    font-weight: 700;
-    text-shadow: 0 0 12px ${({ theme }) => theme.destaque};
-  }
-
-  small {
-    margin-left: auto;
-    color: ${({ theme }) => theme.textoSuave};
-    font-family: ${({ theme }) => theme.fonteCorpo};
-    letter-spacing: normal;
-    text-transform: none;
-  }
-
-  html[data-area='dev'] & {
-    background: linear-gradient(90deg, ${({ theme }) => theme.brilhoRoxo}, transparent 70%);
-
-    span {
-      color: ${({ theme }) => theme.destaque2};
-      text-shadow: 0 0 12px ${({ theme }) => theme.destaque2};
-    }
-  }
-
-  @media (min-width: 769px) {
-    margin: 0 -2rem 1.75rem;
-    padding: 0.9rem 2rem;
-  }
-`;
-
-export const Grupo = styled.div`
-  padding: 1.25rem 0;
-  transition: opacity 0.4s ease;
-
-  & + & {
-    border-top: 1px solid ${({ theme }) => theme.borda};
-  }
-
-  ${({ $destaque }) =>
-    $destaque === 'dev' &&
-    `
-    html[data-area='dev'] & {
-      opacity: 1;
-    }
-  `}
-
-  ${({ $destaque }) =>
-    $destaque === 'suporte' &&
-    `
-    html[data-area='dev'] & {
-      opacity: 0.55;
-    }
-  `}
-`;
-
-export const CabecalhoGrupo = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-`;
-
-export const TituloGrupo = styled.h3`
-  font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.texto};
-  margin: 0;
+
+  span {
+    flex: none;
+    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
+    text-shadow: 0 0 12px ${({ theme, $tom }) => corDoTom(theme, $tom)};
+  }
 `;
 
-export const SeloGrupo = styled.span`
-  display: inline-block;
-  padding: 0.2rem 0.65rem;
-  clip-path: ${corte(6)};
-  border: 1px solid ${({ theme, $roxo }) => ($roxo ? theme.destaque2 : theme.destaque)};
-  color: ${({ theme, $roxo }) => ($roxo ? theme.destaque2 : theme.destaque)};
-  font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transform: rotate(-2deg);
-`;
-
-export const DescricaoGrupo = styled.p`
-  margin: 0.5rem 0 1.1rem;
-  color: ${({ theme }) => theme.textoSuave};
-  font-family: ${({ theme }) => theme.fonteCorpo};
-  line-height: 1.55;
+export const CorpoJanela = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem;
 `;
 
 export const GradeItens = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.75rem;
-
-  @media (max-width: 480px) {
-    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
 `;
 
 export const ItemInventario = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
   min-width: 0;
-  padding: 0.8rem 0.9rem;
-  clip-path: ${corte(10)};
+  min-height: 3.4rem;
+  padding: 0.65rem 0.7rem;
+  clip-path: ${corte(9)};
   background: ${({ theme }) => theme.fundo};
   border: 1px solid ${({ theme }) => theme.borda};
   color: ${({ theme }) => theme.texto};
   font-family: ${({ theme }) => theme.fonteCorpo};
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  line-height: 1.25;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 
   svg {
     flex: none;
-    font-size: 1.35rem;
-    color: ${({ theme }) => theme.destaque};
-    transition: color 0.3s ease;
+    font-size: 1.25rem;
+    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
   }
 
   span {
@@ -180,17 +145,7 @@ export const ItemInventario = styled.div`
 
   &:hover {
     transform: translateY(-2px);
-    border-color: ${({ theme }) => theme.destaque};
-  }
-
-  html[data-area='dev'] & {
-    svg {
-      color: ${({ theme }) => theme.destaque2};
-    }
-
-    &:hover {
-      border-color: ${({ theme }) => theme.destaque2};
-    }
+    border-color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -204,14 +159,14 @@ export const ItemInventario = styled.div`
 
 export const Subgrupo = styled.div`
   & + & {
-    margin-top: 1.1rem;
+    margin-top: 1rem;
   }
 `;
 
 export const TituloSubgrupo = styled.h4`
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.55rem;
   font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -221,33 +176,31 @@ export const TituloSubgrupo = styled.h4`
 export const ListaEvidencias = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
-
-  @media (min-width: 769px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  gap: 0.6rem;
 `;
 
 export const ItemEvidencia = styled.div`
   display: flex;
-  gap: 0.8rem;
+  gap: 0.7rem;
   align-items: flex-start;
-  padding: 0.95rem 1rem;
-  clip-path: ${corte(12)};
+  min-height: 5.6rem;
+  padding: 0.85rem 0.9rem;
+  clip-path: ${corte(10)};
   background: ${({ theme }) => theme.fundo};
   border: 1px solid ${({ theme }) => theme.borda};
 
   svg {
     flex: none;
     margin-top: 0.15rem;
-    font-size: 1.3rem;
-    color: ${({ theme }) => theme.destaque};
+    font-size: 1.25rem;
+    color: ${({ theme, $tom }) => corDoTom(theme, $tom)};
   }
 
   strong {
     display: block;
     color: ${({ theme }) => theme.texto};
     font-family: ${({ theme }) => theme.fonteCorpo};
+    font-size: 0.95rem;
     margin-bottom: 0.25rem;
   }
 
@@ -255,11 +208,74 @@ export const ItemEvidencia = styled.div`
     margin: 0;
     color: ${({ theme }) => theme.textoSuave};
     font-family: ${({ theme }) => theme.fonteCorpo};
-    font-size: 0.92rem;
-    line-height: 1.55;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+`;
+
+export const Controles = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+
+  @media (min-width: 860px) {
+    display: none;
+  }
+`;
+
+export const BotaoControle = styled.button`
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  clip-path: ${corte(9)};
+  background: ${({ theme }) => theme.superficie};
+  border: 1px solid ${({ theme }) => theme.destaque};
+  color: ${({ theme }) => theme.destaque};
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 
-  html[data-area='dev'] & svg {
+  html[data-area='dev'] & {
+    border-color: ${({ theme }) => theme.destaque2};
     color: ${({ theme }) => theme.destaque2};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+export const Pontinhos = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+export const Pontinho = styled.button`
+  width: ${({ $ativo }) => ($ativo ? '1.6rem' : '0.6rem')};
+  height: 0.6rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: ${({ theme, $ativo }) =>
+    $ativo ? theme.destaque : theme.borda};
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+
+  html[data-area='dev'] & {
+    background: ${({ theme, $ativo }) =>
+      $ativo ? theme.destaque2 : theme.borda};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 `;
