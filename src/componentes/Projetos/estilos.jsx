@@ -17,38 +17,19 @@ const corDoTom = (theme, $tom) =>
 const brilhoDoTom = (theme, $tom) =>
   $tom === "roxo" ? theme.brilhoRoxo : theme.brilhoVerde;
 
-const cruzarParaDireita = keyframes`
+// Cruzamento de ponta: SÓ fade de opacidade. Nada de animar
+// transform atravessando a tela — no WebKit do iPhone, animação +
+// transição de transform com var()/calc() sobre card com imagem
+// grande fazia o card perder a centralização e fugir pro canto,
+// com fantasmas semitransparentes (vídeo do Luiz, 14/12/2026).
+const surgirNaPonta = keyframes`
   from {
-    transform: translate(-50%, -50%)
-      translateX(calc(var(--deslocamento) * -1)) scale(var(--escala-ponta));
-    opacity: 0.45;
-  }
-  45% {
     opacity: 0;
   }
   to {
-    transform: translate(-50%, -50%) translateX(var(--deslocamento))
-      scale(var(--escala-ponta));
     opacity: 0.45;
   }
 `;
-
-const cruzarParaEsquerda = keyframes`
-  from {
-    transform: translate(-50%, -50%) translateX(var(--deslocamento))
-      scale(var(--escala-ponta));
-    opacity: 0.45;
-  }
-  45% {
-    opacity: 0;
-  }
-  to {
-    transform: translate(-50%, -50%)
-      translateX(calc(var(--deslocamento) * -1)) scale(var(--escala-ponta));
-    opacity: 0.45;
-  }
-`;
-
 
 export const SecaoProjetos = styled.section`
   padding: 6rem 5%;
@@ -72,6 +53,7 @@ export const Trilha = styled.div`
   width: 100%;
   max-width: 1100px;
   height: 510px;
+  overflow: hidden;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -87,49 +69,50 @@ export const Trilha = styled.div`
 `;
 
 export const Janela = styled.article`
-  --deslocamento: 62%;
-  --escala-ponta: 0.8;
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(80vw, 330px);
+  width: min(76vw, 330px);
   height: 485px;
   display: flex;
   flex-direction: column;
-  clip-path: ${corte(16)};
+  /* Sem clip-path, will-change nem backface-visibility no card
+     animado: essa combinação com imagem grande força repintura a
+     cada frame no WebKit e gera os fantasmas do giro. A janela
+     mantém borda, fundo e sombra; cantos levemente arredondados. */
+  border-radius: 6px;
   background: ${({ theme }) => theme.superficie};
   border: 1px solid ${({ theme, $tom }) => corDoTom(theme, $tom)};
   box-shadow: ${({ theme }) => theme.sombra};
-  /* Mecânica idêntica à de Habilidades (que funciona no iPhone do
-     Luiz): centralizada pelo meio (translate -50%,-50%), mesmo
-     transform, mesma transição e mesma animação de cruzamento. */
-  transform: translate(-50%, -50%)
-    translateX(calc(var(--deslocamento) * ${({ $posicao }) => $posicao}))
-    scale(${({ $posicao }) => ($posicao === 0 ? 1 : 'var(--escala-ponta)')});
+  /* Transform com valores literais por posição, sem var()/calc():
+     o WebKit interpola mal variáveis CSS dentro de transform em
+     transição, e o card perdia o translate(-50%,-50%). */
+  transform: ${({ $posicao }) =>
+    $posicao === 0
+      ? "translate(-50%, -50%) translateX(0%) scale(1)"
+      : `translate(-50%, -50%) translateX(${$posicao * 58}%) scale(0.8)`};
   opacity: ${({ $posicao }) => ($posicao === 0 ? 1 : 0.45)};
   z-index: ${({ $posicao }) => ($posicao === 0 ? 3 : 1)};
-  cursor: ${({ $posicao }) => ($posicao === 0 ? 'default' : 'pointer')};
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease;
+  cursor: ${({ $posicao }) => ($posicao === 0 ? "default" : "pointer")};
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
 
-  /* No giro em ciclo, o card que troca de ponta (esquerda <-> direita)
-     não atravessa a tela por trás do central: ele some e reaparece do
-     outro lado, sem varrer a seção. */
+  /* Card que troca de ponta: já nasce na ponta nova, sem transição
+     de transform (não atravessa a tela) e só surge com fade. */
   ${({ $cruzando }) =>
     $cruzando &&
     css`
-      animation: ${$cruzando > 0 ? cruzarParaDireita : cruzarParaEsquerda}
-        0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: none;
+      animation: ${surgirNaPonta} 0.45s ease;
     `}
 
   @media (min-width: 860px) {
-    --deslocamento: 82%;
-    --escala-ponta: 0.82;
     width: 380px;
     height: 500px;
+    transform: ${({ $posicao }) =>
+      $posicao === 0
+        ? "translate(-50%, -50%) translateX(0%) scale(1)"
+        : `translate(-50%, -50%) translateX(${$posicao * 82}%) scale(0.82)`};
   }
 
   @media (prefers-reduced-motion: reduce) {

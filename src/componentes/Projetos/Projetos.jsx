@@ -109,13 +109,28 @@ const TOTAL_JANELAS = projetos.length;
 export default function Projetos() {
   const [ativa, setAtiva] = useState(0);
   const arrastoRef = useRef(null);
+  // Trava de giro: cliques repetidos nas setas reiniciavam a
+  // transição no meio e o WebKit perdia a posição dos cards
+  // (fantasmas no vídeo de 14/12/2026). Um giro por vez, até a
+  // transição de 0,45s terminar.
+  const girandoRef = useRef(false);
+  const travaRef = useRef(null);
+  useEffect(() => () => clearTimeout(travaRef.current), []);
   const arrastouRef = useRef(false);
 
   // Coverflow em ciclo: girar passa do último para o primeiro e
   // vice-versa. A posição de cada janela é -1 (ponta esquerda),
   // 0 (centro, maior) ou 1 (ponta direita).
   const irPara = (indice) => {
-    setAtiva(((indice % TOTAL_JANELAS) + TOTAL_JANELAS) % TOTAL_JANELAS);
+    if (girandoRef.current) return;
+    const destino =
+      ((indice % TOTAL_JANELAS) + TOTAL_JANELAS) % TOTAL_JANELAS;
+    if (destino === ativa) return;
+    girandoRef.current = true;
+    travaRef.current = setTimeout(() => {
+      girandoRef.current = false;
+    }, 480);
+    setAtiva(destino);
   };
 
   const posicaoDe = (indice) =>
