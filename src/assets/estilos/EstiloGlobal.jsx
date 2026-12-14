@@ -246,9 +246,14 @@ const EstiloGlobal = createGlobalStyle`
      prefers-reduced-motion — nos outros casos tudo já nasce visível.
      Substitui o animation-timeline anterior, que não rodava no
      Safari do iPhone e não tinha cascata. */
+  /* ATENCAO: os cards de Projetos ficam FORA destas regras de proposito.
+     Sao <article> com opacity/transform proprios (ponta = 0.45); a regra
+     .revelado abaixo forcava opacity: 1 com especificidade maior, entao
+     as pontas nunca apagavam e o giro virava uma embaralhada de cards
+     opacos sobrepostos no iPhone. A entrada da secao continua pelo
+     filho direto (o palco do coverflow). */
   @media (prefers-reduced-motion: no-preference) {
     html.com-reveal section[id]:not(#inicio) > *,
-    html.com-reveal #projetos article,
     html.com-reveal #resultados article,
     html.com-reveal #formacao article,
     html.com-reveal #experiencia article {
@@ -258,18 +263,14 @@ const EstiloGlobal = createGlobalStyle`
       animation: revelar-secao 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both;
       animation-delay: calc(var(--i, 0) * 0.12s);
     }
-    html.com-reveal #projetos.secao-visivel article,
     html.com-reveal #resultados.secao-visivel article,
     html.com-reveal #formacao.secao-visivel article {
       animation: revelar-secao 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both;
     }
-    html.com-reveal #projetos.secao-visivel article:nth-child(1),
     html.com-reveal #resultados.secao-visivel article:nth-child(1),
     html.com-reveal #formacao.secao-visivel article:nth-child(1) { animation-delay: 0.05s; }
-    html.com-reveal #projetos.secao-visivel article:nth-child(2),
     html.com-reveal #resultados.secao-visivel article:nth-child(2),
     html.com-reveal #formacao.secao-visivel article:nth-child(2) { animation-delay: 0.18s; }
-    html.com-reveal #projetos.secao-visivel article:nth-child(3),
     html.com-reveal #resultados.secao-visivel article:nth-child(3),
     html.com-reveal #formacao.secao-visivel article:nth-child(3) { animation-delay: 0.31s; }
     html.com-reveal #resultados.secao-visivel article:nth-child(4),
@@ -281,7 +282,6 @@ const EstiloGlobal = createGlobalStyle`
     html.com-reveal #experiencia.secao-visivel article:nth-child(3) { animation-delay: 0.2s; }
     html.com-reveal #experiencia.secao-visivel article:nth-child(4) { animation-delay: 0.3s; }
     html.com-reveal section[id].secao-visivel > *.revelado,
-    html.com-reveal #projetos.secao-visivel article.revelado,
     html.com-reveal #resultados.secao-visivel article.revelado,
     html.com-reveal #formacao.secao-visivel article.revelado,
     html.com-reveal #experiencia.secao-visivel article.revelado {
