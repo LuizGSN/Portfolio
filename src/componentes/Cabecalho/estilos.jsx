@@ -24,7 +24,7 @@ export const NavLogo = styled.div`
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0;
   transition: transform 0.3s, color 0.3s;
 
   &:hover {
