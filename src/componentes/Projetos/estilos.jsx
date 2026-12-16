@@ -205,6 +205,7 @@ export const BotoesAcao = styled.div`
   bottom: 0.75rem;
   z-index: 2;
   display: flex;
+  justify-content: center;
   gap: 0.6rem;
   flex-wrap: wrap;
 `;
