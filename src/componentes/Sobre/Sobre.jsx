@@ -73,7 +73,7 @@ function Sobre() {
           <ImagemSobre>
             <img
               src="/imagens/LuizGSN-completo.jpg"
-              alt="Luiz Gonzaga"
+              alt="LuizGSN"
               loading="lazy"
             />
           </ImagemSobre>

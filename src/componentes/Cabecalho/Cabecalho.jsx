@@ -129,7 +129,7 @@ export default function Cabecalho({ alternarTema, temaDark }) {
           to="/"
           onClick={(e) => { e.preventDefault(); handleNavigation('/'); }}
         >
-          <span>Luiz</span>Gonzaga
+          <span>Luiz</span>GSN
         </NavLogo>
 
         <NavMenu>

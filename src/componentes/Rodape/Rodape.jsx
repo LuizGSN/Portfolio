@@ -45,7 +45,7 @@ function Rodape() {
         </LinksRedeSocial>
 
         <Creditos>
-          © {new Date().getFullYear()} Luiz Gonzaga - Todos os direitos reservados
+          © {new Date().getFullYear()} LuizGSN - Todos os direitos reservados
         </Creditos>
       </ConteudoRodape>
     </ContainerRodape>

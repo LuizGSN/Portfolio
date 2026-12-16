@@ -68,7 +68,7 @@ function Hero() {
         <ConteudoHero>
           <AvisoHero $dev={areaDev} aria-hidden="true">[!]</AvisoHero>
           <KickerHero>Suporte Técnico &amp; Desenvolvedor Full Stack</KickerHero>
-          <TituloHero $repetir={repetirLinha} onClick={() => setRepetirLinha((v) => !v)}>LUIZ GONZAGA</TituloHero>
+          <TituloHero $repetir={repetirLinha} onClick={() => setRepetirLinha((v) => !v)}>LUIZGSN</TituloHero>
           <TextoHero>
             Suporte técnico remoto com GLPI, Active Directory e Microsoft
             365, inglês fluente e base sólida em desenvolvimento Full

@@ -16,7 +16,7 @@ describe('Portfolio App', () => {
   it('renders the main heading and theme toggle', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: /Luiz Gonzaga/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /LuizGSN/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }));
     expect(screen.getAllByRole('button', { name: 'Ativar modo claro' }).length).toBeGreaterThan(0);
   });
