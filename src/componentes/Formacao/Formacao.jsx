@@ -14,7 +14,12 @@ import TituloSecao from "../TituloSecao";
 import PontoAtividade from "../PontoAtividade";
 import { useIdioma } from "../../idioma/Idioma";
 
-const iconesFormacao = [<FaGraduationCap />, <FaBriefcase />, <FaLanguage />, <FaCode />];
+const iconesFormacao = [
+  <FaGraduationCap key="ads" />,
+  <FaBriefcase key="administracao" />,
+  <FaLanguage key="ingles" />,
+  <FaCode key="full-stack" />,
+];
 
 function Formacao() {
   const { t } = useIdioma();

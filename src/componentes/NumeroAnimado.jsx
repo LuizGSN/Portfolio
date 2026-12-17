@@ -71,7 +71,6 @@ function NumeroAnimado({ valor }) {
       return;
     }
     if (atualRef.current !== valor) animarPara(valor, 900);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [valor]);
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);

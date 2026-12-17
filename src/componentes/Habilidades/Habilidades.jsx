@@ -58,8 +58,11 @@ import { useIdioma } from '../../idioma/Idioma';
 // segue a mesma lógica em todas, e o destaque acompanha o perfil
 // escolhido no hero via html[data-area='dev'].
 const suporteIcones = [
-  <FaTicketAlt />, <FaSitemap />, <FaMicrosoft />, <FaFileContract />,
-  <FaDesktop />, <FaWifi />, <FaPrint />, <FaDatabase />, <FaBoxes />,
+  <FaTicketAlt key="glpi" />, <FaSitemap key="active-directory" />,
+  <FaMicrosoft key="microsoft-365" />, <FaFileContract key="sla" />,
+  <FaDesktop key="acesso-remoto" />, <FaWifi key="redes" />,
+  <FaPrint key="impressoras" />, <FaDatabase key="backup" />,
+  <FaBoxes key="inventario" />,
 ];
 
 const desenvolvimento = [
@@ -88,7 +91,12 @@ const desenvolvimento = [
   },
 ];
 
-const evidenciasIcones = [<FaClock />, <FaComments />, <FaLightbulb />, <FaUsers />];
+const evidenciasIcones = [
+  <FaClock key="priorizacao" />,
+  <FaComments key="comunicacao" />,
+  <FaLightbulb key="resolucao" />,
+  <FaUsers key="equipe" />,
+];
 
 const TOTAL_JANELAS = 3;
 
