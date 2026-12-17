@@ -35,7 +35,7 @@ const atributos = [
 ];
 
 function Hero() {
-  const { t } = useIdioma();
+  const { t, idioma } = useIdioma();
   const [areaDev, setAreaDev] = useState(false);
   const [repetirLinha, setRepetirLinha] = useState(false);
   // Expõe a área escolhida para o fundo global: a luz que segue o mouse
@@ -52,10 +52,13 @@ function Hero() {
     evento.currentTarget.style.setProperty('--my', `${evento.clientY - caixa.top}px`);
   };
   const handleDownloadCV = () => {
-    const cvUrl = '/docs/LuizGSN-CV.pdf';
+    // Currículo no idioma da página: PT baixa o CV em português,
+    // EN baixa o CV em inglês.
+    const emIngles = idioma === 'en';
+    const cvUrl = emIngles ? '/docs/LuizGSN-CV-EN.pdf' : '/docs/LuizGSN-CV.pdf';
     const link = document.createElement('a');
     link.href = cvUrl;
-    link.download = 'LuizGSN-CV-novo.pdf';
+    link.download = emIngles ? 'LuizGSN-CV-EN.pdf' : 'LuizGSN-CV-novo.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
