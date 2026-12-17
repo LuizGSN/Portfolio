@@ -33,6 +33,7 @@ import {
   Pontinho,
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
+import { useIdioma } from "../../idioma/Idioma";
 
 // Seção de Projetos reescrita do zero em 14/12/2026, após o giro
 // do coverflow bugar no iPhone (Brave e Safari). A versão anterior
@@ -66,9 +67,6 @@ const projetos = [
   {
     id: 1,
     titulo: "FinanceTrack",
-    destaque: "Controle financeiro pessoal full stack",
-    descricao:
-      " — receitas, despesas, dashboard com analytics e investimentos, com login JWT e acesso demo.",
     imagem: "/imagens/FinanceTrack.png",
     tecnologias: [
       "React",
@@ -84,9 +82,6 @@ const projetos = [
   {
     id: 2,
     titulo: "TaskTrack",
-    destaque: "Gerenciamento de tarefas full stack",
-    descricao:
-      " — API REST, filtros de listagem, prioridade urgente e interface React com dark mode.",
     imagem: "/imagens/TaskTrack.png",
     tecnologias: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Docker"],
     linkRepositorio: "https://github.com/LuizGSN/TaskTrack",
@@ -95,9 +90,6 @@ const projetos = [
   {
     id: 3,
     titulo: "Keeg Store",
-    destaque: "Loja virtual em React",
-    descricao:
-      " — catálogo de produtos, carrinho de compras, favoritos e navegação entre páginas.",
     imagem: "/imagens/Keeg-store.png",
     tecnologias: ["React", "JavaScript", "Styled Components", "React Router"],
     linkRepositorio: "https://github.com/LuizGSN/Keeg-store",
@@ -115,6 +107,7 @@ function posicaoDe(indice, ativa) {
 }
 
 export default function Projetos() {
+  const { t } = useIdioma();
   const [ativa, setAtiva] = useState(0);
   // Card que trocou de ponta no último giro: ele não anima, aparece
   // direto atrás do central. Guardado junto do giro, sem ref lida
@@ -169,15 +162,13 @@ export default function Projetos() {
 
   return (
     <SecaoProjetos id="projetos">
-      <TituloSecao>Meus Projetos</TituloSecao>
-      <SubtituloProjetos>
-        Projetos pessoais de desenvolvimento web.
-      </SubtituloProjetos>
+      <TituloSecao>{t.projetos.titulo}</TituloSecao>
+      <SubtituloProjetos>{t.projetos.subtitulo}</SubtituloProjetos>
 
       <Palco
         role="group"
-        aria-roledescription="carrossel"
-        aria-label="Projetos"
+        aria-roledescription={t.projetos.ariaRoleDescricao}
+        aria-label={t.projetos.ariaCarrossel}
         tabIndex={0}
         onPointerDown={aoPressionar}
         onPointerUp={aoSoltar}
@@ -224,7 +215,7 @@ export default function Projetos() {
                     tabIndex={central ? 0 : -1}
                     aria-hidden={!central || undefined}
                   >
-                    <FiExternalLink /> Ver projeto
+                    <FiExternalLink /> {t.projetos.verProjeto}
                   </BotaoLink>
                   <BotaoLink
                     href={projeto.linkRepositorio}
@@ -240,8 +231,8 @@ export default function Projetos() {
               </CapaProjeto>
               <CorpoJanela>
                 <DescricaoProjeto>
-                  <strong>{projeto.destaque}</strong>
-                  {projeto.descricao}
+                  <strong>{t.projetos.itens[indice].destaque}</strong>
+                  {t.projetos.itens[indice].descricao}
                 </DescricaoProjeto>
                 <TagsTecnologia>
                   {projeto.tecnologias.map((tech) => (
@@ -260,7 +251,7 @@ export default function Projetos() {
       <Controles>
         <BotaoControle
           type="button"
-          aria-label="Projeto anterior"
+          aria-label={t.projetos.projetoAnterior}
           onClick={() => irPara(ativa - 1)}
         >
           <FaChevronLeft />
@@ -270,7 +261,7 @@ export default function Projetos() {
             <Pontinho
               key={projeto.id}
               type="button"
-              aria-label={`Ir para o projeto ${projeto.titulo}`}
+              aria-label={t.projetos.irParaProjeto(projeto.titulo)}
               aria-current={ativa === indice || undefined}
               $ativo={ativa === indice}
               onClick={() => irPara(indice)}
@@ -279,7 +270,7 @@ export default function Projetos() {
         </Pontinhos>
         <BotaoControle
           type="button"
-          aria-label="Próximo projeto"
+          aria-label={t.projetos.proximoProjeto}
           onClick={() => irPara(ativa + 1)}
         >
           <FaChevronRight />

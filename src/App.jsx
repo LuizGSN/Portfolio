@@ -6,6 +6,7 @@ import EstiloGlobal from './assets/estilos/EstiloGlobal';
 import Cabecalho from './componentes/Cabecalho/Cabecalho';
 import Rodape from './componentes/Rodape/Rodape';
 import PaginaInicial from './paginas/PaginaInicial';
+import { IdiomaProvider } from './idioma/Idioma';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from "@vercel/analytics/react";
 
@@ -138,6 +139,7 @@ function App() {
 
   return (
     <ThemeProvider theme={temaDark ? temaEscuro : temaClaro}>
+      <IdiomaProvider>
       <EstiloGlobal />
       <div className="barra-progresso" style={{ width: `${progresso}%` }} aria-hidden="true" />
       <div className="fundo-quest" aria-hidden="true">
@@ -180,6 +182,7 @@ function App() {
       </Router>
       <SpeedInsights />
       <Analytics />
+      </IdiomaProvider>
     </ThemeProvider>
   );
 }

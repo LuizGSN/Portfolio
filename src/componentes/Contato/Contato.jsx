@@ -8,31 +8,29 @@ import {
 } from './estilos';
 import TituloSecao from '../TituloSecao';
 import { FaWhatsapp } from 'react-icons/fa';
+import { useIdioma } from '../../idioma/Idioma';
 
 function Contato() {
+  const { t } = useIdioma();
   return (
     <SecaoContato id="contato">
-      <TituloSecao>Vamos Conversar?</TituloSecao>
+      <TituloSecao>{t.contato.titulo}</TituloSecao>
 
       <ContainerContato>
-        <MensagemCTA>
-          Estou buscando uma oportunidade remota em suporte técnico. Se a sua
-          equipe precisa de alguém que atenda usuários com calma, documente as
-          soluções e cuide da infraestrutura de TI, vamos conversar!
-        </MensagemCTA>
+        <MensagemCTA>{t.contato.mensagem}</MensagemCTA>
         <BotaoWhatsapp
           href="https://wa.me/5585996189080"
           target="_blank"
           rel="noopener noreferrer"
         >
           <FaWhatsapp />
-          Falar pelo WhatsApp
+          {t.contato.whatsapp}
         </BotaoWhatsapp>
         <RedesSociaisInfo>
           <a href="mailto:luiz_sa7@hotmail.com">luiz_sa7@hotmail.com</a>
           <a href="https://www.linkedin.com/in/luizgsn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </RedesSociaisInfo>
-        <LocalizacaoContato>Fortaleza, CE · Trabalho remoto</LocalizacaoContato>
+        <LocalizacaoContato>{t.contato.localizacao}</LocalizacaoContato>
       </ContainerContato>
     </SecaoContato>
   );

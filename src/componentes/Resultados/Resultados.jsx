@@ -21,43 +21,26 @@ import {
   BarraSLA,
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
+import { useIdioma } from "../../idioma/Idioma";
 
-const estatisticas = [
-  {
-    icone: <FaTicketAlt />,
-    numero: "1.016",
-    valorAnimado: 1016,
-    rotulo: "chamados resolvidos desde jul/2026",
-    destaque: true,
-  },
-  {
-    icone: <FaCheckCircle />,
-    numero: "100%",
-    rotulo: "dos chamados dentro do SLA",
-  },
-  {
-    icone: <FaChartLine />,
-    numero: "264",
-    valorAnimado: 264,
-    rotulo: "chamados no mês de pico (out/2026)",
-  },
-  {
-    icone: <FaCalendarAlt />,
-    numero: "6",
-    rotulo: "meses de operação, de jul a dez/2026",
-  },
+const estatisticasMeta = [
+  { icone: <FaTicketAlt />, valorAnimado: 1016, destaque: true },
+  { icone: <FaCheckCircle /> },
+  { icone: <FaChartLine />, valorAnimado: 264 },
+  { icone: <FaCalendarAlt /> },
 ];
 
-const meses = [
-  { mes: "Jul", valor: 114 },
-  { mes: "Ago", valor: 153 },
-  { mes: "Set", valor: 200 },
-  { mes: "Out", valor: 264, pico: true },
-  { mes: "Nov", valor: 210 },
-  { mes: "Dez*", valor: 75 },
+const mesesValores = [
+  { valor: 114 },
+  { valor: 153 },
+  { valor: 200 },
+  { valor: 264, pico: true },
+  { valor: 210 },
+  { valor: 75 },
 ];
 
 function Resultados() {
+  const { t } = useIdioma();
   // Gráfico e barra de SLA só animam quando a seção entra na tela
   // (na prévia era IntersectionObserver; antes animavam no carregamento
   // e já tinham acabado quando o visitante chegava aqui).
@@ -87,17 +70,17 @@ function Resultados() {
 
   return (
     <SecaoResultados id="resultados" ref={secaoRef}>
-      <TituloSecao>Resultados</TituloSecao>
-      <SubtituloResultados>
-        Números reais do suporte técnico na Emilio Ribas, extraídos do GLPI.
-      </SubtituloResultados>
+      <TituloSecao>{t.resultados.titulo}</TituloSecao>
+      <SubtituloResultados>{t.resultados.subtitulo}</SubtituloResultados>
       <GradeEstatisticas>
-        {estatisticas.map((item) => (
-          <CartaoEstatistica key={item.numero} $destaque={item.destaque}>
-            <IconeEstatistica>{item.icone}</IconeEstatistica>
+        {estatisticasMeta.map((meta, indice) => {
+          const item = t.resultados.estatisticas[indice];
+          return (
+          <CartaoEstatistica key={item.numero} $destaque={meta.destaque}>
+            <IconeEstatistica>{meta.icone}</IconeEstatistica>
             <NumeroEstatistica>
-              {item.valorAnimado ? (
-                <NumeroAnimado valor={item.valorAnimado} />
+              {meta.valorAnimado ? (
+                <NumeroAnimado valor={meta.valorAnimado} />
               ) : (
                 item.numero
               )}
@@ -109,30 +92,29 @@ function Resultados() {
             )}
             <RotuloEstatistica>{item.rotulo}</RotuloEstatistica>
           </CartaoEstatistica>
-        ))}
+          );
+        })}
       </GradeEstatisticas>
       <CartaoGrafico>
-        <TituloGrafico>Chamados resolvidos por mês</TituloGrafico>
-        <LegendaGrafico>
-          Emilio Ribas · suporte técnico · fonte: painel GLPI/Grafana
-        </LegendaGrafico>
+        <TituloGrafico>{t.resultados.tituloGrafico}</TituloGrafico>
+        <LegendaGrafico>{t.resultados.legendaGrafico}</LegendaGrafico>
         <GraficoBarras
           role="img"
-          aria-label="Chamados resolvidos por mês: julho 114, agosto 153, setembro 200, outubro 264, novembro 210, dezembro 75 (parcial)"
+          aria-label={t.resultados.ariaGrafico}
         >
-          {meses.map((mes) => (
-            <ColunaBarra key={mes.mes}>
+          {mesesValores.map((mes, indice) => (
+            <ColunaBarra key={t.resultados.meses[indice]}>
               <ValorBarra $pico={mes.pico}>{mes.valor}</ValorBarra>
               <Barra
                 $altura={Math.round((mes.valor / 264) * 160)}
                 $pico={mes.pico}
                 $visivel={visivel}
               />
-              <RotuloBarra>{mes.mes}</RotuloBarra>
+              <RotuloBarra>{t.resultados.meses[indice]}</RotuloBarra>
             </ColunaBarra>
           ))}
         </GraficoBarras>
-        <NotaGrafico>* Dezembro parcial, até 09/12/2026.</NotaGrafico>
+        <NotaGrafico>{t.resultados.notaGrafico}</NotaGrafico>
       </CartaoGrafico>
     </SecaoResultados>
   );

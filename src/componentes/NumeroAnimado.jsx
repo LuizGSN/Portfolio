@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useIdioma } from '../idioma/Idioma';
 
 // Contador animado da prévia aprovada: conta até o valor em 1,4s com
 // ease-out cúbico quando entra na tela (IntersectionObserver, uma vez).
@@ -7,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 // Se o valor mudar depois de visível (troca de perfil Suporte/Dev no
 // hero), anima do valor atual até o novo em 0,9s.
 function NumeroAnimado({ valor }) {
+  const { idioma } = useIdioma();
   const ref = useRef(null);
   const [atual, setAtual] = useState(valor);
   const atualRef = useRef(valor);
@@ -74,7 +76,7 @@ function NumeroAnimado({ valor }) {
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
-  return <span ref={ref}>{atual.toLocaleString('pt-BR')}</span>;
+  return <span ref={ref}>{atual.toLocaleString(idioma === 'en' ? 'en-US' : 'pt-BR')}</span>;
 }
 
 export default NumeroAnimado;

@@ -7,8 +7,10 @@ import {
 } from './estilos';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HiMail } from 'react-icons/hi';
+import { useIdioma } from '../../idioma/Idioma';
 
 function Rodape() {
+  const { t } = useIdioma();
   return (
     <ContainerRodape>
       <ConteudoRodape>
@@ -37,7 +39,7 @@ function Rodape() {
             href="mailto:luiz_sa7@hotmail.com"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Enviar e-mail"
+            aria-label={t.rodape.enviarEmail}
           >
             <HiMail size={24} />
             <span>luiz_sa7@hotmail.com</span>
@@ -45,7 +47,7 @@ function Rodape() {
         </LinksRedeSocial>
 
         <Creditos>
-          © {new Date().getFullYear()} LuizGSN - Todos os direitos reservados
+          © {new Date().getFullYear()} LuizGSN - {t.rodape.direitos}
         </Creditos>
       </ConteudoRodape>
     </ContainerRodape>

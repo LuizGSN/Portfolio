@@ -12,57 +12,25 @@ import {
 } from "./estilos";
 import TituloSecao from "../TituloSecao";
 import PontoAtividade from "../PontoAtividade";
+import { useIdioma } from "../../idioma/Idioma";
 
-const formacoes = [
-  {
-    icone: <FaGraduationCap />,
-    titulo: "Análise e Desenvolvimento de Sistemas",
-    instituicao: "Universidade de Fortaleza (Unifor) · EAD",
-    descricao:
-      "Graduação tecnológica em andamento — 3º semestre, entrando no 4º no início de 2027.",
-    selo: "Em andamento",
-    ativo: true,
-  },
-  {
-    icone: <FaBriefcase />,
-    titulo: "Administração",
-    instituicao: "Graduação · 2012–2017",
-    descricao:
-      "Formação que sustenta a visão de negócios: processos, atendimento e gestão — base dos 6 anos de experiência corporativa no Itaú Unibanco.",
-    selo: "Concluído",
-  },
-  {
-    icone: <FaLanguage />,
-    titulo: "Inglês — Diploma CNA",
-    instituicao: "CNA · diploma emitido em dez/2010",
-    descricao:
-      "Inglês fluente, técnico e de conversação — leitura de documentação, conteúdos globais e colaboração em projetos internacionais.",
-    selo: "Fluente",
-  },
-  {
-    icone: <FaCode />,
-    titulo: "Desenvolvimento Full Stack",
-    instituicao: "Infinity School · 2023–2025",
-    descricao:
-      "Formação prática em desenvolvimento web — a base dos projetos FinanceTrack, TaskTrack e Keeg Store.",
-    selo: "Concluído",
-  },
-];
+const iconesFormacao = [<FaGraduationCap />, <FaBriefcase />, <FaLanguage />, <FaCode />];
 
 function Formacao() {
+  const { t } = useIdioma();
   return (
     <SecaoFormacao id="formacao">
-      <TituloSecao>Formação</TituloSecao>
-      <SubtituloFormacao>Formação acadêmica e técnica.</SubtituloFormacao>
+      <TituloSecao>{t.formacao.titulo}</TituloSecao>
+      <SubtituloFormacao>{t.formacao.subtitulo}</SubtituloFormacao>
       <GradeFormacao>
-        {formacoes.map((item) => (
+        {t.formacao.itens.map((item, indice) => (
           <CartaoFormacao key={item.titulo}>
-            <IconeFormacao>{item.icone}</IconeFormacao>
+            <IconeFormacao>{iconesFormacao[indice]}</IconeFormacao>
             <TituloFormacao>{item.titulo}</TituloFormacao>
             <InstituicaoFormacao>{item.instituicao}</InstituicaoFormacao>
             <DescricaoFormacao>{item.descricao}</DescricaoFormacao>
             <SeloFormacao>
-              {item.ativo && <PontoAtividade />}
+              {item.ativo && <PontoAtividade rotulo={t.formacao.emAtividade} />}
               {item.selo}
             </SeloFormacao>
           </CartaoFormacao>

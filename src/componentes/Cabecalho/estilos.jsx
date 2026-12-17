@@ -45,6 +45,70 @@ export const NavMenu = styled.nav`
   @media (min-width: 769px) {
     display: flex;
   }
+
+  /* Telas médias: aproxima os itens para caber logo + navegação +
+     PT|EN + tema sem apertar, nos dois idiomas. */
+  @media (min-width: 769px) and (max-width: 1150px) {
+    gap: 1.05rem;
+  }
+`;
+
+/* Ações à direita do cabeçalho: PT|EN sempre visível (celular e
+   computador, sem precisar abrir o menu) ao lado do tema/menu. */
+export const AcoesCabecalho = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+
+  /* No celular o tema continua dentro do menu compacto, para o
+     PT|EN ficar visível sem apertar a barra. */
+  @media (max-width: 768px) {
+    .tema-cabecalho {
+      display: none;
+    }
+  }
+`;
+
+export const IdiomaToggle = styled.div`
+  display: flex;
+  align-items: center;
+  border: 1px solid ${({ theme }) => theme.borda};
+  background: ${({ theme }) => theme.superficie};
+  clip-path: polygon(
+    7px 0, 100% 0, 100% calc(100% - 7px),
+    calc(100% - 7px) 100%, 0 100%, 0 7px
+  );
+  overflow: hidden;
+
+  button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.35rem 0.55rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: ${({ theme }) => theme.fonteDisplay};
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: ${({ theme }) => theme.textoSuave};
+    transition: color 0.25s ease, background 0.25s ease;
+  }
+
+  button + button {
+    border-left: 1px solid ${({ theme }) => theme.borda};
+  }
+
+  button[aria-pressed='true'] {
+    color: ${({ theme }) => theme.destaque};
+    background: ${({ theme }) => theme.brilhoVerde};
+    text-shadow: 0 0 10px ${({ theme }) => theme.destaque};
+  }
+
+  button:hover {
+    color: ${({ theme }) => theme.destaque};
+  }
 `;
 
 export const NavItem = styled.a`
@@ -54,6 +118,10 @@ export const NavItem = styled.a`
   text-decoration: none;
   font-size: 1rem;
   padding: 0.5rem 0;
+
+  @media (min-width: 769px) and (max-width: 1150px) {
+    font-size: 0.92rem;
+  }
   cursor: pointer;
   transition: all 0.3s ease;
   background: none;

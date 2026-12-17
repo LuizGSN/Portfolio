@@ -47,6 +47,7 @@ import {
   FaChevronRight,
 } from 'react-icons/fa';
 import TituloSecao from '../TituloSecao';
+import { useIdioma } from '../../idioma/Idioma';
 
 // Carrossel coverflow (aprovado em 14/12/2026): três janelas
 // padronizadas — mesma estrutura, tamanho e espaçamento. A central
@@ -56,21 +57,13 @@ import TituloSecao from '../TituloSecao';
 // só o título do grupo e as habilidades. O jogo de cores azul/roxo
 // segue a mesma lógica em todas, e o destaque acompanha o perfil
 // escolhido no hero via html[data-area='dev'].
-const suporteSkills = [
-  { nome: 'GLPI', icone: <FaTicketAlt /> },
-  { nome: 'Active Directory', icone: <FaSitemap /> },
-  { nome: 'Microsoft 365', icone: <FaMicrosoft /> },
-  { nome: 'SLA', icone: <FaFileContract /> },
-  { nome: 'Acesso Remoto', icone: <FaDesktop /> },
-  { nome: 'Redes / Wi-Fi', icone: <FaWifi /> },
-  { nome: 'Impressoras', icone: <FaPrint /> },
-  { nome: 'Backup e Restauração', icone: <FaDatabase /> },
-  { nome: 'Inventário / Patrimônio', icone: <FaBoxes /> },
+const suporteIcones = [
+  <FaTicketAlt />, <FaSitemap />, <FaMicrosoft />, <FaFileContract />,
+  <FaDesktop />, <FaWifi />, <FaPrint />, <FaDatabase />, <FaBoxes />,
 ];
 
 const desenvolvimento = [
   {
-    titulo: 'Front-end',
     itens: [
       { nome: 'React', icone: <SiReact /> },
       { nome: 'JavaScript', icone: <SiJavascript /> },
@@ -80,7 +73,6 @@ const desenvolvimento = [
     ],
   },
   {
-    titulo: 'Back-end e dados',
     itens: [
       { nome: 'Node.js', icone: <SiNodedotjs /> },
       { nome: 'Express', icone: <SiExpress /> },
@@ -88,7 +80,6 @@ const desenvolvimento = [
     ],
   },
   {
-    titulo: 'Ferramentas',
     itens: [
       { nome: 'Docker', icone: <SiDocker /> },
       { nome: 'Git / GitHub', icone: <SiGithub /> },
@@ -97,32 +88,12 @@ const desenvolvimento = [
   },
 ];
 
-const evidencias = [
-  {
-    nome: 'Priorização',
-    icone: <FaClock />,
-    prova: '1.016 chamados, 100% dentro do SLA',
-  },
-  {
-    nome: 'Comunicação',
-    icone: <FaComments />,
-    prova: 'Atendimento remoto diário · inglês fluente',
-  },
-  {
-    nome: 'Resolução de problemas',
-    icone: <FaLightbulb />,
-    prova: 'Diagnóstico no suporte e nos projetos',
-  },
-  {
-    nome: 'Trabalho em equipe',
-    icone: <FaUsers />,
-    prova: 'Mentoria no Itaú · +47% de satisfação',
-  },
-];
+const evidenciasIcones = [<FaClock />, <FaComments />, <FaLightbulb />, <FaUsers />];
 
 const TOTAL_JANELAS = 3;
 
 function Habilidades() {
+  const { t } = useIdioma();
   const [ativa, setAtiva] = useState(0);
   const arrastoRef = useRef(null);
   const arrastouRef = useRef(false);
@@ -174,12 +145,12 @@ function Habilidades() {
 
   return (
     <SecaoHabilidades id="habilidades">
-      <TituloSecao>Minhas Habilidades</TituloSecao>
+      <TituloSecao>{t.habilidades.titulo}</TituloSecao>
 
       <Trilha
         role="group"
-        aria-roledescription="carrossel"
-        aria-label="Habilidades"
+        aria-roledescription={t.habilidades.ariaRoleDescricao}
+        aria-label={t.habilidades.ariaCarrossel}
         tabIndex={0}
         onPointerDown={aoPressionar}
         onPointerUp={aoSoltar}
@@ -198,14 +169,14 @@ function Habilidades() {
         <Janela $grupo="suporte" $posicao={posicoes[0]} $cruzando={cruzandoDe(0)} onClick={() => irPara(0)}>
           <BarraJanela>
             <span aria-hidden="true">[!]</span>
-            <strong>Suporte &amp; Infraestrutura</strong>
+            <strong>{t.habilidades.suporteTitulo}</strong>
           </BarraJanela>
           <CorpoJanela>
             <GradeItens>
-              {suporteSkills.map((skill) => (
-                <ItemInventario key={skill.nome}>
-                  {skill.icone}
-                  <span>{skill.nome}</span>
+              {t.habilidades.suporte.map((nome, indice) => (
+                <ItemInventario key={nome}>
+                  {suporteIcones[indice]}
+                  <span>{nome}</span>
                 </ItemInventario>
               ))}
             </GradeItens>
@@ -215,12 +186,12 @@ function Habilidades() {
         <Janela $grupo="dev" $posicao={posicoes[1]} $cruzando={cruzandoDe(1)} onClick={() => irPara(1)}>
           <BarraJanela>
             <span aria-hidden="true">[!]</span>
-            <strong>Desenvolvimento</strong>
+            <strong>{t.habilidades.devTitulo}</strong>
           </BarraJanela>
           <CorpoJanela>
-            {desenvolvimento.map((subgrupo) => (
-              <Subgrupo key={subgrupo.titulo}>
-                <TituloSubgrupo>{subgrupo.titulo}</TituloSubgrupo>
+            {desenvolvimento.map((subgrupo, indiceGrupo) => (
+              <Subgrupo key={t.habilidades.devGrupos[indiceGrupo]}>
+                <TituloSubgrupo>{t.habilidades.devGrupos[indiceGrupo]}</TituloSubgrupo>
                 <GradeItens>
                   {subgrupo.itens.map((skill) => (
                     <ItemInventario key={skill.nome}>
@@ -237,13 +208,13 @@ function Habilidades() {
         <Janela $posicao={posicoes[2]} $cruzando={cruzandoDe(2)} onClick={() => irPara(2)}>
           <BarraJanela>
             <span aria-hidden="true">[!]</span>
-            <strong>Como eu trabalho</strong>
+            <strong>{t.habilidades.trabalhoTitulo}</strong>
           </BarraJanela>
           <CorpoJanela>
             <ListaEvidencias>
-              {evidencias.map((item) => (
+              {t.habilidades.evidencias.map((item, indice) => (
                 <ItemEvidencia key={item.nome}>
-                  {item.icone}
+                  {evidenciasIcones[indice]}
                   <div>
                     <strong>{item.nome}</strong>
                     <p>{item.prova}</p>
@@ -258,7 +229,7 @@ function Habilidades() {
       <Controles>
         <BotaoControle
           type="button"
-          aria-label="Janela anterior"
+          aria-label={t.habilidades.janelaAnterior}
           onClick={() => irPara(ativa - 1)}
         >
           <FaChevronLeft />
@@ -268,7 +239,7 @@ function Habilidades() {
             <Pontinho
               key={indice}
               type="button"
-              aria-label={`Ir para a janela ${indice + 1}`}
+              aria-label={t.habilidades.irParaJanela(indice + 1)}
               aria-current={ativa === indice || undefined}
               $ativo={ativa === indice}
               onClick={() => irPara(indice)}
@@ -277,7 +248,7 @@ function Habilidades() {
         </Pontinhos>
         <BotaoControle
           type="button"
-          aria-label="Próxima janela"
+          aria-label={t.habilidades.proximaJanela}
           onClick={() => irPara(ativa + 1)}
         >
           <FaChevronRight />

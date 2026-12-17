@@ -10,21 +10,29 @@ import {
   MobileMenuBackdrop,
   MobileMenuRodape,
   ThemeToggle,
+  AcoesCabecalho,
+  IdiomaToggle,
 } from './estilos';
 import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
+import { useIdioma } from '../../idioma/Idioma';
 
-const navItems = [
-  { label: 'Início', path: '/', isHash: false },
-  { label: 'Resultados', path: '#resultados', isHash: true },
-  { label: 'Sobre', path: '#sobre', isHash: true },
-  { label: 'Experiência', path: '#experiencia', isHash: true },
-  { label: 'Habilidades', path: '#habilidades', isHash: true },
-  { label: 'Projetos', path: '#projetos', isHash: true },
-  { label: 'Formação', path: '#formacao', isHash: true },
-  { label: 'Contato', path: '#contato', isHash: true },
+const navCaminhos = [
+  { path: '/', isHash: false },
+  { path: '#resultados', isHash: true },
+  { path: '#sobre', isHash: true },
+  { path: '#experiencia', isHash: true },
+  { path: '#habilidades', isHash: true },
+  { path: '#projetos', isHash: true },
+  { path: '#formacao', isHash: true },
+  { path: '#contato', isHash: true },
 ];
 
 export default function Cabecalho({ alternarTema, temaDark }) {
+  const { idioma, t, definirIdioma } = useIdioma();
+  const navItems = navCaminhos.map((item, indice) => ({
+    ...item,
+    label: t.cabecalho.nav[indice],
+  }));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
@@ -144,25 +152,46 @@ export default function Cabecalho({ alternarTema, temaDark }) {
             </NavItem>
           ))}
 
+        </NavMenu>
+
+        <AcoesCabecalho>
+          <IdiomaToggle role="group" aria-label={t.cabecalho.trocarIdioma}>
+            <button
+              type="button"
+              aria-pressed={idioma === 'pt'}
+              onClick={() => definirIdioma('pt')}
+            >
+              PT
+            </button>
+            <button
+              type="button"
+              aria-pressed={idioma === 'en'}
+              onClick={() => definirIdioma('en')}
+            >
+              EN
+            </button>
+          </IdiomaToggle>
+
           <ThemeToggle
+            className="tema-cabecalho"
             onClick={alternarTema}
             $temaDark={temaDark}
-            aria-label={temaDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            aria-label={temaDark ? t.cabecalho.ativarClaro : t.cabecalho.ativarEscuro}
           >
             <FiSun className="sun" />
             <FiMoon className="moon" />
           </ThemeToggle>
-        </NavMenu>
 
-        <MobileMenuButton
-          ref={botaoMenuRef}
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-expanded={mobileOpen}
-          aria-controls="menu-mobile"
-          aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
-        >
-          {mobileOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-        </MobileMenuButton>
+          <MobileMenuButton
+            ref={botaoMenuRef}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-controls="menu-mobile"
+            aria-label={mobileOpen ? t.cabecalho.fecharMenu : t.cabecalho.abrirMenu}
+          >
+            {mobileOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+          </MobileMenuButton>
+        </AcoesCabecalho>
       </NavbarContainer>
 
       <MobileMenuBackdrop
@@ -175,7 +204,7 @@ export default function Cabecalho({ alternarTema, temaDark }) {
         id="menu-mobile"
         $open={mobileOpen}
         aria-hidden={!mobileOpen}
-        aria-label="Navegação principal"
+        aria-label={t.cabecalho.navegacaoPrincipal}
       >
         {navItems.map((item) => (
           <NavItem
@@ -193,7 +222,7 @@ export default function Cabecalho({ alternarTema, temaDark }) {
             onClick={alternarTema}
             $temaDark={temaDark}
             tabIndex={mobileOpen ? 0 : -1}
-            aria-label={temaDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            aria-label={temaDark ? t.cabecalho.ativarClaro : t.cabecalho.ativarEscuro}
           >
             <FiSun className="sun" />
             <FiMoon className="moon" />

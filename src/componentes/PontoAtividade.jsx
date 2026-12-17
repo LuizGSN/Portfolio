@@ -27,8 +27,8 @@ const Ponto = styled.span`
   }
 `;
 
-function PontoAtividade() {
-  return <Ponto role="img" aria-label="em atividade" title="em atividade" />;
+function PontoAtividade({ rotulo = 'em atividade' }) {
+  return <Ponto role="img" aria-label={rotulo} title={rotulo} />;
 }
 
 export default PontoAtividade;
