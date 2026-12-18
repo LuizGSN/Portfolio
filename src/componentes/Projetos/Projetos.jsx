@@ -12,6 +12,8 @@ import {
   SiPostgresql,
   SiDocker,
   SiVite,
+  SiPython,
+  SiTypescript,
 } from "react-icons/si";
 import {
   SecaoProjetos,
@@ -60,12 +62,29 @@ const iconesTecnologias = {
   PostgreSQL: <SiPostgresql />,
   Docker: <SiDocker />,
   Vite: <SiVite />,
+  Python: <SiPython />,
+  TypeScript: <SiTypescript />,
   // Recharts não tem ícone no Simple Icons: o chip sai só com o texto.
 };
 
 const projetos = [
   {
     id: 1,
+    titulo: "JáReiniciou?",
+    imagem: "/imagens/JaReiniciou.png",
+    tecnologias: [
+      "Python",
+      "Node.js",
+      "PostgreSQL",
+      "React",
+      "TypeScript",
+      "Docker",
+    ],
+    linkRepositorio: "https://github.com/LuizGSN/JaReiniciou",
+    linkDemo: null,
+  },
+  {
+    id: 2,
     titulo: "FinanceTrack",
     imagem: "/imagens/FinanceTrack.png",
     tecnologias: [
@@ -80,7 +99,7 @@ const projetos = [
     linkDemo: "https://financetrack-rust.vercel.app",
   },
   {
-    id: 2,
+    id: 3,
     titulo: "TaskTrack",
     imagem: "/imagens/TaskTrack.png",
     tecnologias: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Docker"],
@@ -88,7 +107,7 @@ const projetos = [
     linkDemo: "https://task-track-client.vercel.app",
   },
   {
-    id: 3,
+    id: 4,
     titulo: "Keeg Store",
     imagem: "/imagens/Keeg-store.png",
     tecnologias: ["React", "JavaScript", "Styled Components", "React Router"],
@@ -207,16 +226,18 @@ export default function Projetos() {
                   draggable={false}
                 />
                 <BotoesAcao>
-                  <BotaoLink
-                    href={projeto.linkDemo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    $central={central}
-                    tabIndex={central ? 0 : -1}
-                    aria-hidden={!central || undefined}
-                  >
-                    <FiExternalLink /> {t.projetos.verProjeto}
-                  </BotaoLink>
+                  {projeto.linkDemo && (
+                    <BotaoLink
+                      href={projeto.linkDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      $central={central}
+                      tabIndex={central ? 0 : -1}
+                      aria-hidden={!central || undefined}
+                    >
+                      <FiExternalLink /> {t.projetos.verProjeto}
+                    </BotaoLink>
+                  )}
                   <BotaoLink
                     href={projeto.linkRepositorio}
                     target="_blank"

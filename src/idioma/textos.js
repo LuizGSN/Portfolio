@@ -166,7 +166,7 @@ export const textos = {
     },
     projetos: {
       titulo: 'Meus Projetos',
-      subtitulo: 'Projetos pessoais de desenvolvimento web.',
+      subtitulo: 'Projetos de desenvolvimento — incluindo a ferramenta que uso no suporte.',
       ariaCarrossel: 'Projetos',
       ariaRoleDescricao: 'carrossel',
       verProjeto: 'Ver projeto',
@@ -174,6 +174,11 @@ export const textos = {
       proximoProjeto: 'Próximo projeto',
       irParaProjeto: (nome) => `Ir para o projeto ${nome}`,
       itens: [
+        {
+          destaque: 'Diagnóstico e automação para suporte técnico',
+          descricao:
+            ' — ferramenta que estou implementando no meu trabalho: agente Python no Windows, API REST e dashboard para diagnosticar estações e resolver o básico sem deslocamento.',
+        },
         {
           destaque: 'Controle financeiro pessoal full stack',
           descricao: ' — receitas, despesas, dashboard com analytics e investimentos, com login JWT e acesso demo.',
@@ -386,7 +391,7 @@ export const textos = {
     },
     projetos: {
       titulo: 'My Projects',
-      subtitulo: 'Personal web development projects.',
+      subtitulo: 'Development projects — including the tool I use in technical support.',
       ariaCarrossel: 'Projects',
       ariaRoleDescricao: 'carousel',
       verProjeto: 'View project',
@@ -394,6 +399,11 @@ export const textos = {
       proximoProjeto: 'Next project',
       irParaProjeto: (nome) => `Go to project ${nome}`,
       itens: [
+        {
+          destaque: 'Diagnostics and automation for technical support',
+          descricao:
+            " — a tool I'm rolling out in my day job: a Python agent on Windows, a REST API and a dashboard to diagnose workstations and handle the basics without leaving my desk.",
+        },
         {
           destaque: 'Full stack personal finance management',
           descricao: ' — income, expenses, an analytics dashboard and investments, with JWT login and demo access.',

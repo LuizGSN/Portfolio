@@ -70,12 +70,16 @@ export const Janela = styled.article`
   box-shadow: ${({ theme }) => theme.sombra},
     0 0 28px ${({ theme }) => theme.brilhoVerde},
     0 0 28px ${({ theme }) => theme.brilhoRoxo};
+  /* Com 4 projetos, a posição 2 é o card escondido atrás do central. */
   transform: ${({ $posicao }) =>
     $posicao === 0
       ? "translateX(0%) scale(1)"
-      : `translateX(${$posicao * 58}%) scale(0.8)`};
-  opacity: ${({ $posicao }) => ($posicao === 0 ? 1 : 0.45)};
-  z-index: ${({ $posicao }) => ($posicao === 0 ? 3 : 1)};
+      : $posicao === 2
+        ? "translateX(0%) scale(0.8)"
+        : `translateX(${$posicao * 58}%) scale(0.8)`};
+  opacity: ${({ $posicao }) => ($posicao === 0 ? 1 : $posicao === 2 ? 0 : 0.45)};
+  z-index: ${({ $posicao }) => ($posicao === 0 ? 3 : $posicao === 2 ? 0 : 1)};
+  pointer-events: ${({ $posicao }) => ($posicao === 2 ? "none" : "auto")};
   cursor: ${({ $posicao }) => ($posicao === 0 ? "default" : "pointer")};
   transition: ${({ $semAnimacao }) =>
     $semAnimacao
@@ -90,7 +94,9 @@ export const Janela = styled.article`
     transform: ${({ $posicao }) =>
       $posicao === 0
         ? "translateX(0%) scale(1)"
-        : `translateX(${$posicao * 82}%) scale(0.82)`};
+        : $posicao === 2
+          ? "translateX(0%) scale(0.82)"
+          : `translateX(${$posicao * 82}%) scale(0.82)`};
   }
 
   @media (prefers-reduced-motion: reduce) {
