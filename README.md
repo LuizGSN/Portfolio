@@ -6,6 +6,8 @@ Portfólio pessoal de **LuizGSN** — Suporte Técnico e Desenvolvimento Full St
 
 **Site publicado:** https://portfolio-luizgsn.vercel.app
 
+![Portfólio LuizGSN — identidade Janela do Sistema](docs/images/portfolio.png)
+
 ## ✨ Funcionalidades
 - **Tema escuro como padrão, com toggle claro/escuro:** persistência em `localStorage`, respeita `prefers-color-scheme` e carrega o tema certo antes do primeiro render (sem flash)
 - **Hero estático:** título em caixa alta com efeito glitch sutil (desativado com `prefers-reduced-motion`)
