@@ -177,7 +177,7 @@ export const textos = {
         {
           destaque: 'Diagnóstico e automação para suporte técnico',
           descricao:
-            ' — ferramenta que estou implementando no meu trabalho: agente Python no Windows, API REST e dashboard para diagnosticar estações e resolver o básico sem deslocamento.',
+            ' — ferramenta que estou implementando no meu trabalho: agente Python no Windows, API REST e dashboard das estações.',
         },
         {
           destaque: 'Controle financeiro pessoal full stack',
@@ -402,7 +402,7 @@ export const textos = {
         {
           destaque: 'Diagnostics and automation for technical support',
           descricao:
-            " — a tool I'm rolling out in my day job: a Python agent on Windows, a REST API and a dashboard to diagnose workstations and handle the basics without leaving my desk.",
+            " — a tool I'm rolling out in my day job: a Python agent on Windows, a REST API and a workstation dashboard.",
         },
         {
           destaque: 'Full stack personal finance management',

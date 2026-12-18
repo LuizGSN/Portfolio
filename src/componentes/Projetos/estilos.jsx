@@ -35,7 +35,7 @@ export const Palco = styled.div`
   position: relative;
   width: 100%;
   max-width: 1100px;
-  height: 460px;
+  height: 492px;
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -47,7 +47,7 @@ export const Palco = styled.div`
   }
 
   @media (min-width: 860px) {
-    height: 475px;
+    height: 502px;
   }
 `;
 
@@ -56,10 +56,10 @@ export const Janela = styled.article`
   left: 50%;
   top: 50%;
   width: min(78vw, 340px);
-  height: 435px;
+  height: 467px;
   /* Metade da largura/altura: centraliza sem usar o transform. */
   margin-left: calc(min(78vw, 340px) / -2);
-  margin-top: -217.5px;
+  margin-top: -233.5px;
   display: flex;
   flex-direction: column;
   border-radius: 6px;
@@ -88,9 +88,9 @@ export const Janela = styled.article`
 
   @media (min-width: 860px) {
     width: 380px;
-    height: 450px;
+    height: 477px;
     margin-left: -190px;
-    margin-top: -225px;
+    margin-top: -238.5px;
     transform: ${({ $posicao }) =>
       $posicao === 0
         ? "translateX(0%) scale(1)"
