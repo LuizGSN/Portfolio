@@ -11,9 +11,9 @@ export const textos = {
       locale: 'pt_BR',
       titulo: 'LuizGSN — Suporte Técnico | Desenvolvimento Full Stack',
       descricao:
-        'Portfólio de LuizGSN — Suporte Técnico e Desenvolvedor Full Stack em Fortaleza. Atendimento remoto a usuários, GLPI, Active Directory, infraestrutura de TI, React e Node.js. Resultados, projetos, formação, habilidades e contato.',
+        'Portfólio de LuizGSN — Suporte Técnico & Sistemas e Desenvolvimento Full Stack em Fortaleza. Atendimento remoto a usuários, GLPI, Active Directory, infraestrutura de TI, React e Node.js. Resultados, projetos, formação, habilidades e contato.',
       descricaoSocial:
-        'Portfólio de LuizGSN — Suporte Técnico e Desenvolvedor Full Stack em Fortaleza. Atendimento remoto a usuários, GLPI, Active Directory e infraestrutura de TI.',
+        'Portfólio de LuizGSN — Suporte Técnico & Sistemas e Desenvolvimento Full Stack em Fortaleza. Atendimento remoto a usuários, GLPI, Active Directory e infraestrutura de TI.',
     },
     cabecalho: {
       nav: ['Início', 'Resultados', 'Sobre', 'Experiência', 'Habilidades', 'Projetos', 'Formação', 'Contato'],
@@ -25,14 +25,14 @@ export const textos = {
       trocarIdioma: 'Trocar idioma',
     },
     hero: {
-      kicker: 'Suporte Técnico & Desenvolvedor Full Stack',
+      kicker: 'Suporte Técnico & Sistemas · Desenvolvimento Full Stack',
       texto:
-        'Suporte técnico remoto com GLPI, Active Directory e Microsoft 365, inglês fluente e base sólida em desenvolvimento Full Stack. Pronto para atuar de onde sua equipe estiver.',
+        'Suporte técnico remoto com GLPI, Active Directory e Microsoft 365, inglês fluente e desenvolvimento Full Stack em projetos pessoais. Pronto para atuar de onde sua equipe estiver.',
       verProjetos: 'Ver projetos',
       baixarCurriculo: 'Baixar currículo',
       areaDestaque: 'Área em destaque',
       areaSuporte: 'Suporte Técnico',
-      areaDev: 'Desenvolvedor Full Stack',
+      areaDev: 'Desenvolvimento Full Stack',
       atributos: ['Suporte técnico', 'Infraestrutura de TI', 'Desenvolvimento Full Stack', 'Inglês fluente'],
       faixa: ['GLPI', 'Active Directory', 'Microsoft 365', 'React', 'Node.js', 'PostgreSQL', 'Docker', 'Python'],
     },
@@ -58,13 +58,13 @@ export const textos = {
         [
           { texto: 'Sou ' },
           { texto: 'Suporte Técnico na Emilio Ribas', destaque: true },
-          { texto: ', com atuação em atendimento a usuários, Active Directory, GLPI e infraestrutura de TI. Também sou Desenvolvedor ' },
+          { texto: ', com atuação em atendimento a usuários, Active Directory, GLPI e infraestrutura de TI. Também desenvolvo em ' },
           { texto: 'Full Stack', destaque: true },
           { texto: ' com formação prática pela ' },
           { texto: 'Infinity School', destaque: true },
           { texto: ' e cursando ' },
           { texto: 'Análise e Desenvolvimento de Sistemas', destaque: true },
-          { texto: ' na Unifor. Combino sólida base técnica em ' },
+          { texto: ' na Unifor, em projetos pessoais. Trabalho com ' },
           { texto: 'JavaScript, React, Node.js e Python', destaque: true },
           { texto: ' com ' },
           { texto: '6 anos de experiência corporativa', destaque: true },
@@ -73,7 +73,7 @@ export const textos = {
         [
           { texto: 'Meu diferencial é unir ' },
           { texto: 'visão de negócios', destaque: true },
-          { texto: ' com habilidades técnicas avançadas. Como profissional ' },
+          { texto: ' com a prática diária do suporte. Como profissional ' },
           { texto: 'bilíngue', destaque: true },
           { texto: ', consigo colaborar em projetos internacionais e absorver conteúdos técnicos globais.' },
         ],
@@ -230,7 +230,7 @@ export const textos = {
     contato: {
       titulo: 'Vamos Conversar?',
       mensagem:
-        'Estou buscando uma oportunidade remota em suporte técnico. Se a sua equipe precisa de alguém que atenda usuários com calma, documente as soluções e cuide da infraestrutura de TI, vamos conversar!',
+        'Estou buscando uma oportunidade remota em suporte técnico, suporte a sistemas ou desenvolvimento. Se a sua equipe precisa de alguém que atenda usuários com calma, documente as soluções e cuide da infraestrutura de TI, vamos conversar!',
       whatsapp: 'Falar pelo WhatsApp',
       localizacao: 'Fortaleza, CE · Trabalho remoto',
     },
@@ -246,9 +246,9 @@ export const textos = {
       locale: 'en_US',
       titulo: 'LuizGSN — Technical Support | Full Stack Development',
       descricao:
-        'Portfolio of LuizGSN — Technical Support and Full Stack Developer in Fortaleza, Brazil. Remote user support, GLPI, Active Directory, IT infrastructure, React and Node.js. Results, projects, education, skills and contact.',
+        'Portfolio of LuizGSN — Technical & Systems Support and Full Stack Development in Fortaleza, Brazil. Remote user support, GLPI, Active Directory, IT infrastructure, React and Node.js. Results, projects, education, skills and contact.',
       descricaoSocial:
-        'Portfolio of LuizGSN — Technical Support and Full Stack Developer in Fortaleza, Brazil. Remote user support, GLPI, Active Directory and IT infrastructure.',
+        'Portfolio of LuizGSN — Technical & Systems Support and Full Stack Development in Fortaleza, Brazil. Remote user support, GLPI, Active Directory and IT infrastructure.',
     },
     cabecalho: {
       nav: ['Home', 'Results', 'About', 'Experience', 'Skills', 'Projects', 'Education', 'Contact'],
@@ -260,14 +260,14 @@ export const textos = {
       trocarIdioma: 'Switch language',
     },
     hero: {
-      kicker: 'Technical Support & Full Stack Developer',
+      kicker: 'Technical & Systems Support · Full Stack Development',
       texto:
-        'Remote technical support with GLPI, Active Directory and Microsoft 365, fluent English and a solid Full Stack development background. Ready to work from wherever your team is.',
+        'Remote technical support with GLPI, Active Directory and Microsoft 365, fluent English and Full Stack development in personal projects. Ready to work from wherever your team is.',
       verProjetos: 'View projects',
       baixarCurriculo: 'Download résumé',
       areaDestaque: 'Featured area',
       areaSuporte: 'Technical Support',
-      areaDev: 'Full Stack Developer',
+      areaDev: 'Full Stack Development',
       atributos: ['Technical Support', 'IT Infrastructure', 'Full Stack Development', 'Fluent English'],
       faixa: ['Technical Support', 'Active Directory', 'GLPI', 'Microsoft 365', '100% SLA', 'Fluent English', 'React', 'Node.js'],
     },
@@ -293,14 +293,14 @@ export const textos = {
         [
           { texto: "I'm a " },
           { texto: 'Technical Support specialist at Emilio Ribas', destaque: true },
-          { texto: ', working with user support, Active Directory, GLPI and Microsoft 365 — 1,016 tickets resolved since July 2026, all within SLA. I also build ' },
+          { texto: ', working with user support, Active Directory, GLPI and Microsoft 365 — 1,016 tickets resolved since July 2026, all within SLA. I also develop ' },
           { texto: 'full stack web applications', destaque: true },
           { texto: ", which gives me the full picture: from the user's ticket to the fix in the system." },
         ],
         [
           { texto: 'What sets me apart is combining ' },
           { texto: 'business vision', destaque: true },
-          { texto: ' with advanced technical skills. As a ' },
+          { texto: ' with day-to-day support practice. As a ' },
           { texto: 'bilingual professional', destaque: true },
           { texto: ' with 6 years of banking experience, I bring a rare mix of customer service, processes and technology to technical support.' },
         ],
@@ -455,7 +455,7 @@ export const textos = {
     contato: {
       titulo: "Let's Talk?",
       mensagem:
-        "I'm looking for a remote opportunity in technical support. If your team needs someone who supports users well, resolves within SLA and also understands code, get in touch.",
+        "I'm looking for a remote opportunity in technical support, systems support or development. If your team needs someone who supports users well, resolves within SLA and also understands code, get in touch.",
       whatsapp: 'Chat on WhatsApp',
       localizacao: 'Fortaleza, CE, Brazil · Remote work',
     },
