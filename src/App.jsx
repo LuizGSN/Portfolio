@@ -8,6 +8,10 @@ import Rodape from './componentes/Rodape/Rodape';
 import PaginaInicial from './paginas/PaginaInicial';
 import { IdiomaProvider } from './idioma/Idioma';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 import { Analytics } from "@vercel/analytics/react";
 
 // Escuro é o padrão de verdade: só abre claro se o visitante já tiver
@@ -86,47 +90,59 @@ function App() {
     return () => window.removeEventListener('scroll', aoRolar);
   }, []);
 
-  // Entrada das seções em cascata ao rolar, como na prévia aprovada:
-  // IntersectionObserver adiciona .secao-visivel uma vez e os filhos
-  // diretos entram escalonados (ver EstiloGlobal). Sem JS ou com
-  // prefers-reduced-motion, nada fica escondido.
+  // Spawn das janelas do sistema (Solo Leveling): cada card materializa
+  // ao entrar na tela — varredura de cima pra baixo, flicker de glitch,
+  // flash azul na borda e assentamento com leve overshoot. Os coverflows
+  // (Projetos/Habilidades) spawnam como palco inteiro, sem tocar no
+  // transform dos cards internos.
   useEffect(() => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return undefined;
     }
-    document.documentElement.classList.add('com-reveal');
-    const secoes = document.querySelectorAll('section[id]:not(#inicio)');
-    secoes.forEach((secao) => {
-      [...secao.children].forEach((filho, indice) => {
-        filho.style.setProperty('--i', indice);
+    // Sem layout (testes/jsdom) o ScrollTrigger não tem o que medir.
+    if (!document.documentElement.scrollHeight) return undefined;
+    const ctx = gsap.context(() => {
+      const alvos = gsap.utils.toArray(
+        '#sobre img, #experiencia article, #formacao article, #resultados article, #projetos > div, #habilidades > div, #contato > div',
+      );
+      alvos.forEach((alvo) => {
+        gsap
+          .timeline({
+            scrollTrigger: { trigger: alvo, start: 'top 88%', once: true },
+            defaults: { ease: 'power3.out' },
+          })
+          .fromTo(
+            alvo,
+            {
+              clipPath: 'inset(0 0 100% 0)',
+              y: 46,
+              scale: 0.96,
+              opacity: 0,
+              filter: 'brightness(2.4) saturate(1.6)',
+              boxShadow: '0 0 0 1px rgba(56,182,255,0.9), 0 0 42px rgba(56,182,255,0.55)',
+            },
+            {
+              clipPath: 'inset(0 0 0% 0)',
+              y: 0,
+              scale: 1.012,
+              opacity: 1,
+              filter: 'brightness(1) saturate(1)',
+              duration: 0.55,
+            },
+          )
+          .to(alvo, { opacity: 0.35, duration: 0.05 }, '-=0.28')
+          .to(alvo, { opacity: 1, duration: 0.05 })
+          .to(alvo, { opacity: 0.6, duration: 0.04 })
+          .to(alvo, {
+            opacity: 1,
+            scale: 1,
+            boxShadow: '0 0 0 1px rgba(56,182,255,0), 0 0 0 rgba(56,182,255,0)',
+            duration: 0.35,
+            clearProps: 'clipPath,filter,boxShadow,transform,opacity',
+          });
       });
     });
-    const observer = new IntersectionObserver(
-      (entradas) => {
-        entradas.forEach((entrada) => {
-          if (entrada.isIntersecting) {
-            entrada.target.classList.add('secao-visivel');
-            observer.unobserve(entrada.target);
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: '0px 0px 10% 0px' },
-    );
-    secoes.forEach((secao) => observer.observe(secao));
-    // Ao terminar a entrada, .revelado encerra a animação de reveal
-    // para o hover dos cards voltar a funcionar (fill both travaria
-    // o transform).
-    const aoTerminar = (evento) => {
-      if (evento.animationName === 'revelar-secao' || evento.animationName === 'entrar-missao') {
-        evento.target.classList.add('revelado');
-      }
-    };
-    document.addEventListener('animationend', aoTerminar);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('animationend', aoTerminar);
-      document.documentElement.classList.remove('com-reveal');
-    };
+    return () => ctx.revert();
   }, []);
 
   const alternarTema = useCallback(() => {
