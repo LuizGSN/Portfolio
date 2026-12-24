@@ -8,6 +8,9 @@ import Rodape from './componentes/Rodape/Rodape';
 import PaginaInicial from './paginas/PaginaInicial';
 import { IdiomaProvider } from './idioma/Idioma';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+import { Preloader, CursorAnel } from './componentes/Premium/Premium';
 import { Analytics } from "@vercel/analytics/react";
 
 // Escuro é o padrão de verdade: só abre claro se o visitante já tiver
@@ -129,6 +132,49 @@ function App() {
     };
   }, []);
 
+  // Spotlight dos cards: grava a posição do cursor em --mx/--my do card.
+  useEffect(() => {
+    const mover = (evento) => {
+      const card = evento.target.closest?.('section article');
+      if (!card) return;
+      const caixa = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${evento.clientX - caixa.left}px`);
+      card.style.setProperty('--my', `${evento.clientY - caixa.top}px`);
+    };
+    document.addEventListener('pointermove', mover, { passive: true });
+    return () => document.removeEventListener('pointermove', mover);
+  }, []);
+
+  // Rolagem suave (Lenis), padrão dos sites premiados. Âncoras internas
+  // deslizam com ele; reduced-motion desliga.
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    let raf;
+    const loop = (tempo) => {
+      lenis.raf(tempo);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    const aoClicar = (evento) => {
+      const link = evento.target.closest('a[href^="#"]');
+      if (!link) return;
+      const alvo = document.querySelector(link.getAttribute('href'));
+      if (alvo) {
+        evento.preventDefault();
+        lenis.scrollTo(alvo, { offset: -80, duration: 1.4 });
+      }
+    };
+    document.addEventListener('click', aoClicar);
+    return () => {
+      document.removeEventListener('click', aoClicar);
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, []);
+
   const alternarTema = useCallback(() => {
     setTemaDark((atual) => {
       const proximo = !atual;
@@ -141,6 +187,8 @@ function App() {
     <ThemeProvider theme={temaDark ? temaEscuro : temaClaro}>
       <IdiomaProvider>
       <EstiloGlobal />
+      <Preloader />
+      <CursorAnel />
       <div className="barra-progresso" style={{ width: `${progresso}%` }} aria-hidden="true" />
       <div className="fundo-quest" aria-hidden="true">
         {caixasQuest.map((caixa, indice) => (

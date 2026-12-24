@@ -17,6 +17,29 @@ const EstiloGlobal = createGlobalStyle`
     scroll-margin-top: 6rem;
   }
 
+  /* Spotlight: brilho azul que segue o cursor dentro dos cards.
+     As variáveis --mx/--my são atualizadas no App (pointermove). */
+  section article {
+    position: relative;
+  }
+  section article::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(56, 182, 255, 0.14),
+      transparent 65%
+    );
+  }
+  section article:hover::after {
+    opacity: 1;
+  }
+
   /* Divisor entre seções: grade de pontos SVG (estilo Haikei) no azul da identidade */
   section[id] + section[id] {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24' viewBox='0 0 72 24'%3E%3Cg fill='%2338B6FF' fill-opacity='0.35'%3E%3Ccircle cx='6' cy='12' r='1.4'/%3E%3Ccircle cx='24' cy='12' r='1.4'/%3E%3Ccircle cx='42' cy='12' r='1.4'/%3E%3Ccircle cx='60' cy='12' r='1.4'/%3E%3C/g%3E%3C/svg%3E");

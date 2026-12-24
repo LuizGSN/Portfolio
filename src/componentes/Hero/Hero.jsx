@@ -36,6 +36,7 @@ import {
 import { FaGithub, FaLinkedin, FaFileDownload } from 'react-icons/fa';
 import NumeroAnimado from '../NumeroAnimado';
 import { useIdioma } from '../../idioma/Idioma';
+import { Magnetico } from '../Premium/Premium';
 
 // Status por perfil: trocar Suporte Técnico <-> Desenvolvedor Full Stack
 // muda os valores das barras e dos contadores (animados), não só a cor.
@@ -124,9 +125,9 @@ function Hero() {
           <motion.div variants={sobe}><TextoHero>{t.hero.texto}</TextoHero></motion.div>
 
           <motion.div variants={sobe}><AcoesHero>
-            <BotaoMotion as="a" href="#projetos" aria-label={t.hero.verProjetos} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} transition={{ type: "spring", stiffness: 320, damping: 18 }}>
+            <Magnetico><BotaoMotion as="a" href="#projetos" aria-label={t.hero.verProjetos} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} transition={{ type: "spring", stiffness: 320, damping: 18 }}>
               {t.hero.verProjetos}
-            </BotaoMotion>
+            </BotaoMotion></Magnetico>
             <LinkVerMais
               as="button"
               type="button"

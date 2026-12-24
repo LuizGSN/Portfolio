@@ -30,3 +30,12 @@ window.matchMedia =
     removeListener: () => {},
     dispatchEvent: () => false,
   }));
+
+// Lenis observa o tamanho da página; jsdom não tem ResizeObserver.
+globalThis.ResizeObserver =
+  globalThis.ResizeObserver ||
+  class {
+    observe() {}
+    disconnect() {}
+    unobserve() {}
+  };
