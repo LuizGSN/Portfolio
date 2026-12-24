@@ -24,7 +24,7 @@ import TituloSecao from "../TituloSecao";
 import { useIdioma } from "../../idioma/Idioma";
 
 const estatisticasMeta = [
-  { icone: <FaTicketAlt />, valorAnimado: 1016, destaque: true },
+  { icone: <FaTicketAlt />, valorAnimado: 1100, destaque: true },
   { icone: <FaCheckCircle /> },
   { icone: <FaChartLine />, valorAnimado: 264 },
   { icone: <FaCalendarAlt /> },
@@ -36,7 +36,7 @@ const mesesValores = [
   { valor: 200 },
   { valor: 264, pico: true },
   { valor: 210 },
-  { valor: 75 },
+  { valor: 159 },
 ];
 
 function Resultados() {

@@ -40,7 +40,7 @@ export const textos = {
       titulo: 'Resultados',
       subtitulo: 'Números reais do suporte técnico na Emilio Ribas, extraídos do GLPI.',
       estatisticas: [
-        { numero: '1.016', rotulo: 'chamados resolvidos desde jul/2026' },
+        { numero: '1.100', rotulo: 'chamados resolvidos desde jul/2026' },
         { numero: '100%', rotulo: 'dos chamados dentro do SLA' },
         { numero: '264', rotulo: 'chamados no mês de pico (out/2026)' },
         { numero: '6', rotulo: 'meses de operação, de jul a dez/2026' },
@@ -48,7 +48,7 @@ export const textos = {
       tituloGrafico: 'Chamados resolvidos por mês',
       legendaGrafico: 'Emilio Ribas · suporte técnico · fonte: painel GLPI/Grafana',
       ariaGrafico:
-        'Chamados resolvidos por mês: julho 114, agosto 153, setembro 200, outubro 264, novembro 210, dezembro 75 (parcial)',
+        'Chamados resolvidos por mês: julho 114, agosto 153, setembro 200, outubro 264, novembro 210, dezembro 159 (parcial)',
       meses: ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez*'],
       notaGrafico: '* Dezembro parcial, até 09/12/2026.',
     },
@@ -107,7 +107,7 @@ export const textos = {
             'Atendimento remoto a usuários em ambiente de saúde',
             'Gestão de chamados e ativos de TI com GLPI',
             'Suporte a Active Directory, Microsoft 365 e infraestrutura de TI',
-            { texto: '1.016 chamados resolvidos, 100% dentro do SLA (jul–dez/2026)', destaque: true },
+            { texto: '1.100 chamados resolvidos, 100% dentro do SLA (jul–dez/2026)', destaque: true },
           ],
         },
         {
@@ -158,7 +158,7 @@ export const textos = {
       devGrupos: ['Front-end', 'Back-end e dados', 'Ferramentas'],
       trabalhoTitulo: 'Como eu trabalho',
       evidencias: [
-        { nome: 'Priorização', prova: '1.016 chamados, 100% dentro do SLA' },
+        { nome: 'Priorização', prova: '1.100 chamados, 100% dentro do SLA' },
         { nome: 'Comunicação', prova: 'Atendimento remoto diário · inglês fluente' },
         { nome: 'Resolução de problemas', prova: 'Diagnóstico no suporte e nos projetos' },
         { nome: 'Trabalho em equipe', prova: 'Mentoria no Itaú · +47% de satisfação' },
@@ -275,7 +275,7 @@ export const textos = {
       titulo: 'Results',
       subtitulo: 'Real technical support numbers at Emilio Ribas, taken from GLPI.',
       estatisticas: [
-        { numero: '1,016', rotulo: 'tickets resolved since Jul 2026' },
+        { numero: '1,100', rotulo: 'tickets resolved since Jul 2026' },
         { numero: '100%', rotulo: 'of tickets within SLA' },
         { numero: '264', rotulo: 'tickets in the peak month (Oct 2026)' },
         { numero: '6', rotulo: 'months of operation, Jul–Dec 2026' },
@@ -283,7 +283,7 @@ export const textos = {
       tituloGrafico: 'Tickets resolved per month',
       legendaGrafico: 'Emilio Ribas · technical support · source: GLPI/Grafana dashboard',
       ariaGrafico:
-        'Tickets resolved per month: July 114, August 153, September 200, October 264, November 210, December 75 (partial)',
+        'Tickets resolved per month: July 114, August 153, September 200, October 264, November 210, December 159 (partial)',
       meses: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec*'],
       notaGrafico: '* December is partial, through Dec 9, 2026.',
     },
@@ -293,7 +293,7 @@ export const textos = {
         [
           { texto: "I'm a " },
           { texto: 'Technical Support specialist at Emilio Ribas', destaque: true },
-          { texto: ', working with user support, Active Directory, GLPI and Microsoft 365 — 1,016 tickets resolved since July 2026, all within SLA. I also develop ' },
+          { texto: ', working with user support, Active Directory, GLPI and Microsoft 365 — 1,100 tickets resolved since July 2026, all within SLA. I also develop ' },
           { texto: 'full stack web applications', destaque: true },
           { texto: ", which gives me the full picture: from the user's ticket to the fix in the system." },
         ],
@@ -332,7 +332,7 @@ export const textos = {
             'Remote user support in a healthcare environment',
             'Ticket and IT asset management with GLPI',
             'Support for Active Directory, Microsoft 365 and IT infrastructure',
-            { texto: '1,016 tickets resolved, 100% within SLA (Jul–Dec 2026)', destaque: true },
+            { texto: '1,100 tickets resolved, 100% within SLA (Jul–Dec 2026)', destaque: true },
           ],
         },
         {
@@ -383,7 +383,7 @@ export const textos = {
       devGrupos: ['Front-end', 'Back-end & Data', 'Tools'],
       trabalhoTitulo: 'How I Work',
       evidencias: [
-        { nome: 'Prioritization', prova: '1,016 tickets, 100% within SLA' },
+        { nome: 'Prioritization', prova: '1,100 tickets, 100% within SLA' },
         { nome: 'Communication', prova: 'Daily remote support · fluent English' },
         { nome: 'Problem-solving', prova: 'Diagnostics in support and in projects' },
         { nome: 'Teamwork', prova: 'Mentoring at Itaú · +47% satisfaction' },
