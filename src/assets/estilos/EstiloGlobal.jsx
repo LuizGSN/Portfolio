@@ -51,6 +51,39 @@ const EstiloGlobal = createGlobalStyle`
     }
   }
 
+  /* Textura de metal na página inteira (só tema escuro), bem discreta */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('/imagens/textura-metal.webp') center / cover no-repeat;
+    opacity: ${({ theme }) => (theme.fundo === '#04070F' ? 0.07 : 0)};
+    mix-blend-mode: screen;
+  }
+
+  /* Barra de rolagem da janela do sistema */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: ${({ theme }) => theme.destaque} ${({ theme }) => theme.fundo};
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: ${({ theme }) => theme.fundo};
+    border-left: 1px solid ${({ theme }) => theme.borda};
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, ${({ theme }) => theme.destaque}, ${({ theme }) => theme.destaque2});
+    border: 2px solid ${({ theme }) => theme.fundo};
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: ${({ theme }) => theme.destaque};
+  }
+
   body {
     background-color: ${({ theme }) => theme.fundo};
     color: ${({ theme }) => theme.texto};

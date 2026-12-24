@@ -36,10 +36,14 @@ const NomeBoot = styled.p`
 `;
 
 const TrilhoBoot = styled.div`
-  width: min(260px, 70vw);
-  height: 3px;
-  background: rgba(56, 182, 255, 0.18);
+  width: min(300px, 76vw);
+  height: 14px;
+  border: 1px solid rgba(56, 182, 255, 0.55);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 26px, rgba(4, 7, 15, 0.9) 26px 29px),
+    rgba(56, 182, 255, 0.12);
   overflow: hidden;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 `;
 
 const encher = keyframes`
@@ -49,10 +53,12 @@ const encher = keyframes`
 
 const BarraBoot = styled.div`
   height: 100%;
-  background: #38b6ff;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 26px, rgba(4, 7, 15, 0.85) 26px 29px),
+    linear-gradient(90deg, #0284c7, #38b6ff, #bfe9ff);
   box-shadow: 0 0 16px #38b6ff;
   transform-origin: left;
-  animation: ${encher} 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ${encher} 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 `;
 
 const StatusBoot = styled.p`
@@ -81,15 +87,15 @@ export function Preloader() {
     document.body.style.overflow = 'hidden';
     const ctx = gsap.context(() => {
       gsap.to(nomeRef.current, {
-        duration: 0.9,
+        duration: 1.8,
         scrambleText: { text: 'LUIZGSN', chars: '01<>/[]{}=+*#', speed: 0.7 },
       });
     });
-    const t1 = setTimeout(() => setSaindo(true), 1050);
+    const t1 = setTimeout(() => setSaindo(true), 2350);
     const t2 = setTimeout(() => {
       setMontado(false);
       document.body.style.overflow = '';
-    }, 1550);
+    }, 2850);
     return () => {
       ctx.revert();
       clearTimeout(t1);
@@ -103,7 +109,7 @@ export function Preloader() {
     <TelaBoot $saindo={saindo} aria-hidden="true">
       <NomeBoot ref={nomeRef}>LUIZ<span>GSN</span></NomeBoot>
       <TrilhoBoot><BarraBoot /></TrilhoBoot>
-      <StatusBoot>[ sistema iniciando ]</StatusBoot>
+      <StatusBoot>[ carregando XP do jogador ]</StatusBoot>
     </TelaBoot>
   );
 }
@@ -186,37 +192,4 @@ export function CursorAnel() {
       <span className="ponto" />
     </Mira>
   );
-}
-
-/* ---------- Botão magnético (wrapper) ---------- */
-const Envolucro = styled.span`
-  display: inline-block;
-`;
-
-export function Magnetico({ children }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (reduzMovimento() || !window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) {
-      return undefined;
-    }
-    const el = ref.current;
-    const mover = (e) => {
-      const caixa = el.getBoundingClientRect();
-      gsap.to(el, {
-        x: (e.clientX - caixa.left - caixa.width / 2) * 0.32,
-        y: (e.clientY - caixa.top - caixa.height / 2) * 0.32,
-        duration: 0.4,
-        ease: 'power3.out',
-      });
-    };
-    const sair = () =>
-      gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' });
-    el.addEventListener('pointermove', mover);
-    el.addEventListener('pointerleave', sair);
-    return () => {
-      el.removeEventListener('pointermove', mover);
-      el.removeEventListener('pointerleave', sair);
-    };
-  }, []);
-  return <Envolucro ref={ref}>{children}</Envolucro>;
 }

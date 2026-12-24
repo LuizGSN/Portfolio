@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const NavbarContainer = styled.header`
   display: flex;
@@ -15,7 +15,17 @@ export const NavbarContainer = styled.header`
   border-bottom: 1px solid ${({ theme }) => theme.borda};
 `;
 
-export const NavLogo = styled.div`
+const varrerLogo = keyframes`
+  0% { background-position: 200% center; }
+  100% { background-position: -100% center; }
+`;
+
+const pulsarGSN = keyframes`
+  0%, 100% { text-shadow: 0 0 6px rgba(56, 182, 255, 0.35); }
+  50% { text-shadow: 0 0 18px rgba(56, 182, 255, 0.95); }
+`;
+
+export const NavLogo = styled.a`
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: 1.5rem;
   font-weight: 700;
@@ -27,10 +37,21 @@ export const NavLogo = styled.div`
   gap: 0;
   transition: transform 0.3s, color 0.3s;
 
-  &:hover {
-    color: ${({ theme }) => theme.destaque};
-    transform: translateY(-2px);
+  text-decoration: none;
+  animation: ${pulsarGSN} 2.6s ease-in-out infinite;
+  span {
+    background: linear-gradient(100deg, ${({ theme }) => theme.destaque} 20%, #ffffff 50%, ${({ theme }) => theme.destaque} 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ${varrerLogo} 3.2s linear infinite;
   }
+  &:hover {
+    transform: translateY(-2px) scale(1.04);
+    letter-spacing: 0.14em;
+  }
+  transition: transform 0.3s ease, letter-spacing 0.3s ease;
 
   span {
     color: ${({ theme }) => theme.destaque};

@@ -18,67 +18,6 @@ const fadeIn = keyframes`
 // já que não existe hover. O respeito a prefers-reduced-motion continua
 // valendo pela regra global em EstiloGlobal, que desliga as animações
 // nesse caso.
-const glitch = keyframes`
-  0%, 5% {
-    text-shadow: none;
-    transform: translateX(0);
-    clip-path: inset(0 0 0 0);
-  }
-  6% {
-    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(2px);
-  }
-  10% {
-    text-shadow: -4px 0 rgba(191, 233, 255, 0.9), 4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(-2px);
-  }
-  14% {
-    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(2px);
-  }
-  18%, 41% {
-    text-shadow: none;
-    transform: translateX(0);
-    clip-path: inset(0 0 0 0);
-  }
-  42% {
-    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(2px);
-    clip-path: inset(12% 0 58% 0);
-  }
-  46% {
-    text-shadow: -4px 0 rgba(191, 233, 255, 0.9), 4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(-2px);
-    clip-path: inset(62% 0 8% 0);
-  }
-  50% {
-    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(2px);
-    clip-path: inset(30% 0 40% 0);
-  }
-  54%, 73% {
-    text-shadow: none;
-    transform: translateX(0);
-    clip-path: inset(0 0 0 0);
-  }
-  74% {
-    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(2px);
-  }
-  78% {
-    text-shadow: -4px 0 rgba(191, 233, 255, 0.9), 4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(-2px);
-  }
-  82% {
-    text-shadow: 4px 0 rgba(191, 233, 255, 0.9), -4px 0 rgba(56, 182, 255, 0.9);
-    transform: translateX(2px);
-  }
-  86%, 100% {
-    text-shadow: none;
-    transform: translateX(0);
-    clip-path: inset(0 0 0 0);
-  }
-`;
 
 export const SecaoHero = styled.section`
   min-height: 100dvh;
@@ -93,7 +32,6 @@ export const SecaoHero = styled.section`
     content: '';
     position: absolute;
     inset: 0;
-    background: url('/imagens/textura-metal.webp') center / cover no-repeat;
     opacity: ${({ theme }) => (theme.fundo === '#04070F' ? 0.1 : 0)};
     mix-blend-mode: screen;
     pointer-events: none;
@@ -158,14 +96,10 @@ export const TituloHero = styled.h1`
      como na prévia aprovada (o glitch anterior continua por cima).
      Tocar no nome redesenha a linha: o clique alterna $repetir e a
      animação do ::after troca de nome, reiniciando. */
-  background: linear-gradient(92deg, ${({ theme }) => theme.texto} 30%, ${({ theme }) => theme.destaque} 68%, ${({ theme }) => theme.destaque2});
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: ${({ theme }) => theme.texto};
   filter: drop-shadow(0 0 18px ${({ theme }) => theme.brilho});
   position: relative;
   margin-bottom: 1.75rem;
-  animation: ${fadeIn} 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) 0.2s both;
 
   &::after {
     content: '';
@@ -179,9 +113,19 @@ export const TituloHero = styled.h1`
     animation: ${({ $repetir }) => ($repetir ? desenharLinhaB : desenharLinhaA)} 0.85s cubic-bezier(0.22, 0.8, 0.3, 1) 0.4s both;
   }
 
-  &:hover,
-  &:active {
-    animation: ${glitch} 0.8s infinite;
+  /* Letras do SplitText: cor sólida por trecho (o gradiente com
+     background-clip quebra quando as letras são separadas). */
+  > div {
+    color: ${({ theme }) => theme.texto};
+    -webkit-text-fill-color: ${({ theme }) => theme.texto};
+  }
+  > div:nth-child(n + 6) {
+    color: ${({ theme }) => theme.destaque};
+    -webkit-text-fill-color: ${({ theme }) => theme.destaque};
+  }
+  > div:nth-child(n + 10) {
+    color: ${({ theme }) => theme.destaque2};
+    -webkit-text-fill-color: ${({ theme }) => theme.destaque2};
   }
 `;
 

@@ -11,7 +11,7 @@ const sobe = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 110, damping: 17 } },
 };
-const cascata = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.25 } } };
+const cascata = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 2.45 } } };
 import {
   SecaoHero,
   JanelaHero,
@@ -36,7 +36,6 @@ import {
 import { FaGithub, FaLinkedin, FaFileDownload } from 'react-icons/fa';
 import NumeroAnimado from '../NumeroAnimado';
 import { useIdioma } from '../../idioma/Idioma';
-import { Magnetico } from '../Premium/Premium';
 
 // Status por perfil: trocar Suporte Técnico <-> Desenvolvedor Full Stack
 // muda os valores das barras e dos contadores (animados), não só a cor.
@@ -66,16 +65,16 @@ function Hero() {
       gsap.from(split.chars, {
         yPercent: 115,
         opacity: 0,
-        duration: 0.9,
+        duration: 1.15,
         ease: 'power4.out',
-        stagger: 0.04,
-        delay: 1.35,
-        onComplete: () => split.revert(),
+        stagger: 0.09,
+        delay: 2.55,
+
       });
       gsap.to(kickerRef.current, {
         duration: 1.4,
         scrambleText: { text: kickerRef.current.textContent, chars: '01<>/[]{}=+*#', speed: 0.6 },
-        delay: 1.2,
+        delay: 2.4,
       });
       gsap.to('.janela-hero', {
         y: 70,
@@ -125,9 +124,9 @@ function Hero() {
           <motion.div variants={sobe}><TextoHero>{t.hero.texto}</TextoHero></motion.div>
 
           <motion.div variants={sobe}><AcoesHero>
-            <Magnetico><BotaoMotion as="a" href="#projetos" aria-label={t.hero.verProjetos} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} transition={{ type: "spring", stiffness: 320, damping: 18 }}>
+            <BotaoMotion as="a" href="#projetos" aria-label={t.hero.verProjetos} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} transition={{ type: "spring", stiffness: 320, damping: 18 }}>
               {t.hero.verProjetos}
-            </BotaoMotion></Magnetico>
+            </BotaoMotion>
             <LinkVerMais
               as="button"
               type="button"
