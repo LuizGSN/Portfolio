@@ -48,13 +48,13 @@ export const CartaoEstatistica = styled.article`
   transition: transform 0.25s ease, border-color 0.25s ease;
 
   ${({ $destaque, theme }) => $destaque && `
-    box-shadow: 0 0 24px ${theme.brilhoVerde}, 0 0 24px ${theme.brilhoRoxo};
+    box-shadow: 0 0 24px ${theme.brilho}, 0 0 24px ${theme.brilhoSuave};
   `}
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 24px ${({ theme }) => theme.brilhoVerde},
-      0 0 24px ${({ theme }) => theme.brilhoRoxo};
+    box-shadow: 0 0 24px ${({ theme }) => theme.brilho},
+      0 0 24px ${({ theme }) => theme.brilhoSuave};
   }
 `;
 
@@ -140,7 +140,7 @@ export const Barra = styled.div`
   background-image:
     repeating-linear-gradient(0deg, rgba(255,255,255,0.14) 0 5px, transparent 5px 10px),
     linear-gradient(180deg, ${({ theme }) => theme.destaque2}, ${({ theme }) => theme.destaque});
-  box-shadow: 0 0 16px ${({ $pico, theme }) => ($pico ? theme.brilhoRoxo : theme.brilhoVerde)};
+  box-shadow: 0 0 16px ${({ $pico, theme }) => ($pico ? theme.brilhoSuave : theme.brilho)};
   transform-origin: bottom;
   /* Cresce em 1,2s só quando a seção entra na tela ($visivel) */
   @media (prefers-reduced-motion: no-preference) {

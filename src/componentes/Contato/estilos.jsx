@@ -1,8 +1,8 @@
 import styled, { keyframes } from 'styled-components';
 
 const brilhoContato = keyframes`
-  from { box-shadow: inset 0 0 30px ${({ theme }) => theme.brilhoVerde}, 0 0 24px ${({ theme }) => theme.brilhoVerde}; }
-  to { box-shadow: inset 0 0 70px ${({ theme }) => theme.brilhoRoxo}, 0 0 44px ${({ theme }) => theme.brilhoRoxo}; }
+  from { box-shadow: inset 0 0 30px ${({ theme }) => theme.brilho}, 0 0 24px ${({ theme }) => theme.brilho}; }
+  to { box-shadow: inset 0 0 70px ${({ theme }) => theme.brilhoSuave}, 0 0 44px ${({ theme }) => theme.brilhoSuave}; }
 `;
 const pulsarCTA = keyframes`
   0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }

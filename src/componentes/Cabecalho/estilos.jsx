@@ -102,7 +102,7 @@ export const IdiomaToggle = styled.div`
 
   button[aria-pressed='true'] {
     color: ${({ theme }) => theme.destaque};
-    background: ${({ theme }) => theme.brilhoVerde};
+    background: ${({ theme }) => theme.brilho};
     text-shadow: 0 0 10px ${({ theme }) => theme.destaque};
   }
 
@@ -210,7 +210,7 @@ export const MobileMenu = styled.nav`
     calc(100% - 10px) 100%, 0 100%, 0 10px
   );
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45),
-    0 0 24px ${({ theme }) => theme.brilhoVerde}, 0 0 24px ${({ theme }) => theme.brilhoRoxo};
+    0 0 24px ${({ theme }) => theme.brilho}, 0 0 24px ${({ theme }) => theme.brilhoSuave};
   z-index: 999;
   padding: 0.5rem 0.75rem 0.625rem;
   display: flex;

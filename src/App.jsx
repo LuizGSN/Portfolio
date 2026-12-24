@@ -1,6 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { ThemeProvider } from 'styled-components';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { temaClaro, temaEscuro } from './assets/estilos/Tema';
 import EstiloGlobal from './assets/estilos/EstiloGlobal';
 import Cabecalho from './componentes/Cabecalho/Cabecalho';
@@ -221,13 +220,9 @@ function App() {
         ))}
       </div>
       <div className="luz-cursor" ref={luzRef} aria-hidden="true" />
-      <Router>
-        <Cabecalho alternarTema={alternarTema} temaDark={temaDark} />
-        <Routes>
-          <Route path="/" element={<PaginaInicial />} />
-        </Routes>
-        <Rodape />
-      </Router>
+      <Cabecalho alternarTema={alternarTema} temaDark={temaDark} />
+      <PaginaInicial />
+      <Rodape />
       <SpeedInsights />
       <Analytics />
       </IdiomaProvider>

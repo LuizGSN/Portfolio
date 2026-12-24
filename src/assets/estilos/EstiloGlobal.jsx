@@ -102,8 +102,8 @@ const EstiloGlobal = createGlobalStyle`
     z-index: 0;
     pointer-events: none;
     background-image:
-      radial-gradient(280px 200px at 100% 100%, ${({ theme }) => theme.brilhoVerde}, transparent 55%),
-      radial-gradient(260px 180px at 100% 0%, ${({ theme }) => theme.brilhoRoxo}, transparent 55%);
+      radial-gradient(280px 200px at 100% 100%, ${({ theme }) => theme.brilho}, transparent 55%),
+      radial-gradient(260px 180px at 100% 0%, ${({ theme }) => theme.brilhoSuave}, transparent 55%);
   }
 
   @media (min-width: 769px) {
@@ -113,8 +113,8 @@ const EstiloGlobal = createGlobalStyle`
       inset: 0;
       height: auto;
       background-image:
-        radial-gradient(600px 420px at 85% 92%, ${({ theme }) => theme.brilhoVerde}, transparent 70%),
-        radial-gradient(520px 360px at 92% 0%, ${({ theme }) => theme.brilhoRoxo}, transparent 70%);
+        radial-gradient(600px 420px at 85% 92%, ${({ theme }) => theme.brilho}, transparent 70%),
+        radial-gradient(520px 360px at 92% 0%, ${({ theme }) => theme.brilhoSuave}, transparent 70%);
     }
   }
 
@@ -250,11 +250,11 @@ const EstiloGlobal = createGlobalStyle`
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.45s ease;
-    background: radial-gradient(circle, ${({ theme }) => theme.brilhoVerde} 0%, transparent 62%);
+    background: radial-gradient(circle, ${({ theme }) => theme.brilho} 0%, transparent 62%);
     will-change: transform;
   }
   html[data-area='dev'] .luz-cursor {
-    background: radial-gradient(circle, ${({ theme }) => theme.brilhoRoxo} 0%, transparent 62%);
+    background: radial-gradient(circle, ${({ theme }) => theme.brilhoSuave} 0%, transparent 62%);
   }
   @media (hover: none), (pointer: coarse) {
     .luz-cursor { display: none; }

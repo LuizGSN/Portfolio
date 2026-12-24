@@ -162,7 +162,7 @@ export const TituloHero = styled.h1`
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px ${({ theme }) => theme.brilhoVerde});
+  filter: drop-shadow(0 0 18px ${({ theme }) => theme.brilho});
   position: relative;
   margin-bottom: 1.75rem;
   animation: ${fadeIn} 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) 0.2s both;
@@ -307,11 +307,11 @@ export const JanelaHero = styled.div`
   overflow: hidden;
   /* Primeira camada: brilho que segue o toque/cursor (--mx/--my) */
   background:
-    radial-gradient(420px 300px at var(--mx, 80%) var(--my, 0%), ${({ theme }) => theme.brilhoVerde}, transparent 70%) padding-box,
+    radial-gradient(420px 300px at var(--mx, 80%) var(--my, 0%), ${({ theme }) => theme.brilho}, transparent 70%) padding-box,
     ${({ theme }) => theme.cartaoFundo} padding-box,
     ${({ theme }) => theme.cartaoBorda} border-box;
   border: 1px solid transparent;
-  box-shadow: 0 0 42px ${({ theme }) => theme.brilhoVerde}, 0 0 42px ${({ theme }) => theme.brilhoRoxo}, inset 0 0 60px ${({ theme }) => theme.brilhoVerde};
+  box-shadow: 0 0 42px ${({ theme }) => theme.brilho}, 0 0 42px ${({ theme }) => theme.brilhoSuave}, inset 0 0 60px ${({ theme }) => theme.brilho};
   clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
   transition: box-shadow 0.35s ease;
   &::before, &::after {

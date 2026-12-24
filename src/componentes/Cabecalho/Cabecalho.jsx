@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import {
   NavbarContainer,
   NavLogo,
@@ -36,7 +35,6 @@ export default function Cabecalho({ alternarTema, temaDark }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
-  const location = useLocation();
   const botaoMenuRef = useRef(null);
 
   useEffect(() => {
@@ -90,14 +88,6 @@ export default function Cabecalho({ alternarTema, temaDark }) {
     };
   }, [mobileOpen]);
 
-  useEffect(() => {
-    if (location.hash) {
-      setActiveSection(location.hash);
-    } else if (window.scrollY < 100) {
-      setActiveSection(null);
-    }
-  }, [location]);
-
   const handleNavigation = (path, isHash = false) => {
     const estavaAberto = mobileOpen;
     setMobileOpen(false);
@@ -124,17 +114,16 @@ export default function Cabecalho({ alternarTema, temaDark }) {
       return window.scrollY < 100 && !activeSection;
     }
     if (isHash) {
-      return activeSection === path || location.hash === path;
+      return activeSection === path;
     }
-    return location.pathname === path;
+    return false;
   };
 
   return (
     <>
       <NavbarContainer $scrolled={scrolled}>
         <NavLogo
-          as={Link}
-          to="/"
+          href="/"
           onClick={(e) => { e.preventDefault(); handleNavigation('/'); }}
         >
           <span>Luiz</span>GSN

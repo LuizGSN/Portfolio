@@ -68,8 +68,8 @@ export const Janela = styled.article`
     ${({ theme }) => theme.cartaoBorda} border-box;
   border: 1px solid transparent;
   box-shadow: ${({ theme }) => theme.sombra},
-    0 0 28px ${({ theme }) => theme.brilhoVerde},
-    0 0 28px ${({ theme }) => theme.brilhoRoxo};
+    0 0 28px ${({ theme }) => theme.brilho},
+    0 0 28px ${({ theme }) => theme.brilhoSuave};
   /* Com 4 projetos, a posição 2 é o card escondido atrás do central. */
   transform: ${({ $posicao }) =>
     $posicao === 0
@@ -241,8 +241,8 @@ export const BotaoLink = styled.a`
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: 0 0 18px ${({ theme }) => theme.brilhoVerde},
-        0 0 18px ${({ theme }) => theme.brilhoRoxo};
+      box-shadow: 0 0 18px ${({ theme }) => theme.brilho},
+        0 0 18px ${({ theme }) => theme.brilhoSuave};
     }
   }
 

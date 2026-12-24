@@ -86,8 +86,8 @@ export const Janela = styled.article`
     ${({ theme }) => theme.cartaoBorda} border-box;
   border: 1px solid transparent;
   box-shadow: ${({ theme }) => theme.sombra},
-    0 0 28px ${({ theme }) => theme.brilhoVerde},
-    0 0 28px ${({ theme }) => theme.brilhoRoxo};
+    0 0 28px ${({ theme }) => theme.brilho},
+    0 0 28px ${({ theme }) => theme.brilhoSuave};
   /* Centralizada pelo meio (translate -50%,-50%): ao escalar para a
      ponta o card não "quica" na vertical durante o giro. */
   transform: translate(-50%, -50%)
@@ -215,7 +215,7 @@ export const ItemInventario = styled.div`
   @media (hover: hover) {
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 16px ${({ theme }) => theme.brilhoVerde}, 0 0 16px ${({ theme }) => theme.brilhoRoxo};
+      box-shadow: 0 0 16px ${({ theme }) => theme.brilho}, 0 0 16px ${({ theme }) => theme.brilhoSuave};
     }
   }
 
