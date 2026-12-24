@@ -61,6 +61,16 @@ const BarraBoot = styled.div`
   animation: ${encher} 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 `;
 
+const PorcentagemBoot = styled.p`
+  font-family: ${({ theme }) => theme.fonteDisplay};
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #38b6ff;
+  text-shadow: 0 0 14px rgba(56, 182, 255, 0.8);
+  margin: 0;
+`;
+
 const StatusBoot = styled.p`
   font-size: 0.8rem;
   letter-spacing: 0.3em;
@@ -70,6 +80,7 @@ const StatusBoot = styled.p`
 `;
 
 export function Preloader() {
+  const [porcentagem, setPorcentagem] = useState(0);
   const [saindo, setSaindo] = useState(false);
   const [montado, setMontado] = useState(true);
   const nomeRef = useRef(null);
@@ -91,6 +102,13 @@ export function Preloader() {
         scrambleText: { text: 'LUIZGSN', chars: '01<>/[]{}=+*#', speed: 0.7 },
       });
     });
+    const inicio = performance.now();
+    const relogio = setInterval(() => {
+      const progresso = Math.min(1, (performance.now() - inicio) / 3100);
+      // desacelera no fim, igual barra de XP de verdade
+      setPorcentagem(Math.round((1 - Math.pow(1 - progresso, 2.2)) * 100));
+      if (progresso >= 1) clearInterval(relogio);
+    }, 40);
     const t1 = setTimeout(() => setSaindo(true), 3450);
     const t2 = setTimeout(() => {
       setMontado(false);
@@ -98,6 +116,7 @@ export function Preloader() {
     }, 3950);
     return () => {
       ctx.revert();
+      clearInterval(relogio);
       clearTimeout(t1);
       clearTimeout(t2);
       document.body.style.overflow = '';
@@ -109,6 +128,7 @@ export function Preloader() {
     <TelaBoot $saindo={saindo} aria-hidden="true">
       <NomeBoot ref={nomeRef}>LUIZ<span>GSN</span></NomeBoot>
       <TrilhoBoot><BarraBoot /></TrilhoBoot>
+      <PorcentagemBoot>{porcentagem}%</PorcentagemBoot>
       <StatusBoot>[ carregando XP do jogador ]</StatusBoot>
     </TelaBoot>
   );
