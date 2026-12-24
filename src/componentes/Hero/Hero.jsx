@@ -21,7 +21,6 @@ import {
   BotaoArea,
   Atributos,
   Atributo,
-  FaixaFerramentas,
   HeroContainer,
   ConteudoHero,
   KickerHero,
@@ -174,9 +173,6 @@ function Hero() {
           </Atributos></motion.div>
         </ConteudoHero></motion.div>
         </JanelaHero>
-        <FaixaFerramentas aria-hidden="true">
-          <div>{[...t.hero.faixa, ...t.hero.faixa].map((f, i) => <span key={i}>{f}</span>)}</div>
-        </FaixaFerramentas>
       </HeroContainer>
     </SecaoHero>
   );

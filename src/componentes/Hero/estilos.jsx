@@ -240,7 +240,6 @@ export const IconeRedeSocial = styled.a`
 `;
 
 const encherBarra = keyframes`from { width: 0; }`;
-const rolarFaixa = keyframes`from { transform: translateX(0); } to { transform: translateX(-50%); }`;
 const pulsarAviso = keyframes`0%,100% { opacity: 1; } 50% { opacity: 0.45; }`;
 /* Varredura de brilho na janela (hudScan da prévia): parada a maior
    parte do ciclo, atravessa rápido no fim. */
@@ -325,17 +324,4 @@ export const Atributo = styled.div`
   b::after { content: ''; position: absolute; inset: 0;
       background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.35) 50%, transparent 80%);
       animation: ${brilhoBarra} 2.9s ease-in-out infinite; }
-`;
-export const FaixaFerramentas = styled.div`
-  margin-top: 2rem; overflow: hidden; white-space: nowrap;
-  border-top: 1px solid ${({ theme }) => theme.borda}; border-bottom: 1px solid ${({ theme }) => theme.borda};
-  padding: 0.7rem 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  div { display: inline-flex; gap: 2.5rem; padding-right: 2.5rem; animation: ${rolarFaixa} 30s linear infinite; }
-  span { font-family: ${({ theme }) => theme.fonteDisplay}; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.85rem; color: ${({ theme }) => theme.textoSuave}; }
-  span::after { content: '◆'; margin-left: 2.5rem; color: ${({ theme }) => theme.destaque}; font-size: 0.6rem; vertical-align: middle; }
-  &:hover div { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) {
-    white-space: normal;
-    div { animation: none; flex-wrap: wrap; }
-  }
 `;

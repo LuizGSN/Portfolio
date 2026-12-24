@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import gsap from 'gsap';
+import { useIdioma } from '../../idioma/Idioma';
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 
 gsap.registerPlugin(ScrambleTextPlugin);
@@ -206,5 +207,56 @@ export function CursorAnel() {
       </div>
       <span className="ponto" />
     </Mira>
+  );
+}
+
+
+/* ---------- Marquee de ferramentas (entre hero e Resultados) ---------- */
+const rolarFaixa = keyframes`
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+`;
+
+const Faixa = styled.div`
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid ${({ theme }) => theme.borda};
+  border-bottom: 1px solid ${({ theme }) => theme.borda};
+  padding: 0.85rem 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  div {
+    display: inline-flex;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    animation: ${rolarFaixa} 30s linear infinite;
+  }
+  span {
+    font-family: ${({ theme }) => theme.fonteDisplay};
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: ${({ theme }) => theme.textoSuave};
+  }
+  span::after {
+    content: '◆';
+    margin-left: 2.5rem;
+    color: ${({ theme }) => theme.destaque};
+    font-size: 0.6rem;
+    vertical-align: middle;
+  }
+  &:hover div { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    white-space: normal;
+    div { animation: none; flex-wrap: wrap; }
+  }
+`;
+
+export function MarqueeFerramentas() {
+  const { t } = useIdioma();
+  return (
+    <Faixa aria-hidden="true">
+      <div>{[...t.hero.faixa, ...t.hero.faixa].map((f, i) => <span key={i}>{f}</span>)}</div>
+    </Faixa>
   );
 }
