@@ -283,7 +283,8 @@ const Faixa = styled.div`
     }
     span {
       writing-mode: vertical-rl;
-      transform: rotate(180deg);
+      text-orientation: upright;
+      letter-spacing: 0.35em;
     }
     span::after {
       margin-left: 0;
