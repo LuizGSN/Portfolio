@@ -159,12 +159,12 @@ function App() {
     };
     raf = requestAnimationFrame(loop);
     const aoClicar = (evento) => {
-      const link = evento.target.closest('a[href^="#"]');
+      const link = evento.target.closest('a[href^="#"]:not([data-nav])');
       if (!link) return;
       const alvo = document.querySelector(link.getAttribute('href'));
       if (alvo) {
         evento.preventDefault();
-        lenis.scrollTo(alvo, { offset: -80, duration: 1.4 });
+        lenis.scrollTo(alvo, { offset: 16, duration: 1.4 });
       }
     };
     document.addEventListener('click', aoClicar);

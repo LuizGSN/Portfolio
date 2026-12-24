@@ -128,6 +128,7 @@ const EstiloGlobal = createGlobalStyle`
      conteúdo, blur leve e baixa opacidade, abrindo e fechando
      devagar. Decorativas, pointer-events none. */
   .fundo-quest {
+    opacity: ${({ theme }) => (theme.fundo === '#04070F' ? 1 : 0.35)};
     position: fixed;
     inset: 0;
     z-index: 0;

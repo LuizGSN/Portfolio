@@ -69,11 +69,15 @@ export function Preloader() {
   const nomeRef = useRef(null);
 
   useEffect(() => {
-    if (reduzMovimento() || sessionStorage.getItem('boot-visto')) {
+    let jaViu = false;
+    try {
+      jaViu = Boolean(sessionStorage.getItem('boot-visto'));
+      sessionStorage.setItem('boot-visto', '1');
+    } catch { /* armazenamento indisponível: boot roda normal */ }
+    if (reduzMovimento() || jaViu) {
       setMontado(false);
       return undefined;
     }
-    sessionStorage.setItem('boot-visto', '1');
     document.body.style.overflow = 'hidden';
     const ctx = gsap.context(() => {
       gsap.to(nomeRef.current, {

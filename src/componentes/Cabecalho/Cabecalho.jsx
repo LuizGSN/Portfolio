@@ -145,6 +145,7 @@ export default function Cabecalho({ alternarTema, temaDark }) {
             <NavItem
               key={item.path}
               href={item.path}
+              data-nav="true"
               $active={isActive(item.path, item.isHash)}
               onClick={(e) => { e.preventDefault(); handleNavigation(item.path, item.isHash); }}
             >

@@ -68,7 +68,7 @@ export const NumeroEstatistica = styled.p`
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: clamp(1.8rem, 5vw, 2.4rem);
   font-weight: 700;
-  background: ${({ theme }) => theme.cartaoBorda};
+  background: linear-gradient(90deg, ${({ theme }) => theme.destaque}, ${({ theme }) => theme.destaque2});
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
