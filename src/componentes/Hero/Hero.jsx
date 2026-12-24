@@ -11,7 +11,7 @@ const sobe = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 110, damping: 17 } },
 };
-const cascata = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } } };
+const cascata = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.25 } } };
 import {
   SecaoHero,
   JanelaHero,
@@ -69,13 +69,13 @@ function Hero() {
         duration: 0.9,
         ease: 'power4.out',
         stagger: 0.04,
-        delay: 0.25,
+        delay: 1.35,
         onComplete: () => split.revert(),
       });
       gsap.to(kickerRef.current, {
         duration: 1.4,
         scrambleText: { text: kickerRef.current.textContent, chars: '01<>/[]{}=+*#', speed: 0.6 },
-        delay: 0.1,
+        delay: 1.2,
       });
       gsap.to('.janela-hero', {
         y: 70,
@@ -85,7 +85,7 @@ function Hero() {
       });
     });
     return () => ctx.revert();
-  }, [reduzirMovimento, t.hero.kicker]);
+  }, [reduzirMovimento]); // eslint-disable-line react-hooks/exhaustive-deps -- roda uma vez, após o preloader
   const [repetirLinha, setRepetirLinha] = useState(false);
   // Expõe a área escolhida para o fundo global: a luz que segue o mouse
   // (desktop) fica azul no perfil de suporte e roxa no de desenvolvedor.

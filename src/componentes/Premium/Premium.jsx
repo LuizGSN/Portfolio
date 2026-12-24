@@ -69,10 +69,11 @@ export function Preloader() {
   const nomeRef = useRef(null);
 
   useEffect(() => {
-    if (reduzMovimento()) {
+    if (reduzMovimento() || sessionStorage.getItem('boot-visto')) {
       setMontado(false);
       return undefined;
     }
+    sessionStorage.setItem('boot-visto', '1');
     document.body.style.overflow = 'hidden';
     const ctx = gsap.context(() => {
       gsap.to(nomeRef.current, {

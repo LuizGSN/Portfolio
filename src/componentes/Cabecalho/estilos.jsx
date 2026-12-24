@@ -5,8 +5,8 @@ export const NavbarContainer = styled.header`
   justify-content: space-between;
   align-items: center;
   padding: 1rem 5%;
-  background: ${({ theme }) => theme.fundo + 'e6'};
-  backdrop-filter: blur(12px);
+  background: ${({ theme }) => theme.fundo + 'f5'};
+  backdrop-filter: blur(16px);
   position: fixed;
   width: 100%;
   top: 0;

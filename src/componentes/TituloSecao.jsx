@@ -46,7 +46,10 @@ const TituloEstilizado = styled.h2`
 // Janela do Sistema. Respeita prefers-reduced-motion.
 function TituloSecao({ children, ...props }) {
   const ref = useRef(null);
+  const jaDecodificou = useRef(false);
   useEffect(() => {
+    if (jaDecodificou.current) return undefined;
+    jaDecodificou.current = true;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
     const ctx = gsap.context(() => {
       gsap.to(ref.current, {

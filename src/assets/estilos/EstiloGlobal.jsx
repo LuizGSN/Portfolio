@@ -39,6 +39,17 @@ const EstiloGlobal = createGlobalStyle`
   section article:hover::after {
     opacity: 1;
   }
+  section article > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Cursor anel substitui o nativo no desktop com mouse fino */
+  @media (hover: hover) and (pointer: fine) {
+    body, a, button, [role='button'] {
+      cursor: none;
+    }
+  }
 
   /* Divisor entre seções: grade de pontos SVG (estilo Haikei) no azul da identidade */
   section[id] + section[id] {
