@@ -16,3 +16,17 @@ class IntersectionObserverMock {
 }
 
 globalThis.IntersectionObserver = IntersectionObserverMock;
+
+// GSAP (ScrollTrigger) lê matchMedia já no registro do plugin, antes dos
+// mocks de cada teste: o jsdom não implementa, então entra aqui.
+window.matchMedia =
+  window.matchMedia ||
+  ((query) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  }));

@@ -1,4 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
+
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
+
+const sobe = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 110, damping: 17 } },
+};
+const cascata = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } } };
 import {
   SecaoHero,
   JanelaHero,
@@ -34,9 +47,44 @@ const atributos = [
   { suporte: 100, dev: 100, grupo: 'ambos' },
 ];
 
+const BotaoMotion = motion.create(BotaoHero);
+
 function Hero() {
   const { t, idioma } = useIdioma();
   const [areaDev, setAreaDev] = useState(false);
+  const reduzirMovimento = useReducedMotion();
+  const tituloRef = useRef(null);
+  const kickerRef = useRef(null);
+
+  // GSAP: nome sobe letra a letra, kicker decodifica (ScrambleText) e a
+  // janela do hero sai em parallax conforme a página rola.
+  useEffect(() => {
+    if (reduzirMovimento) return undefined;
+    const ctx = gsap.context(() => {
+      const split = new SplitText(tituloRef.current, { type: 'chars' });
+      gsap.from(split.chars, {
+        yPercent: 115,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power4.out',
+        stagger: 0.04,
+        delay: 0.25,
+        onComplete: () => split.revert(),
+      });
+      gsap.to(kickerRef.current, {
+        duration: 1.4,
+        scrambleText: { text: kickerRef.current.textContent, chars: '01<>/[]{}=+*#', speed: 0.6 },
+        delay: 0.1,
+      });
+      gsap.to('.janela-hero', {
+        y: 70,
+        opacity: 0.35,
+        ease: 'none',
+        scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
+      });
+    });
+    return () => ctx.revert();
+  }, [reduzirMovimento, t.hero.kicker]);
   const [repetirLinha, setRepetirLinha] = useState(false);
   // Expõe a área escolhida para o fundo global: a luz que segue o mouse
   // (desktop) fica azul no perfil de suporte e roxa no de desenvolvedor.
@@ -67,18 +115,18 @@ function Hero() {
   return (
     <SecaoHero id="inicio">
       <HeroContainer>
-        <JanelaHero $dev={areaDev} onPointerMove={seguirBrilho}>
+        <JanelaHero className="janela-hero" $dev={areaDev} onPointerMove={seguirBrilho}>
         <BrilhoJanela aria-hidden="true" />
-        <ConteudoHero>
+        <motion.div variants={cascata} initial={reduzirMovimento ? false : "hidden"} animate="show"><ConteudoHero>
           <AvisoHero $dev={areaDev} aria-hidden="true">[!]</AvisoHero>
-          <KickerHero>{t.hero.kicker}</KickerHero>
-          <TituloHero $repetir={repetirLinha} onClick={() => setRepetirLinha((v) => !v)}>LUIZ GONZAGA</TituloHero>
-          <TextoHero>{t.hero.texto}</TextoHero>
+          <motion.div variants={sobe}><KickerHero ref={kickerRef}>{t.hero.kicker}</KickerHero></motion.div>
+          <TituloHero ref={tituloRef} $repetir={repetirLinha} onClick={() => setRepetirLinha((v) => !v)}>LUIZ GONZAGA</TituloHero>
+          <motion.div variants={sobe}><TextoHero>{t.hero.texto}</TextoHero></motion.div>
 
-          <AcoesHero>
-            <BotaoHero as="a" href="#projetos" aria-label={t.hero.verProjetos}>
+          <motion.div variants={sobe}><AcoesHero>
+            <BotaoMotion as="a" href="#projetos" aria-label={t.hero.verProjetos} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} transition={{ type: "spring", stiffness: 320, damping: 18 }}>
               {t.hero.verProjetos}
-            </BotaoHero>
+            </BotaoMotion>
             <LinkVerMais
               as="button"
               type="button"
@@ -88,9 +136,9 @@ function Hero() {
               <FaFileDownload />
               {t.hero.baixarCurriculo}
             </LinkVerMais>
-          </AcoesHero>
+          </AcoesHero></motion.div>
 
-          <RedesSociais>
+          <motion.div variants={sobe}><RedesSociais>
             <IconeRedeSocial
               href="https://github.com/LuizGSN"
               target="_blank"
@@ -107,12 +155,12 @@ function Hero() {
             >
               <FaLinkedin />
             </IconeRedeSocial>
-          </RedesSociais>
-          <TrocaArea role="group" aria-label={t.hero.areaDestaque}>
+          </RedesSociais></motion.div>
+          <motion.div variants={sobe}><TrocaArea role="group" aria-label={t.hero.areaDestaque}>
             <BotaoArea type="button" $ativo={!areaDev} aria-pressed={!areaDev} onClick={() => setAreaDev(false)}>{t.hero.areaSuporte}</BotaoArea>
             <BotaoArea type="button" $ativo={areaDev} $dev aria-pressed={areaDev} onClick={() => setAreaDev(true)}>{t.hero.areaDev}</BotaoArea>
-          </TrocaArea>
-          <Atributos>
+          </TrocaArea></motion.div>
+          <motion.div variants={sobe}><Atributos>
             {atributos.map((a, indice) => {
               const valor = areaDev ? a.dev : a.suporte;
               const rotulo = t.hero.atributos[indice];
@@ -123,8 +171,8 @@ function Hero() {
               </Atributo>
               );
             })}
-          </Atributos>
-        </ConteudoHero>
+          </Atributos></motion.div>
+        </ConteudoHero></motion.div>
         </JanelaHero>
         <FaixaFerramentas aria-hidden="true">
           <div>{[...t.hero.faixa, ...t.hero.faixa].map((f, i) => <span key={i}>{f}</span>)}</div>

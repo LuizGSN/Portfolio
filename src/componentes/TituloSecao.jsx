@@ -1,10 +1,16 @@
+import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
+
+gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
 
 // Título de seção compartilhado (antes copiado e colado em 5 arquivos).
 // Centralizado em todas as seções: fica alinhado com o conteúdo
 // centralizado das seções (Experiência, Habilidades, Projetos, Contato)
 // e com o texto do Sobre, que já é centralizado no celular.
-const TituloSecao = styled.h2`
+const TituloEstilizado = styled.h2`
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 700;
@@ -35,5 +41,27 @@ const TituloSecao = styled.h2`
     border-radius: 2px;
   }
 `;
+
+// Título decodifica ao entrar na tela (ScrambleText), na linguagem da
+// Janela do Sistema. Respeita prefers-reduced-motion.
+function TituloSecao({ children, ...props }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.to(ref.current, {
+        duration: 1.1,
+        scrambleText: { text: String(children), chars: '01<>/[]{}=+*#', speed: 0.7 },
+        scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true },
+      });
+    });
+    return () => ctx.revert();
+  }, [children]);
+  return (
+    <TituloEstilizado ref={ref} {...props}>
+      {children}
+    </TituloEstilizado>
+  );
+}
 
 export default TituloSecao;
