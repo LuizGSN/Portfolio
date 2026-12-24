@@ -53,8 +53,8 @@ function TituloSecao({ children, ...props }) {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
     const ctx = gsap.context(() => {
       gsap.to(ref.current, {
-        duration: 1.1,
-        scrambleText: { text: String(children), chars: '01<>/[]{}=+*#', speed: 0.7 },
+        duration: 2.0,
+        scrambleText: { text: String(children), chars: '01<>/[]{}=+*#', speed: 0.45 },
         scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true },
       });
     });

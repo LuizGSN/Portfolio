@@ -11,7 +11,7 @@ const sobe = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 110, damping: 17 } },
 };
-const cascata = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 2.45 } } };
+const cascata = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 3.55 } } };
 import {
   SecaoHero,
   JanelaHero,
@@ -68,13 +68,13 @@ function Hero() {
         duration: 1.15,
         ease: 'power4.out',
         stagger: 0.09,
-        delay: 2.55,
+        delay: 3.65,
 
       });
       gsap.to(kickerRef.current, {
         duration: 1.4,
         scrambleText: { text: kickerRef.current.textContent, chars: '01<>/[]{}=+*#', speed: 0.6 },
-        delay: 2.4,
+        delay: 3.5,
       });
       gsap.to('.janela-hero', {
         y: 70,

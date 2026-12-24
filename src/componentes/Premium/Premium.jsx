@@ -58,7 +58,7 @@ const BarraBoot = styled.div`
     linear-gradient(90deg, #0284c7, #38b6ff, #bfe9ff);
   box-shadow: 0 0 16px #38b6ff;
   transform-origin: left;
-  animation: ${encher} 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ${encher} 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 `;
 
 const StatusBoot = styled.p`
@@ -87,15 +87,15 @@ export function Preloader() {
     document.body.style.overflow = 'hidden';
     const ctx = gsap.context(() => {
       gsap.to(nomeRef.current, {
-        duration: 1.8,
+        duration: 2.7,
         scrambleText: { text: 'LUIZGSN', chars: '01<>/[]{}=+*#', speed: 0.7 },
       });
     });
-    const t1 = setTimeout(() => setSaindo(true), 2350);
+    const t1 = setTimeout(() => setSaindo(true), 3450);
     const t2 = setTimeout(() => {
       setMontado(false);
       document.body.style.overflow = '';
-    }, 2850);
+    }, 3950);
     return () => {
       ctx.revert();
       clearTimeout(t1);
