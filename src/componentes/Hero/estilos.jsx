@@ -86,14 +86,13 @@ const desenharLinhaB = keyframes`
 `;
 
 const glitchNome = keyframes`
-  0% { transform: translate(0); text-shadow: 2px 0 #38b6ff, -2px 0 rgba(191, 233, 255, 0.7); }
-  20% { transform: translate(-2px, 1px); }
-  40% { transform: translate(2px, -1px); text-shadow: -3px 0 #38b6ff, 3px 0 rgba(191, 233, 255, 0.7); }
-  60% { transform: translate(-1px, -1px); }
-  80% { transform: translate(1px, 1px); text-shadow: 2px 0 #38b6ff, -2px 0 rgba(191, 233, 255, 0.7); }
-  100% { transform: translate(0); }
+  0%, 88%, 100% { transform: translate(0); text-shadow: none; }
+  89% { transform: translate(-3px, 1px); text-shadow: 3px 0 #38b6ff, -3px 0 rgba(191, 233, 255, 0.7); }
+  91% { transform: translate(3px, -1px); text-shadow: -4px 0 #38b6ff, 4px 0 rgba(191, 233, 255, 0.7); }
+  93% { transform: translate(-2px, -1px); }
+  95% { transform: translate(2px, 1px); text-shadow: 3px 0 #38b6ff, -3px 0 rgba(191, 233, 255, 0.7); }
+  97% { transform: translate(0); text-shadow: none; }
 `;
-
 export const TituloHero = styled.h1`
   font-family: ${({ theme }) => theme.fonteDisplay};
   font-size: clamp(2.35rem, 10.5vw, 4.8rem);
@@ -132,10 +131,7 @@ export const TituloHero = styled.h1`
     color: ${({ theme }) => theme.destaque};
     -webkit-text-fill-color: ${({ theme }) => theme.destaque};
   }
-  &:hover,
-  &:active {
-    animation: ${glitchNome} 0.45s steps(2, end) infinite;
-  }
+  animation: ${glitchNome} 4.5s steps(1, end) infinite;
   > div:nth-child(n + 10) {
     color: ${({ theme }) => theme.destaque2};
     -webkit-text-fill-color: ${({ theme }) => theme.destaque2};
