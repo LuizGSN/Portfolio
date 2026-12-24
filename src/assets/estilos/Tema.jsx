@@ -19,8 +19,8 @@ export const temaEscuro = {
   cartaoFundo: 'linear-gradient(#0A1428, #0A1428)',
   cartaoBorda: 'linear-gradient(rgba(56, 182, 255, 0.55), rgba(56, 182, 255, 0.55))',
   cartaoBrilho: 'linear-gradient(rgba(56, 182, 255, 0.07), rgba(56, 182, 255, 0.07))',
-  fonteDisplay: "'Clash Display', 'Rajdhani', sans-serif",
-  fonteCorpo: "'Inter', sans-serif",
+  fonteDisplay: "'Chakra Petch', sans-serif",
+  fonteCorpo: "'IBM Plex Sans', sans-serif",
   sombra: '0 18px 48px rgba(0, 0, 0, 0.16)',
 };
 
@@ -39,7 +39,7 @@ export const temaClaro = {
   cartaoFundo: 'linear-gradient(#FFFFFF, #FFFFFF)',
   cartaoBorda: 'linear-gradient(rgba(3, 105, 161, 0.45), rgba(3, 105, 161, 0.45))',
   cartaoBrilho: 'linear-gradient(rgba(56, 182, 255, 0.08), rgba(56, 182, 255, 0.08))',
-  fonteDisplay: "'Clash Display', 'Rajdhani', sans-serif",
-  fonteCorpo: "'Inter', sans-serif",
+  fonteDisplay: "'Chakra Petch', sans-serif",
+  fonteCorpo: "'IBM Plex Sans', sans-serif",
   sombra: '0 16px 42px rgba(15, 23, 42, 0.08)',
 };
