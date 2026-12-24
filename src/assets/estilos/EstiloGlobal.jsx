@@ -51,14 +51,6 @@ const EstiloGlobal = createGlobalStyle`
     }
   }
 
-  /* Divisor entre seções: grade de pontos SVG (estilo Haikei) no azul da identidade */
-  section[id] + section[id] {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24' viewBox='0 0 72 24'%3E%3Cg fill='%2338B6FF' fill-opacity='0.35'%3E%3Ccircle cx='6' cy='12' r='1.4'/%3E%3Ccircle cx='24' cy='12' r='1.4'/%3E%3Ccircle cx='42' cy='12' r='1.4'/%3E%3Ccircle cx='60' cy='12' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat-x;
-    background-position: top center;
-    background-size: 72px 24px;
-  }
-
   body {
     background-color: ${({ theme }) => theme.fundo};
     color: ${({ theme }) => theme.texto};

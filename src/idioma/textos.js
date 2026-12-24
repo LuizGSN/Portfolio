@@ -158,7 +158,7 @@ export const textos = {
       devGrupos: ['Front-end', 'Back-end e dados', 'Ferramentas'],
       trabalhoTitulo: 'Como eu trabalho',
       evidencias: [
-        { nome: 'Priorização', prova: '1.100 chamados, 100% dentro do SLA' },
+        { nome: 'Priorização', prova: 'Fila ordenada por impacto, urgência e SLA' },
         { nome: 'Comunicação', prova: 'Atendimento remoto diário · inglês fluente' },
         { nome: 'Resolução de problemas', prova: 'Diagnóstico no suporte e nos projetos' },
         { nome: 'Trabalho em equipe', prova: 'Mentoria no Itaú · +47% de satisfação' },
@@ -383,7 +383,7 @@ export const textos = {
       devGrupos: ['Front-end', 'Back-end & Data', 'Tools'],
       trabalhoTitulo: 'How I Work',
       evidencias: [
-        { nome: 'Prioritization', prova: '1,100 tickets, 100% within SLA' },
+        { nome: 'Prioritization', prova: 'Queue ordered by impact, urgency and SLA' },
         { nome: 'Communication', prova: 'Daily remote support · fluent English' },
         { nome: 'Problem-solving', prova: 'Diagnostics in support and in projects' },
         { nome: 'Teamwork', prova: 'Mentoring at Itaú · +47% satisfaction' },

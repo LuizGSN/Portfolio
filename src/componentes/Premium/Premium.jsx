@@ -104,27 +104,47 @@ export function Preloader() {
   );
 }
 
-/* ---------- Cursor anel (desktop) ---------- */
-const Anel = styled.div`
+/* ---------- Cursor mira do sistema (desktop) ----------
+   Quatro cantos de janela do Solo Leveling que miram o alvo:
+   fecham sobre elemento clicável, como lock-on de quest. */
+const Mira = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1.5px solid rgba(56, 182, 255, 0.75);
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
   pointer-events: none;
   z-index: 9998;
-  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease,
-    background 0.25s ease, opacity 0.3s ease;
   opacity: 0;
+  transition: opacity 0.3s ease;
   &.ativo { opacity: 1; }
-  &.clicavel {
-    width: 54px;
-    height: 54px;
-    margin: -27px 0 0 -27px;
-    background: rgba(56, 182, 255, 0.1);
+  .cantos {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &.clicavel .cantos { transform: scale(0.72) rotate(45deg); }
+  .canto {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border: 2px solid #38b6ff;
+    filter: drop-shadow(0 0 6px rgba(56, 182, 255, 0.8));
+  }
+  .canto:nth-child(1) { top: 0; left: 0; border-right: none; border-bottom: none; }
+  .canto:nth-child(2) { top: 0; right: 0; border-left: none; border-bottom: none; }
+  .canto:nth-child(3) { bottom: 0; left: 0; border-right: none; border-top: none; }
+  .canto:nth-child(4) { bottom: 0; right: 0; border-left: none; border-top: none; }
+  .ponto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    background: #38b6ff;
+    box-shadow: 0 0 8px #38b6ff;
   }
   @media (hover: none), (pointer: coarse) {
     display: none;
@@ -140,66 +160,27 @@ export function CursorAnel() {
     const el = ref.current;
     const mover = (e) => {
       el.classList.add('ativo');
-      gsap.to(el, { x: e.clientX, y: e.clientY, duration: 0.35, ease: 'power3.out' });
+      gsap.to(el, { x: e.clientX, y: e.clientY, duration: 0.28, ease: 'power3.out' });
       const clicavel = e.target.closest('a, button, [role="button"]');
       el.classList.toggle('clicavel', Boolean(clicavel));
     };
+    const clicar = () =>
+      gsap.fromTo(el.querySelector('.cantos'), { scale: 0.55 }, { scale: 1, duration: 0.45, ease: 'elastic.out(1, 0.45)', clearProps: 'scale' });
     window.addEventListener('pointermove', mover, { passive: true });
-    return () => window.removeEventListener('pointermove', mover);
+    window.addEventListener('pointerdown', clicar);
+    return () => {
+      window.removeEventListener('pointermove', mover);
+      window.removeEventListener('pointerdown', clicar);
+    };
   }, []);
-  return <Anel ref={ref} aria-hidden="true" />;
-}
-
-/* ---------- Marquee de ferramentas ---------- */
-const Faixa = styled.div`
-  overflow: hidden;
-  border-top: 1px solid rgba(56, 182, 255, 0.16);
-  border-bottom: 1px solid rgba(56, 182, 255, 0.16);
-  padding: 0.9rem 0;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-`;
-
-const rolar = keyframes`
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-`;
-
-const Trilha = styled.div`
-  display: flex;
-  width: max-content;
-  animation: ${rolar} 30s linear infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`;
-
-const Item = styled.span`
-  font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.textoSuave};
-  padding: 0 1.4rem;
-  white-space: nowrap;
-  b { color: ${({ theme }) => theme.destaque}; font-weight: 600; }
-`;
-
-const FERRAMENTAS = [
-  'GLPI', 'Active Directory', 'Microsoft 365', 'React', 'Node.js',
-  'Python', 'PostgreSQL', 'TypeScript', 'Docker', 'Windows', 'Redes', 'SLA',
-];
-
-export function MarqueeFerramentas() {
-  const lista = [...FERRAMENTAS, ...FERRAMENTAS];
   return (
-    <Faixa aria-hidden="true">
-      <Trilha>
-        {lista.map((nome, i) => (
-          <Item key={`${nome}-${i}`}>{nome} <b>{'//'}</b></Item>
-        ))}
-      </Trilha>
-    </Faixa>
+    <Mira ref={ref} aria-hidden="true">
+      <div className="cantos">
+        <span className="canto" /><span className="canto" />
+        <span className="canto" /><span className="canto" />
+      </div>
+      <span className="ponto" />
+    </Mira>
   );
 }
 

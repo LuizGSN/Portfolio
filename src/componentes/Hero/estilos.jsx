@@ -165,7 +165,7 @@ export const TituloHero = styled.h1`
   filter: drop-shadow(0 0 18px ${({ theme }) => theme.brilhoVerde});
   position: relative;
   margin-bottom: 1.75rem;
-  animation: ${fadeIn} 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) 0.2s both, ${glitch} 4s infinite;
+  animation: ${fadeIn} 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) 0.2s both;
 
   &::after {
     content: '';
