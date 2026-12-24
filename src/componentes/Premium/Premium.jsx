@@ -86,12 +86,7 @@ export function Preloader() {
   const nomeRef = useRef(null);
 
   useEffect(() => {
-    let jaViu = false;
-    try {
-      jaViu = Boolean(sessionStorage.getItem('boot-visto'));
-      sessionStorage.setItem('boot-visto', '1');
-    } catch { /* armazenamento indisponível: boot roda normal */ }
-    if (reduzMovimento() || jaViu) {
+    if (reduzMovimento()) {
       setMontado(false);
       return undefined;
     }
