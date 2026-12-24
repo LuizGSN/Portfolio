@@ -50,7 +50,7 @@ export const textos = {
       ariaGrafico:
         'Chamados resolvidos por mês: julho 114, agosto 153, setembro 200, outubro 264, novembro 210, dezembro 159 (parcial)',
       meses: ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez*'],
-      notaGrafico: '* Dezembro parcial, até 09/12/2026.',
+      notaGrafico: '* Dezembro parcial, até 24/12/2026.',
     },
     sobre: {
       titulo: 'Sobre Mim',
@@ -285,7 +285,7 @@ export const textos = {
       ariaGrafico:
         'Tickets resolved per month: July 114, August 153, September 200, October 264, November 210, December 159 (partial)',
       meses: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec*'],
-      notaGrafico: '* December is partial, through Dec 9, 2026.',
+      notaGrafico: '* December is partial, through Dec 24, 2026.',
     },
     sobre: {
       titulo: 'About Me',

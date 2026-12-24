@@ -211,52 +211,96 @@ export function CursorAnel() {
 }
 
 
-/* ---------- Marquee de ferramentas (entre hero e Resultados) ---------- */
-const rolarFaixa = keyframes`
+/* ---------- Marquee de ferramentas fixa ----------
+   Desktop: trilho vertical na lateral esquerda, subindo sem parar.
+   Celular: barra fina fixa embaixo. Sempre visível (HUD do sistema). */
+const rolarVertical = keyframes`
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+`;
+
+const rolarHorizontal = keyframes`
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 `;
 
 const Faixa = styled.div`
+  position: fixed;
+  z-index: 900;
   overflow: hidden;
-  white-space: nowrap;
+  background: ${({ theme }) => theme.fundo}cc;
+  backdrop-filter: blur(8px);
+  /* celular: barra embaixo */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
   border-top: 1px solid ${({ theme }) => theme.borda};
-  border-bottom: 1px solid ${({ theme }) => theme.borda};
-  padding: 0.85rem 0;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   div {
     display: inline-flex;
-    gap: 2.5rem;
-    padding-right: 2.5rem;
-    animation: ${rolarFaixa} 30s linear infinite;
+    align-items: center;
+    height: 34px;
+    gap: 2.2rem;
+    padding-right: 2.2rem;
+    white-space: nowrap;
+    animation: ${rolarHorizontal} 26s linear infinite;
   }
   span {
     font-family: ${({ theme }) => theme.fonteDisplay};
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.72rem;
     color: ${({ theme }) => theme.textoSuave};
   }
   span::after {
     content: '◆';
-    margin-left: 2.5rem;
+    margin-left: 2.2rem;
     color: ${({ theme }) => theme.destaque};
-    font-size: 0.6rem;
+    font-size: 0.55rem;
     vertical-align: middle;
   }
   &:hover div { animation-play-state: paused; }
+  /* desktop: trilho vertical na esquerda */
+  @media (min-width: 1100px) {
+    right: auto;
+    bottom: 0;
+    top: 0;
+    width: 38px;
+    height: auto;
+    border-top: none;
+    border-right: 1px solid ${({ theme }) => theme.borda};
+    mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+    div {
+      flex-direction: column;
+      width: 38px;
+      height: auto;
+      gap: 2.2rem;
+      padding-right: 0;
+      padding-bottom: 2.2rem;
+      animation: ${rolarVertical} 30s linear infinite;
+    }
+    span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    span::after {
+      margin-left: 0;
+      margin-top: 2.2rem;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    white-space: normal;
-    div { animation: none; flex-wrap: wrap; }
+    div { animation: none; }
   }
 `;
 
 export function MarqueeFerramentas() {
   const { t } = useIdioma();
+  const lista = [...t.hero.faixa, ...t.hero.faixa, ...t.hero.faixa, ...t.hero.faixa];
   return (
     <Faixa aria-hidden="true">
-      <div>{[...t.hero.faixa, ...t.hero.faixa].map((f, i) => <span key={i}>{f}</span>)}</div>
+      <div>{lista.map((f, i) => <span key={i}>{f}</span>)}</div>
     </Faixa>
   );
 }

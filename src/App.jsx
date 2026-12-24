@@ -9,7 +9,7 @@ import { IdiomaProvider } from './idioma/Idioma';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { Preloader, CursorAnel } from './componentes/Premium/Premium';
+import { Preloader, CursorAnel, MarqueeFerramentas } from './componentes/Premium/Premium';
 import { Analytics } from "@vercel/analytics/react";
 
 // Escuro é o padrão de verdade: só abre claro se o visitante já tiver
@@ -188,6 +188,7 @@ function App() {
       <EstiloGlobal />
       <Preloader />
       <CursorAnel />
+      <MarqueeFerramentas />
       <div className="barra-progresso" style={{ width: `${progresso}%` }} aria-hidden="true" />
       <div className="fundo-quest" aria-hidden="true">
         {caixasQuest.map((caixa, indice) => (
