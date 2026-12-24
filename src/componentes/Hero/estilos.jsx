@@ -95,11 +95,12 @@ const glitchNome = keyframes`
 `;
 export const TituloHero = styled.h1`
   font-family: ${({ theme }) => theme.fonteDisplay};
-  font-size: clamp(2.35rem, 10.5vw, 4.8rem);
+  font-size: clamp(1.85rem, 8.2vw, 4.8rem);
   overflow-wrap: break-word;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.05em;
   line-height: 1.05;
+  white-space: nowrap;
   /* Nome em gradiente branco→azul luminoso→azul-gelo com sublinhado que se desenha,
      como na prévia aprovada (o glitch anterior continua por cima).
      Tocar no nome redesenha a linha: o clique alterna $repetir e a
