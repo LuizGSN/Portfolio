@@ -87,6 +87,17 @@ export const SecaoHero = styled.section`
   padding: 7rem 5% 4rem;
   position: relative;
   overflow: hidden;
+
+  /* Textura de metal (TextureLabs Metal 203) bem sutil: só profundidade */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/imagens/textura-metal.webp') center / cover no-repeat;
+    opacity: ${({ theme }) => (theme.fundo === '#04070F' ? 0.1 : 0)};
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
 `;
 
 export const HeroContainer = styled.div`
